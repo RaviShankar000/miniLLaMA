@@ -1,0 +1,27 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyc
+
+# pytest cache
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Large model weights (optional — comment out if you want to include the checkpoint)
+# MiniLLaMA_best.pt
+
+# Byte-compiled
+*.egg-info/
+dist/
+build/

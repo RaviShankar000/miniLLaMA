@@ -1,0 +1,54 @@
+"""
+Configuration for MiniLLaMA model and training.
+"""
+
+from dataclasses import dataclass, asdict
+from typing import Dict, Any
+
+
+@dataclass
+class MiniLLaMAConfig:
+    # Model architecture parameters
+    vocab_size: int = 65
+    d_model: int = 256
+    n_layers: int = 4
+    n_heads: int = 8
+    n_kv_heads: int = 2
+    ffn_hidden_dim: int = 680
+    max_seq_len: int = 256
+    dropout: float = 0.0
+
+    # Training hyperparameters
+    learning_rate: float = 3e-4
+    batch_size: int = 64
+    training_steps: int = 3000
+    eval_interval: int = 250
+    eval_steps: int = 20
+    log_interval: int = 50
+    seed: int = 1337
+    device: str = "auto"
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+    def model_dict(self) -> Dict[str, Any]:
+        return {
+            "vocab_size": self.vocab_size,
+            "d_model": self.d_model,
+            "n_layers": self.n_layers,
+            "n_heads": self.n_heads,
+            "n_kv_heads": self.n_kv_heads,
+            "ffn_hidden_dim": self.ffn_hidden_dim,
+            "max_seq_len": self.max_seq_len,
+            "dropout": self.dropout,
+        }
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "MiniLLaMAConfig":
+        valid_keys = cls.__dataclass_fields__.keys()
+        filtered = {k: v for k, v in d.items() if k in valid_keys}
+        return cls(**filtered)
+
+
+def get_default_config() -> MiniLLaMAConfig:
+    return MiniLLaMAConfig()
