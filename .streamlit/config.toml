@@ -1,0 +1,11 @@
+# One fixed dark theme, so the confidence colours look the same for everyone,
+# and no developer toolbar (Deploy button and menu).
+[theme]
+base = "dark"
+primaryColor = "#6366f1"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
