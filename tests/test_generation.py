@@ -5,6 +5,7 @@ Unit tests for MiniLLaMA decoding strategies and generation.
 import pytest
 import torch
 
+import generate
 from config import MiniLLaMAConfig
 from model import MiniLLM
 from tokenizer import CharTokenizer
@@ -78,17 +79,31 @@ def test_generate_text_helper():
     assert len(text) == len("ROMEO:") + 20
 
 
-def test_cache_matches_no_cache_past_context_window():
-    # Small context so the cache-rebuild path is exercised several times
+def test_cache_matches_no_cache_past_context_window(monkeypatch):
+    # An untrained model tends to repeat one token under greedy decoding, which
+    # hides a duplicated token in the context. So feed the same varied tokens to
+    # both paths and compare the logits at every step instead of the output text.
     torch.manual_seed(0)
     model = MiniLLM(vocab_size=65, d_model=64, n_layers=2, n_heads=4,
                     n_kv_heads=2, ffn_hidden_dim=128, max_seq_len=16).eval()
     prompt = torch.randint(0, 65, (1, 5))
-    cached = generate_with_cache(model, prompt.clone(), max_new_tokens=40,
-                                 temperature=0.0, max_seq_len=16)
-    uncached = generate_no_cache(model, prompt.clone(), max_new_tokens=40,
-                                 temperature=0.0, max_seq_len=16)
-    assert torch.equal(cached, uncached)
+    script = torch.randint(0, 65, (40,))
+
+    def run(generate_fn):
+        seen = []
+
+        def scripted_sampler(logits, temperature=1.0, top_k=None):
+            seen.append(logits)
+            return script[len(seen) - 1].view(1, 1)
+
+        monkeypatch.setattr(generate, "sample_next_token", scripted_sampler)
+        generate_fn(model, prompt.clone(), max_new_tokens=40, max_seq_len=16)
+        return torch.cat(seen)
+
+    cached = run(generate.generate_with_cache)
+    uncached = run(generate.generate_no_cache)
+    assert cached.shape == uncached.shape == (40, 65)
+    assert torch.allclose(cached, uncached, atol=1e-5)
 
 
 def test_zero_new_tokens_returns_prompt():
