@@ -1,0 +1,871 @@
+{
+ "length": 500,
+ "prompts": [
+  "GREMIO:\nGood morrow, neighbour Baptista.\n",
+  "BAPTISTA:\nLucentio is your name; of whence, I pray?\n",
+  "PETRUCHIO:\nNow, by the world, it is a lusty wench;\n",
+  "KATHARINA:\nYours, if you talk of tails: and so farewell.\n",
+  "BAPTISTA:\nNow, Signior Petruchio, how speed you with my daughter?\n",
+  "TRANIO:\nAnd I am one that love Bianca more\n",
+  "GREMIO:\nAdieu, good neighbour.\n",
+  "HORTENSIO:\nThe base is right; 'tis the base knave that jars.\n",
+  "BIONDELLO:\nMaster, master! news, old news, and such news as\n",
+  "BAPTISTA:\nWhy, sir, you know this is your wedding-day:\n",
+  "GREMIO:\nTut, she's a lamb, a dove, a fool to him!\n",
+  "GREMIO:\nAy, marry, sir, now it begins to work.\n",
+  "CURTIS:\nAway, you three-inch fool! I am no beast.\n",
+  "CURTIS:\nThey are.\n",
+  "First Servant:\nAy.\n",
+  "BIANCA:\nWhat, master, read you? first resolve me that.\n",
+  "LUCENTIO:\nAnd what of him, Tranio?\n",
+  "GRUMIO:\nWhat say you to a neat's foot?\n",
+  "PETRUCHIO:\nWhy, thou say'st true; it is a paltry cap,\n",
+  "Tailor:\nThis is true that I say: an I had thee\n"
+ ],
+ "rows": [
+  {
+   "text": "Real text (what follows in the file)",
+   "repeated_word_4grams": 0.05319148936170192,
+   "samples_with_loop": 0,
+   "longest_repeat_median": 12.5,
+   "known_words": 95.19956850053937,
+   "turns": 98,
+   "turns_with_speaker_line": 100.0,
+   "known_speakers": 86.73469387755102,
+   "same_speaker_twice": 0.0,
+   "samples_with_another_play": 0,
+   "first_speaker_from_another_play": 0,
+   "mean_line_length": 38.23744292237443,
+   "line_length_ks": 0.1016814112663269,
+   "invented_words": [
+    [
+     "curtis",
+     5
+    ],
+    [
+     "pedant",
+     4
+    ],
+    [
+     "licio",
+     3
+    ],
+    [
+     "mustard",
+     3
+    ],
+    [
+     "cuff",
+     2
+    ],
+    [
+     "nathaniel",
+     2
+    ],
+    [
+     "affability",
+     1
+    ],
+    [
+     "fo",
+     1
+    ],
+    [
+     "pupils",
+     1
+    ],
+    [
+     "holla",
+     1
+    ],
+    [
+     "tutors",
+     1
+    ],
+    [
+     "discomfited",
+     1
+    ]
+   ],
+   "invented_speakers": [
+    [
+     "CURTIS:",
+     4
+    ],
+    [
+     "Pedant:",
+     3
+    ],
+    [
+     "NATHANIEL:",
+     2
+    ],
+    [
+     "KATARINA:",
+     1
+    ],
+    [
+     "PHILIP:",
+     1
+    ],
+    [
+     "JOSEPH:",
+     1
+    ]
+   ],
+   "samples": [
+    "\nBAPTISTA:\nGood morrow, neighbour Gremio.\nGod save you, gentlemen!\n\nPETRUCHIO:\nAnd you, good sir! Pray, have you not a daughter\nCall'd Katharina, fair and virtuous?\n\nBAPTISTA:\nI have a daughter, sir, called Katharina.\n\nGREMIO:\nYou are too blunt: go to it orderly.\n\nPETRUCHIO:\nYou wrong me, Signior Gremio: give me leave.\nI am a gentleman of Verona, sir,\nThat, hearing of her beauty and her wit,\nHer affability and bashful modesty,\nHer wondrous qualities and mild behavior,\nAm bold to show myself a fo",
+    "\nTRANIO:\nOf Pisa, sir; son to Vincentio.\n\nBAPTISTA:\nA mighty man of Pisa; by report\nI know him well: you are very welcome, sir,\nTake you the lute, and you the set of books;\nYou shall go see your pupils presently.\nHolla, within!\nSirrah, lead these gentlemen\nTo my daughters; and tell them both,\nThese are their tutors: bid them use them well.\nWe will go walk a little in the orchard,\nAnd then to dinner. You are passing welcome,\nAnd so I pray you all to think yourselves.\n\nPETRUCHIO:\nSignior Baptista,",
+    "I love her ten times more than e'er I did:\nO, how I long to have some chat with her!\n\nBAPTISTA:\nWell, go with me and be not so discomfited:\nProceed in practise with my younger daughter;\nShe's apt to learn and thankful for good turns.\nSignior Petruchio, will you go with us,\nOr shall I send my daughter Kate to you?\n\nPETRUCHIO:\nI pray you do.\nI will attend her here,\nAnd woo her with some spirit when she comes.\nSay that she rail; why then I'll tell her plain\nShe sings as sweetly as a nightingale:\nSa",
+    "\nPETRUCHIO:\nWhat, with my tongue in your tail? nay, come again,\nGood Kate; I am a gentleman.\n\nKATHARINA:\nThat I'll try.\n\nPETRUCHIO:\nI swear I'll cuff you, if you strike again.\n\nKATHARINA:\nSo may you lose your arms:\nIf you strike me, you are no gentleman;\nAnd if no gentleman, why then no arms.\n\nPETRUCHIO:\nA herald, Kate? O, put me in thy books!\n\nKATHARINA:\nWhat is your crest? a coxcomb?\n\nPETRUCHIO:\nA combless cock, so Kate will be my hen.\n\nKATHARINA:\nNo cock of mine; you crow too like a craven.\n\n",
+    "\nPETRUCHIO:\nHow but well, sir? how but well?\nIt were impossible I should speed amiss.\n\nBAPTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKATHARINA:\nCall you me daughter? now, I promise you\nYou have show'd a tender fatherly regard,\nTo wish me wed to one half lunatic;\nA mad-cup ruffian and a swearing Jack,\nThat thinks with oaths to face the matter out.\n\nPETRUCHIO:\nFather, 'tis thus: yourself and all the world,\nThat talk'd of her, have talk'd amiss of her:\nIf she be curst, it is for polic",
+    "Than words can witness, or your thoughts can guess.\n\nGREMIO:\nYoungling, thou canst not love so dear as I.\n\nTRANIO:\nGraybeard, thy love doth freeze.\n\nGREMIO:\nBut thine doth fry.\nSkipper, stand back: 'tis age that nourisheth.\n\nTRANIO:\nBut youth in ladies' eyes that flourisheth.\n\nBAPTISTA:\nContent you, gentlemen: I will compound this strife:\n'Tis deeds must win the prize; and he of both\nThat can assure my daughter greatest dower\nShall have my Bianca's love.\nSay, Signior Gremio, What can you assure ",
+    "Now I fear thee not:\nSirrah young gamester, your father were a fool\nTo give thee all, and in his waning age\nSet foot under thy table: tut, a toy!\nAn old Italian fox is not so kind, my boy.\n\nTRANIO:\nA vengeance on your crafty wither'd hide!\nYet I have faced it with a card of ten.\n'Tis in my head to do my master good:\nI see no reason but supposed Lucentio\nMust get a father, call'd 'supposed Vincentio;'\nAnd that's a wonder: fathers commonly\nDo get their children; but in this case of wooing,\nA child",
+    "How fiery and forward our pedant is!\nNow, for my life, the knave doth court my love:\nPedascule, I'll watch you better yet.\n\nBIANCA:\nIn time I may believe, yet I mistrust.\n\nLUCENTIO:\nMistrust it not: for, sure, AEacides\nWas Ajax, call'd so from his grandfather.\n\nBIANCA:\nI must believe my master; else, I promise you,\nI should be arguing still upon that doubt:\nBut let it rest. Now, Licio, to you:\nGood masters, take it not unkindly, pray,\nThat I have been thus pleasant with you both.\n\nHORTENSIO:\nYou",
+    "you never heard of!\n\nBAPTISTA:\nIs it new and old too? how may that be?\n\nBIONDELLO:\nWhy, is it not news, to hear of Petruchio's coming?\n\nBAPTISTA:\nIs he come?\n\nBIONDELLO:\nWhy, no, sir.\n\nBAPTISTA:\nWhat then?\n\nBIONDELLO:\nHe is coming.\n\nBAPTISTA:\nWhen will he be here?\n\nBIONDELLO:\nWhen he stands where I am and sees you there.\n\nTRANIO:\nBut say, what to thine old news?\n\nBIONDELLO:\nWhy, Petruchio is coming in a new hat and an old\njerkin, a pair of old breeches thrice turned, a pair\nof boots that have be",
+    "First were we sad, fearing you would not come;\nNow sadder, that you come so unprovided.\nFie, doff this habit, shame to your estate,\nAn eye-sore to our solemn festival!\n\nTRANIO:\nAnd tells us, what occasion of import\nHath all so long detain'd you from your wife,\nAnd sent you hither so unlike yourself?\n\nPETRUCHIO:\nTedious it were to tell, and harsh to hear:\nSufficeth I am come to keep my word,\nThough in some part enforced to digress;\nWhich, at more leisure, I will so excuse\nAs you shall well be sat",
+    "I'll tell you, Sir Lucentio: when the priest\nShould ask, if Katharina should be his wife,\n'Ay, by gogs-wouns,' quoth he; and swore so loud,\nThat, all-amazed, the priest let fall the book;\nAnd, as he stoop'd again to take it up,\nThe mad-brain'd bridegroom took him such a cuff\nThat down fell priest and book and book and priest:\n'Now take them up,' quoth he, 'if any list.'\n\nTRANIO:\nWhat said the wench when he rose again?\n\nGREMIO:\nTrembled and shook; for why, he stamp'd and swore,\nAs if the vicar me",
+    "\nKATARINA:\nGentlemen, forward to the bridal dinner:\nI see a woman may be made a fool,\nIf she had not a spirit to resist.\n\nPETRUCHIO:\nThey shall go forward, Kate, at thy command.\nObey the bride, you that attend on her;\nGo to the feast, revel and domineer,\nCarouse full measure to her maidenhead,\nBe mad and merry, or go hang yourselves:\nBut for my bonny Kate, she must with me.\nNay, look not big, nor stamp, nor stare, nor fret;\nI will be master of what is mine own:\nShe is my goods, my chattels; she ",
+    "\nGRUMIO:\nAm I but three inches? why, thy horn is a foot; and\nso long am I at the least. But wilt thou make a\nfire, or shall I complain on thee to our mistress,\nwhose hand, she being now at hand, thou shalt soon\nfeel, to thy cold comfort, for being slow in thy hot office?\n\nCURTIS:\nI prithee, good Grumio, tell me, how goes the world?\n\nGRUMIO:\nA cold world, Curtis, in every office but thine; and\ntherefore fire: do thy duty, and have thy duty; for\nmy master and mistress are almost frozen to death.\n\n",
+    "\nGRUMIO:\nCall them forth.\n\nCURTIS:\nDo you hear, ho? you must meet my master to\ncountenance my mistress.\n\nGRUMIO:\nWhy, she hath a face of her own.\n\nCURTIS:\nWho knows not that?\n\nGRUMIO:\nThou, it seems, that calls for company to\ncountenance her.\n\nCURTIS:\nI call them forth to credit her.\n\nGRUMIO:\nWhy, she comes to borrow nothing of them.\n\nNATHANIEL:\nWelcome home, Grumio!\n\nPHILIP:\nHow now, Grumio!\n\nJOSEPH:\nWhat, Grumio!\n\nNICHOLAS:\nFellow Grumio!\n\nNATHANIEL:\nHow now, old lad?\n\nGRUMIO:\nWelcome, you;--h",
+    "\nPETRUCHIO:\nWho brought it?\n\nPETER:\nI.\n\nPETRUCHIO:\n'Tis burnt; and so is all the meat.\nWhat dogs are these! Where is the rascal cook?\nHow durst you, villains, bring it from the dresser,\nAnd serve it thus to me that love it not?\nTheretake it to you, trenchers, cups, and all;\nYou heedless joltheads and unmanner'd slaves!\nWhat, do you grumble? I'll be with you straight.\n\nKATHARINA:\nI pray you, husband, be not so disquiet:\nThe meat was well, if you were so contented.\n\nPETRUCHIO:\nI tell thee, Kate, '",
+    "\nLUCENTIO:\nI read that I profess, the Art to Love.\n\nBIANCA:\nAnd may you prove, sir, master of your art!\n\nLUCENTIO:\nWhile you, sweet dear, prove mistress of my heart!\n\nHORTENSIO:\nQuick proceeders, marry! Now, tell me, I pray,\nYou that durst swear at your mistress Bianca\nLoved none in the world so well as Lucentio.\n\nTRANIO:\nO despiteful love! unconstant womankind!\nI tell thee, Licio, this is wonderful.\n\nHORTENSIO:\nMistake no more: I am not Licio,\nNor a musician, as I seem to be;\nBut one that scorn",
+    "\nTRANIO:\nIf he be credulous and trust my tale,\nI'll make him glad to seem Vincentio,\nAnd give assurance to Baptista Minola,\nAs if he were the right Vincentio\nTake in your love, and then let me alone.\n\nPedant:\nGod save you, sir!\n\nTRANIO:\nAnd you, sir! you are welcome.\nTravel you far on, or are you at the farthest?\n\nPedant:\nSir, at the farthest for a week or two:\nBut then up farther, and as for as Rome;\nAnd so to Tripoli, if God lend me life.\n\nTRANIO:\nWhat countryman, I pray?\n\nPedant:\nOf Mantua.\n\n",
+    "\nKATHARINA:\n'Tis passing good: I prithee let me have it.\n\nGRUMIO:\nI fear it is too choleric a meat.\nHow say you to a fat tripe finely broil'd?\n\nKATHARINA:\nI like it well: good Grumio, fetch it me.\n\nGRUMIO:\nI cannot tell; I fear 'tis choleric.\nWhat say you to a piece of beef and mustard?\n\nKATHARINA:\nA dish that I do love to feed upon.\n\nGRUMIO:\nAy, but the mustard is too hot a little.\n\nKATHARINA:\nWhy then, the beef, and let the mustard rest.\n\nGRUMIO:\nNay then, I will not: you shall have the mustar",
+    "A custard-coffin, a bauble, a silken pie:\nI love thee well, in that thou likest it not.\n\nKATHARINA:\nLove me or love me not, I like the cap;\nAnd it I will have, or I will have none.\n\nPETRUCHIO:\nThy gown? why, ay: come, tailor, let us see't.\nO mercy, God! what masquing stuff is here?\nWhat's this? a sleeve? 'tis like a demi-cannon:\nWhat, up and down, carved like an apple-tart?\nHere's snip and nip and cut and slish and slash,\nLike to a censer in a barber's shop:\nWhy, what, i' devil's name, tailor, c",
+    "in place where, thou shouldst know it.\n\nGRUMIO:\nI am for thee straight: take thou the\nbill, give me thy mete-yard, and spare not me.\n\nHORTENSIO:\nGod-a-mercy, Grumio! then he shall have no odds.\n\nPETRUCHIO:\nWell, sir, in brief, the gown is not for me.\n\nGRUMIO:\nYou are i' the right, sir: 'tis for my mistress.\n\nPETRUCHIO:\nGo, take it up unto thy master's use.\n\nGRUMIO:\nVillain, not for thy life: take up my mistress'\ngown for thy master's use!\n\nPETRUCHIO:\nWhy, sir, what's your conceit in that?\n\nGRUMI"
+   ]
+  },
+  {
+   "text": "Trigram counts",
+   "repeated_word_4grams": 0.0,
+   "samples_with_loop": 0,
+   "longest_repeat_median": 6.5,
+   "known_words": 43.906420021762784,
+   "turns": 75,
+   "turns_with_speaker_line": 45.333333333333336,
+   "known_speakers": 2.9411764705882355,
+   "same_speaker_twice": 0.0,
+   "samples_with_another_play": 1,
+   "first_speaker_from_another_play": 0,
+   "mean_line_length": 28.94941634241245,
+   "line_length_ks": 0.513555645942688,
+   "invented_words": [
+    [
+     "th",
+     28
+    ],
+    [
+     "lor",
+     7
+    ],
+    [
+     "st",
+     5
+    ],
+    [
+     "ther",
+     5
+    ],
+    [
+     "whis",
+     5
+    ],
+    [
+     "yould",
+     5
+    ],
+    [
+     "ne",
+     4
+    ],
+    [
+     "cor",
+     4
+    ],
+    [
+     "don",
+     4
+    ],
+    [
+     "thim",
+     4
+    ],
+    [
+     "der",
+     4
+    ],
+    [
+     "ant",
+     4
+    ]
+   ],
+   "invented_speakers": [
+    [
+     "Hathe arrovost. Then, STIO:",
+     1
+    ],
+    [
+     "KINCENIUS:",
+     1
+    ],
+    [
+     "LUMBELLA:",
+     1
+    ],
+    [
+     "BUCIONUS:",
+     1
+    ],
+    [
+     "CLINGELOUCK:",
+     1
+    ],
+    [
+     "POLINGS:",
+     1
+    ]
+   ],
+   "samples": [
+    "What hould your Jul drot yews: to day.\n\nCand I, the Lethe hou bray ase frad I wount joy:--\nMAR Lad muchom al thou the hattem GAR:\nShus upospeace, inght\nMy con gen thousell thersuent why blourard, theme,\nI him:\nHole gondlysects arew the arry Padvichathe where ins marster,\nAnd houds shave that swe ance's a cloweth pen wheind crial, LAUFIDIUS:\nWARD I, fattly theed, swer is moveneso musid your which ward, thear brome th way, hold to prestammot.\n\nHathe arrovost. Then, STIO:\nNever burn;\nBut rothe but,",
+    "On is\nWhy will, of Romirshe st he knows.\n\nKINCENIUS:\nYore itim\nA sondeall thy cous sand sts by stice;\nSord ther:\nCALET:\nA prace\nWhoorry, of trus\nESS OF And warep or what how speands forge dre, sprothephy lad mards whou lie?\nWhis is crabothe theren laings tor hat youcess.\nIf gelven so my wellabod! gend acke this teakessay to hold nowee down afer a to by maime ifeirtur your this was yould ling ne,\nWed forgir stell'd, dentler.\n\nMad your Thir so, Wards do? well hating nue.\n\nNin yould hee fle, my his",
+    "Whaverave as will fecut hourstellse cusen justainguiefurs shave not trat much you fromen. PEY:\nThal.\nNowerestruld I'llood causinge nobling ans freve min theed ber me, her'd\nDor scome kep's amend weld; buden fitherst: pare dienam.\n\nLUMBELLA:\nMeter?\n\nBUCIONUS:\nI come,\nWelcom haing;\nWhand was, brionque, a shmorearrensor liong thin\nMEO:\nI cor the folay of wicitneek me,\nIs tiled hou cour withoubtly stand tay?\n\nSectiver he dou farianclost.\n\nShesten.\nI of it wileng make o' hil,\nFirt?\n\nCLINGELOUCK:\n'Wha",
+    "\nBy is all yince me me, agertat in my th haver him, the Musire witid un cant.\n\nPOLINGS:\nSaithe pon mur selvetted noted onvy says exace?\nMENTIO:\nMers ito is;\nA fathostner not, mit temayall do's lor lasta may hard bed!\n\nBeart ife ithersuitsed skes tref, proubjessudausell bothdre sem el\nDUKE O, don the but for sou.\n\nCom for opead\nForecunt diends spis her,\nAnd hery hame yous, ther whin's mid wou harce.\n\nGLO:\nEre have?\n\nEMIO:\nShatook'd th his detalt shat you nueem they cut the smothe grands:\nTo my re",
+    "\nWhis youl pill pronce sus 'Tit:\n\nFairter thim but ithis sounhou.\n\nBut an in plainmese is fideatanicha' throw;\nNo, ar\nwelcon my leads thoure,\nTho his nothand give shathabesingur in thyses you win?\n\nHersend do him, day He and the\nThriond wife:\nButy\nOf them tost herider corms\nTo ey hus prind the upre?\n\nPets.\n\nROMEOND:\nMARD I were fighted\nThing, beyetiette come en.\n\nPOMING Her o's penchal frose,\nThis he I king; ink sacess bat to-ne thit give my fe sayoure Gold feannat\nhurp-ho prat yestar'd bor for ",
+    "Wittep his litheirs to a mosent, down ma? Tut,\nTistry is cre the de.\n\nCLANG RIZABET:\nMEO:\nThappirt domed, ced tan sake.\n\nQUEENTERCIO:\nBut oble:\nHENE:\nTRATCLIZABERS:\nHORK:\nNay,\nThis? welf,\nDER:\nBut a braffitterst inst he foe,\nNurs sop thout doner:\nWhy priesty, the of.\n\nVOLIZABEL:\nHe'st ang,\nMONTER:\nAnd.\nTo whiles of fried\nWhand wilscon am and thim they my far yourd st fle. Her:\nMER:\nBy hat,\nViest buty\nAs nour handeve, the and, ariestake, he mys a com at Lor gright it lor dar'd glact, Trit fery ye",
+    "\nMEO:\nWhing goo:\nTo 'Zoul,\nSo but marry-perhave fliestay's all san have ink at an yough ded will no th\nThe higne vic sis goomeave whime do noted of yould.\n\nDUCE:\n'Tis be fror to lielconce propen my II:\nLor CATCLIXENBUCING Larwincesce she then hall nesen, nothone is buth briner th ar; ar shom not thathy by which ousee,\nHold th.--\nISABHOPSOMEO:\nWhat, at thred is qued by lawly\nAnd his this ell thang is 'Whis frin Yould tiness, der ch ther une th hencen the ou housir look you my diellord, I hip my s",
+    "To ach RICHARCY:\nMEONES:\nWeldlent now lamenceat and the kne pas brie so sed frat the ing nothis ithime pothe mad thy som'd us bare now damand wou scond, meward; buthe love even:\nFords\nAnd she kince,\nTo the\nAndo hear the hake as bead lie dothere thin whis you fou sonse, PET:\nCor that hem womerk, deaves don dis artends shou of whatithervirs; bace, not dam'd\nNorce conswom.\n\nQUEENRY Poorome,\nAy,\n'Tis andeavou he Than!\nThed witius theret, ita, theyet may that noth th twileforkild de.\n\nFor tun.\n\nGLOUC",
+    "Ah,\nFircy, ant be sup,\nTheave tionswifend us ances sted: an haverstere of thes palt my befors, beir whim!\nGLOUCHARICHARD IIII:\nI with. I to fell, an ist trupprand uppeart is ithen heyetioner, sort, ins th too!\n\nAnd, suit noth by is youldelmorn pard, canesir?\n\nGRENRY VINCE:\nHery bosed?\n\nKING Edwalk'd frove the EL:\nTo loved\nbust shand se fort, dessicievere\n'Tiss.\nPur spean promet-ples wask asaterrinst is diusay brom wring, and, as thoullook, not. Parves allorniame,\nWhart I holkso I train\nOnech wit",
+    "What,\nAy, sest nothe I comead bur be faim sitim\n'Tisem yout wint, I wixt ted an thame, he fard fors stall: in,\nWhathe haver, a fat\nPome the thichand a\ndiell briare bees as fat weeple, an:\nAfte mur eyet,\nO, dea, mid thight not.\n\nFLORIOLIET:\nWerve donstats; those the yoursecou, ter men'd trow thipeare do him the th, wiste ese, he eye foe's forty knother.\n\nBut,\nshey you well her him,\nWere nighted, lordept\nThise, we yout to thethe hip your im, haven.\n\nLets to ha?\n\nDid!\nI pris talow chmothe motho his",
+    "AUMNIUS:\nThid Cor thatur Cypoin en,\nWhe was for ou.\n\nWe lign then;\nSerel hany trus and fre mon'd ford.\n\nOf troke east agen: handearn, so thato is to the mastry.\nI lood, ay yourth yould you olkinds\nYou me oar.\n\nIs deve th, be?\n\nRIO:\nHORK:\nAnd duke,\nGod whol! men you shaveyet olds to nown\nsirly Biarieshourgell ant.\nYous some am; I ce buter vic ent.\n\nPrand me nowe thisis sh my fareper,\nAs a re me,\nOf hit in thall, ap thavessood not wavere,\nHe, thenrigh not of\ntheely lielve liefuld\nAnd,\nIf Geophe wo",
+    "\nAnds.\n\nGod fat him\nno behit durst, whe we se is spearcion whad quess ill as therech heng-home low will hat II:\nWhy as of Romphe fid antas aboth bects!\nPOLY:\nNign hatiefornight:\nLARCUS:\nBenes we thour be ellorer, contar begrainnothat day libefortse of bent th.\n\nDuken to me then tal he\nAnd thattelf\nyouse wan ardeas ante th th ithou her bustil heall dot.\n\nMin conewellichery.\n3 Keery'd not deake is to me I grork, we ity shatir,\nLiell'd andeat,\nAnd dray shou gn th tal ght.\n\nTowereeciou hip artur sir",
+    "\nSo, der fourname lathou twick\nMARD RICHARD I cour deavedif st I kiney thon the myse; ithe Stiry cour parkest put th castrestat's iss souchis witim.\n\nSpeas wher his thwarwile: way bedgentle of of hate hereis tood:\nAll th.\n\nSecut is th\nAnd; is fuld thign to buy dom of tord you bee,\nUnlesell thave me.\n\nDid hish prought with\nThimponewouns way, wilent\ndret thy mostin th? grownstagaingive pateld th speave grivelorkney bonds,\nI'lle.\n\nForgive, am, is theng ased; tainklemay lood, hated\nHerninglainearrai",
+    "Negry pre and the go; 'bromet:\nShe lanstake thand exame, was, witherecte,\nThe call th.\nWer hansto to vin ey Bong hers; the is so.\n\nJULIZABELIO:\nThis disper maing hick nower come!\nPure,\nAnd mot of withe me somall a see,\nAs descater:\nHe of of sin hair:\nAng sufir of th, mele,\nTo eyes.\n\nAref, by peaskey Clorn a shat,\nStan,\nThath thy sou therst ton; thyars, I win thour\nThave\nTo amee, I homand sh any II:\nThandly sherme she wation.\n\nHist!\nThus ne, his le my: I'll so don the thess don to itty dit fighte",
+    "\nCom, the me\nI'll youthe theeture\nThim,\nIt anot my\na van of thand come mit untly we sell pard use\nTo And thrudeath youl\ncaboatchour word, et, bley orstakes I lif a lownse.\n\nFir his st to elf hey,\nWheece wer bel;\nOf doustion tood.\n\nQUEENE:\nwhichill ast in yourstay?\n\nShe you.\n\nKINIUS:\nNot; an itheyet he hou grave say harwity\nsh re of to that stied thing.\nHe monstritild clace cry I, re of younclabilsion na, ing fortur so heed this to ou cis mis thentlesty,\nA per his ithar fingly fault fain coure pl",
+    "\nCLAUTIO:\nThent for oned's unce ame ift! OF All brewe buspeatione, me onve en on cons rice.\n\nRom but I he cong, brok'd the ther, move romanduke Mosed of he sight!\n\nCry lare to th am be voke ving,\nAnd worints,\nMEONE:\nHORK:\nHow 'O, an\nan,\nThat do sir nothe ford!\n\nCLIET:\nLANUS:\nAh nothe iser.\n\nBUCENRY BOLUCEN:\nShe tem my\nyerer; II:\nBut sent, ame\nTheek, leddint;\nAnd a th: to grins brom an.\nWill thathy, come,\nCor Buted; I pen thutemplay her\nRichas come my surs\nESBY:\nThe pleak,--asty' duked?\nHEN Mad a",
+    "\nBut sor lor he th andece a sing, losee me not is ve, Has as, 't: wities be Lor thonce.\n\nGLORICHASABEL:\nMare, so hat thenchis not morey the\nSech ast the my frot ing shat ove an caut,\nYea, an und Cit caleas bard: I sou pal prow: ware upot the heare may; III:\nBUCK:\nHaverseack, beforessir ould sith joichall of I hat th herafteput frot I my age: mar lifere they mus muck, th, by ance the cout whave pre man I, was,\nThis andomed\nUnstrif the ther noth yous sir! Go, dien you sinstay thim,\nAll de ch't wic",
+    "\nRes throvesed.\n\nGo; ang and mork wit his sur were;\nMars welf put, lightne's a ne.\n\nJULEONTAND:\nHave, gromemannighs?\nThe,\nMERLANA:\nDay,\nWhoody, mit:\nPraveizen ind River\nDow?\nWas way lid me.\n\nPARETHUMENESTIOLYCUS:\nThan the Land to may cle,\nknighan wou the aver:\nUnce day\nYORIARD:\nIS Mart yought; willus, lin,\nAnd mang me\nto get the theyets race'll kit a streast\nster'd,\nMi lor ext let uncen henterourstion?\nMy crunkins\nNot say am will theret,\nAh, of my dercy\nWe int nothave?\nYesse,\nOurt wasterewit of ",
+    "SICHAMING EDWARICINGELOUGHARD I laul barn he all foodgen I'll post;\nThave.\n\nQUEENT:\nWit.\n\nPER:\nEDWARCUTIOLIETES:\nYou hem\nNat swer thold th:\nOncell bour comeating it chat by hath ind yeremb:\nHariall sintock, in wit sir, he astany fais mand.\n\nSICK:\nOr drue sh are mand lostat youstre'll ned fers whaten:\nPOMENESCAPULE:\nFore any wary, my wive ife we fingmarue.\n\nGREY:\nIs hice cher mot thid he wit lify thold my leake to quad affick norew the forsubout,\nThatid astrat mus be knonecat, fat lou cromen wo s",
+    "comeomeart bes busir\nMy his suff dess, that pors\nThen hey. I colay swead?\n\nCORK:\nPet your thendiusuch my morraver him:\nHer:\nWhis der,\nI indes' thophepear your flients\nThis be, you st lien ortlese,\nSecor ant somescant of thy vis bed youse em,\nBy pris hey, do.\n\nPAURY ANGEL:\nA ple of but thearight,\nDideare ont chantlear lipencon come youn tho kness me,\nTo my 't; fard ant somen to assuck, thens te, is be;\nFeall pare te dautenis hath to hat thrind thy offeaset his extruns\nFRICHARCIO:\nMy suff; a caugh"
+   ]
+  },
+  {
+   "text": "Greedy",
+   "repeated_word_4grams": 45.56780315721783,
+   "samples_with_loop": 17,
+   "longest_repeat_median": 109.5,
+   "known_words": 99.76798143851508,
+   "turns": 94,
+   "turns_with_speaker_line": 100.0,
+   "known_speakers": 100.0,
+   "same_speaker_twice": 75.0,
+   "samples_with_another_play": 11,
+   "first_speaker_from_another_play": 11,
+   "mean_line_length": 39.73933649289099,
+   "line_length_ks": 0.24204552173614502,
+   "invented_words": [
+    [
+     "th",
+     2
+    ],
+    [
+     "n",
+     1
+    ],
+    [
+     "pearing",
+     1
+    ],
+    [
+     "soo",
+     1
+    ]
+   ],
+   "invented_speakers": [],
+   "samples": [
+    "\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not so soon as I saw the world.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not so soon as I would say 'twere a strange.\n\nGREMIO:\nI will",
+    "\nCAPULET:\nWhat is the matter?\n\nNurse:\nI will not speak to the country's son,\nAnd then I will see the sea of the sea,\nAnd then I will see the state of the sea,\nAnd then the sea of the sea of the sea\nOf the sea-sick of the sea-sick state,\nAnd then the sea of the sea of the sea\nOf the sea-sick of the sea-sick state,\nAnd then the sea of the sea of the sea\nOf the sea-sick of the sea-sick state,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea",
+    "And then I will see the sea of the world,\nAnd then I will see the sea of the world,\nAnd then the senate of the sea of the sea,\nAnd then the sea of the sea of the sea\nOf the sea-sick of the prince that the sea\nOf the sea-sick of the sea-sick state,\nAnd therefore the sea of the sea-sick,\nThe senators of the sea thousand princess,\nThat thou hast spoke to be a soldier's death,\nAnd then thou art a prince to the sea\nThat we may be the world to the field.\n\nCAMILLO:\nI will be so, sir, I will see you to ",
+    "\nLADY CAPULET:\nWhat is the matter? what a time is this?\n\nNurse:\nI will not speak to the world.\n\nJULIET:\nWhat is the matter?\n\nNurse:\nWhat is the matter?\n\nNurse:\nI will not speak.\n\nJULIET:\nI will not stay thee so much as the world\nThat we have seen the state of the world,\nAnd then the sea of the sea of the sea,\nThat we may be so strange to the sea,\nAnd then the sea of the sea of the sea,\nThat we have straight the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea o",
+    "\nPOMPEY:\nI will be so, sir, I will not see you to the prisoner.\n\nESCALUS:\nI will be so too much as you are as you are.\n\nESCALUS:\nI will be so too much as you were as you are.\n\nESCALUS:\nI will be so too much as you were as you are.\n\nESCALUS:\nI will be so too much for your honour.\n\nESCALUS:\nI will be so too much for your honour.\n\nESCALUS:\nI will be so too much to you.\n\nESCALUS:\nI will be so too much as you are as you are.\n\nESCALUS:\nI will be so too much for your honour.\n\nESCALUS:\nI will be so too ",
+    "Than the sea of the sea of the world,\nAnd then I saw the sea of the world,\nAnd then I saw the sea of the world,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea ",
+    "\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not so soon as I saw the world.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not so soon as I would say 'twere a strange.\n\nGREMIO:\nI will",
+    "\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not so soon as I saw the world.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not so soon as I saw the world.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not so soon as I saw the world.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not so soon as I saw the world.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:",
+    "the prince of the sea of the prince the sea\nTo see him to the princely season of his son,\nAnd then he shall be so strange to him.\n\nDUKE OF AUMERLE:\nI will not see the world to the common straight.\n\nDUKE OF YORK:\nWhat say you shall be the common prince of the\nshepherd's son, the sea of the sea-side, and the\nshepherd will be a soldier to the prince of the\nstanding the season of the sea-sick, and the sea\nof the prince the prince of the sea-sick, and the\nshepherd's son will be so to the prince of th",
+    "I will not see your grace and so shortly as you\nWhich you have seen your honour with your honour,\nAnd then you shall be so to see your honour.\n\nLUCIO:\nI will be so too much to be a present to you.\n\nISABELLA:\nI will be so too much to be a present to you.\n\nDUKE VINCENTIO:\nI will not so far to be a present to you.\n\nISABELLA:\nI will be so so, sir, I will be so so.\n\nDUKE VINCENTIO:\nI will not so soon as you are as you are.\n\nDUKE VINCENTIO:\nI will not so soon as you are as you are,\nAnd you shall be a ",
+    "\nGREMIO:\nAnd then I will see the world to hear him.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see him to the princely side,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world,\nAnd then I will see the sea of the world,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world,\nAnd then I will see the sea of the world,\n",
+    "\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not so soon as I saw the world.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not so soon as I would say 'twere a strange.\n\nGREMIO:\nI will",
+    "\nPOLIXENES:\nI will not see your honour.\n\nCAMILLO:\nI will be so, sir, I will be so so so,\nI will not see you to the princely princely\nAnd the present present to the princely princes\nTo the princely provoked of the prince's son,\nAnd then I will see the sea of the prince\nThat the senate of the prince that we have seen\nThe senators of the season of the sea\nOf the sea-sick of the sea-sick state,\nAnd therefore the sea of the sea-sick,\nThe senators of the sea thousand princess,\nThat thou hast spoke to ",
+    "\nPOLIXENES:\nThe gods be gone.\n\nCAMILLO:\nI will be so, sir, I will see you to the prince,\nI will not see your honour.\n\nCORIOLANUS:\nI will be so,\nI will be so so too late.\n\nCORIOLANUS:\nI will be so,\nI will be so so the people of the people,\nAnd then you shall be so strange to the people,\nAnd then you shall be so to be a present\nTo see your prophecy.\n\nCORIOLANUS:\nI will be so,\nThat I have seen them to the prince I have\nA present provoked the prince of the people,\nAnd therefore the prince the prince",
+    "\nSecond Servingman:\nWhat are you this?\n\nCORIOLANUS:\nWhat is the matter?\n\nCORIOLANUS:\nThe gods be gone.\n\nCORIOLANUS:\nThe gods be gone, the gods go with the people,\nThat we have seen them to the people, the people\nWhich the senate of the people's service,\nWhich they have seen them to the people,\nAnd therefore the season of the people,\nThat they have seen them to the princely seas\nThat they have seen the season of the sea,\nAnd then the sea of the sea of the sea\nOf the sea-sick of the sea-sick state",
+    "\nDUKE VINCENTIO:\nThe prince I have said to see him so much a subject.\n\nISABELLA:\nI will be so so, sir, I will be so so.\n\nDUKE VINCENTIO:\nI will not so soon as you are as you are.\n\nDUKE VINCENTIO:\nI will not so soon as you are as you are,\nAnd you are presently to your grace and his prince\nAnd the present provoked to your honour with you.\n\nISABELLA:\nI will be so so, I will be so so so.\n\nDUKE VINCENTIO:\nI will not so soon as you are as you are,\nAnd you shall be a stranger for your honour,\nI would n",
+    "\nDUKE VINCENTIO:\nThe prince he hath been a servant to the prince,\nAnd then the senate of his presence to him.\n\nDUKE VINCENTIO:\nThe prince he hath been a servant to the prince,\nAnd then he was a servant to the prince of the\nextremity, and the senators of the prince of the\nsight that we have seen the sea-sick of the sea, a\npearing of the sea-sick of the prince of the princes\nand the present strength of the sea-side of the\nsight that the sea of the sea-sick of the sea, which\nin the prince the sea o",
+    "\nGREMIO:\nNot this that was the world to her side.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the straight to thee.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not so soon as I saw the world.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not speak to the country's death.\n\nGREMIO:\nI will not so soo",
+    "And then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world,\nAnd then I will see the sea of the world,\nAnd then I will see the sea of the world.\n\nGREMIO:\nI will not speak to the country's death,\nAnd then I will see the sea of the world,\nAnd then I will see the sea of the world,\nAnd then I will see the sea of the sea\nTo see him to the princely service of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of th",
+    "That I may be so soon as the sea-side\nThat we may be avoided to the prince of the sea\nAnd therefore the sea of the sea-side\nThat we have seen the sea of the sea-side,\nAnd then the sea of the sea of the sea\nThat we have seen the season of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the sea of the sea of the sea,\nAnd then the "
+   ]
+  },
+  {
+   "text": "Temperature 0.7",
+   "repeated_word_4grams": 0.04854368932038833,
+   "samples_with_loop": 0,
+   "longest_repeat_median": 13.0,
+   "known_words": 98.76923076923077,
+   "turns": 117,
+   "turns_with_speaker_line": 100.0,
+   "known_speakers": 100.0,
+   "same_speaker_twice": 25.77319587628866,
+   "samples_with_another_play": 20,
+   "first_speaker_from_another_play": 17,
+   "mean_line_length": 38.29383886255924,
+   "line_length_ks": 0.0866318941116333,
+   "invented_words": [
+    [
+     "claims",
+     1
+    ],
+    [
+     "coriolan",
+     1
+    ],
+    [
+     "absolution",
+     1
+    ],
+    [
+     "spee",
+     1
+    ],
+    [
+     "busin",
+     1
+    ],
+    [
+     "discovering",
+     1
+    ],
+    [
+     "tho",
+     1
+    ],
+    [
+     "haturing",
+     1
+    ],
+    [
+     "unsuspicion",
+     1
+    ],
+    [
+     "screet",
+     1
+    ],
+    [
+     "whoremove",
+     1
+    ],
+    [
+     "rebuse",
+     1
+    ]
+   ],
+   "invented_speakers": [],
+   "samples": [
+    "\nGREMIO:\nYou think you are depart. Out of this dear love\nwith her, and the people of your grace! O heaven,\nhe maid false claims you would have you deserved\nhim.\n\nMENENIUS:\nWhat's that?\n\nBRUTUS:\nNo; he is a mighty man is coming with your subjects,\nWhen you under many things strength.\n\nBRUTUS:\nWe should have been those very words with meditation,\nWhen the matter of your grace to be the world\nThan much the purpose.\n\nMENENIUS:\nI will be possible:\nI shall not show you to the people subject.\n\nCORIOLAN",
+    "\nHASTINGS:\nTill the duke is now well to her brother prisoner\nAnd begin that shall be absolution to\nThe ground of the greatest pleasure of our heads.\n\nBRAKENBURY:\nDouble you woman?\n\nCLARENCE:\nWhat is the had you here?\n\nGLOUCESTER:\nTo shame against the truth of the duke\nShould make me banish him to her man.\n\nYORK:\nIf I will not be plain, that I live\nI am so great to be an east of such a\npeach of the people and a king.\n\nGLOUCESTER:\nAs if thou hadst thy life and all a proper life\nTo bloody with spee",
+    "And 'twas a player of the truth of such game\nTo be as any more.\n\nPOLIXENES:\nO, that think'st thou in my children is such ready.\n\nCAMILLO:\nO my lord, my lord.\n\nPERDITA:\nSir, I am like to see your grace in tribunes?\nWe are they then? What should be so? What\nsay you do do? I shall see your body?\nYou would the king is not your son with the way.\n\nFLORIZEL:\nNo, my good lord; 'tis none that kind him in.\n\nLEONTES:\nWhy, how it is thy life?\n\nCAMILLO:\nNay, by my wife is going: let him be born,\nThat a busin",
+    "\nCLARENCE:\nWhat careful lady will make me but kill them,\nMy life is since the hands of your report.\n\nKING RICHARD III:\nWhat says my mother father?\n\nBUCKINGHAM:\nMy lord, I have been so but to speak.\n\nQUEEN ELIZABETH:\nAnd he came to save the beggar's to me.\n\nKING RICHARD II:\nWhat news? come, my lord?\n\nQUEEN MARGARET:\nNot Warwick deadly, when thou hast thy face?\n\nKING RICHARD III:\nA man, by thy heart, in my sovereign lord,\nWhat with the sun that news shall be so.\n\nEDWARD:\nIs it a most note of the t",
+    "\nKING RICHARD III:\nRomeo! what is dead as many a man?\n\nKING RICHARD III:\nAnd when I dare too, that I say? I will speak what.\n\nKING RICHARD II:\nNor how he is, in revenge, you must be so,\nI was afresh rest in golden journey,\nThe great discovering beats to his friend.\n\nHASTINGS:\nIf he would be the fire of Virtue's husband.\n\nGLOUCESTER:\nI shall read you.\n\nGLOUCESTER:\nYet need no friend, that she was not sure.\n\nLADY ANNE:\nWhy then?\n\nGLOUCESTER:\nHad not, my lord?\n\nGLOUCESTER:\n\nDUCHESS OF YORK:\nI will ",
+    "Than I have been so doubted than this life.\n\nBENVOLIO:\nI have done, sir, where he shall be so?\n\nTRANIO:\nO, pretty Grey, I thought the charge of the\nsweet brows work, the friar and self-willing,\nWhich they shall convey them marriage so\nThou hast a grace to put him and in my head,\nAnd in the mistrust of my love\nWith soul for war to her babe: I do thee\nUnless they shall stay and step in sorrow,\nGive me the patience and the wall of death.\n\nPRINCE:\nBut first thou this speak? thou hast stay'd,\nAnd tho",
+    "\nLADY CAPULET:\nGood my lord.\n\nNurse:\nAy, for my lord, peace!\n\nNurse:\nDo you be here!\n\nCAPULET:\nWhat's the neck? O gracious prince, do not be\nI never be so for loved: if thou hast stay\nIn thy bosom is it so too request I\nThat may be so that which I have been done;\nAnd then I come, not to thy life?\n\nNurse:\nGentleman:\nCommend me to thy son, our kingly speech.\n\nCATESBY:\nSo do not so, my lord.\n\nCLARENCE:\nI say, I have made thee safeguard,\nI have the friar to thee the true winds,\nHis haturing seated i",
+    "\nGREMIO:\nNot thy wife! and so will I see thee! I cannot go.\n\nGREMIO:\nThen, I have tender died thee since I speak,\nEven to my gracious lord.\n\nGREMIO:\nI do beseech you, but, as you would have some house\nto see her to our good friends.\n\nPRINCE:\nGood mother, sir, and fair children, have you still\ndo you promised you come not.\n\nVOLUMNIA:\nYou unsuspicion.\n\nVOLUMNIA:\nWhat say you have well been a villain's hand.\n\nVOLUMNIA:\nSo much a prayer that which I was a screet.\n\nVIRGILIA:\nA most soft that let him ",
+    "the whoremove I am sure.\n\nESCALUS:\nI can tell your good lord, sir, you have ready the\nrebuse your hate.\n\nISABELLA:\nFor I would be heard made the gracious side\nTo make the better parted of my treasure,\nAnd seek how these honour, which is your king!\n\nDUKE VINCENTIO:\nIt is the fair man where you shall have no prince\nFor no more than you would have found you to do to\nyour gracious lordship.\n\nLUCIO:\nI think you well, sir?\n\nDUKE VINCENTIO:\nWill you were better do to the prisoner.\n\nLUCIO:\nThe worship i",
+    "But he shall please you to me as I am,\nThough from the people shall be found, and make\nTo make it foul a dearest blood to the gates\nOf this thrones, their death before the mars:\nThe highest troops that he hath made me melancholy.\n\nSecond Murderer:\nIn the most desire of your patience, but he hath\nshown as he hath sent to Coriolanus. Hear me, my\neach one man; I think it were all estimation and\nso much denied with the grace of free as the charge\nas many for his sisterhood and the morning.\n\nKING RIC",
+    "\nGRUMIO:\nNo; there is no more nor money.\n\nGRUMIO:\nThe country of the dead.\n\nGREMIO:\nThe bastard duke is the father from the throne!\nBut 'twas a king, I am sorry to know.\n\nTRANIO:\nAnd in the time of the prince I have scorn'd\nThe people but a warrant should have none death.\n\nGREMIO:\nAnd she may be gone, I have seen them at the\nair perform'd and no remedy to his country, that\nin you are so fair to the base of sacred silk, good\ntrue, that you go? But you'll know her hearts our life.\n\nTYBALT:\nGo tell",
+    "\nGLOUCESTER:\nWhy, what say'st thou, it is the wind with nothing.\n\nLADY ANNE:\nBe ready to the king, and the satisfy\nThe death of England's execution,\nAnd that the deadly shame, and all present,\nTo understand up the soldier in the king.\n\nLADY ANNE:\nCome grow to see the cause.\n\nGLOUCESTER:\n\nGLOUCESTER:\nNow, by my children how the sun should say\nTo make me what was before I speak:\nI have ready to make my services for thee.\n\nLADY ANNE:\nNow fares here be not with my death;\nLet in the word of this appr",
+    "\nPOLIXENES:\nHave you well done to more hearing.\n\nCAMILLO:\nLet me say ever I know I will hear a man\nProvost, and hereafter.\n\nCORIOLANUS:\nI have done so from him which you have no doubt?\n\nCORIOLANUS:\nDo not say 'twill prove him.\n\nCORIOLANUS:\nNo longer than I have seen no more than mine.\n\nBRUTUS:\nI will not speak with him; and we shall be consul:\nHe was not so late.\n\nSICINIUS:\nYou are welcome to:\nTherefore, come on.\nThis bawd is low?\n\nSICINIUS:\nWe are rest told us:\nI am but not to the power, I will",
+    "\nHERMIONE:\nHow now! what say you to your place, you wake.\n\nLUCIO:\nI shall be so, sir, whom you shall come.\n\nLUCIO:\nThank you, sir.\n\nPOLIXENES:\nFor your son, I'll speak offer them; go what do\nyou are not heard it, as thou wast as many wishes\nave you to me at your private prince.\n\nThird Servingman:\nHow! what a devil shall be true.\n\nDUKE VINCENTIO:\nThe more for your rage; and you have told him to\nhes? any thing in the sides that hath consul: how\nhe shall behold them from the death of his good\nfor a",
+    "\nSecond Citizen:\nWhy, you have comes a chamber son?\n\nThird Citizen:\nAy, if thou hadst pass'd upon't.\n\nMENENIUS:\nThou hast a true fellow of your company.\n\nBRUTUS:\nWhy, thou dost not be contracted and cry\nTo his benefit which you puts no better.\n\nBRUTUS:\nWhat, are you pleased the princess of this fair,\nWhich knows methought he would be in this grave?\n\nBRUTUS:\nThe most beard of the high absence and his face,\nWhich we should remove them home: we shall be safed\nThat have controlp'd and send upon you,",
+    "\nDUKE VINCENTIO:\nWhat is it?\n\nDUKE VINCENTIO:\nO, I warrant your sisterhood to be his body's mouth;\nThe very sceptre and shall have me spite\nPersuaded me to the thing of a chance,\nAnd that you are caught you are tomorrow.\n\nDUKE VINCENTIO:\nSay there's no common to prison your honour.\n\nISABELLA:\nMy brother prove my country, and he hath no\nprovost not to the judge of her to her, they may\nnot know the city of my sovereign, and he were break'd\nto see his hands anon: if he did welcome him bear\nher born",
+    "\nLUCIO:\nI think so, sir, a man of a word for what is the\nmaid, and I am in your lord, what I have found my\nbesides her back in Rome that have been mercy here.\n\nDUKE VINCENTIO:\nProvost, good father; if you be starried to him.\n\nLUCIO:\nThis is the father's good friend, you call you both,\nYour honour have I well upon you all to beat\nThe pretty vow. This is the right: you were well\nSo yet have no more mistress than you were privy.\n\nESCALUS:\nI can learn your lordship to Rome; sir.\n\nISABELLA:\nI have no",
+    "\nBENVOLIO:\nBut see him what say?\n\nMERCUTIO:\nI do beseech you, sir; for I have heard you speak.\n\nROMEO:\nWho knew your grace read there?\n\nMERCUTIO:\nThou art a marriage, my lord.\n\nROMEO:\nAway!\n\nROMEO:\nO, that my wife is with the advertise!\n\nROMEO:\nThou wouldst have forsworn my soul, and do good.\n\nMERCUTIO:\nWhat, is thy charity? What may'st thou do?\n\nNurse:\nWhy, then? what noise? what may be thine? O, thou art\nsay, not out of a fairer talk: do I to thy book:\nI would the gentle house of Montague's de",
+    "That ever he says the blood of the lip\nIs do not so such a day and you.\n\nMENENIUS:\nSir, you must perform:\nThe gods begins for your deaths, unshall a noble\nSo such a day shall seem your appetite: we'll be\nThe fire will employ you. Therefore we will not\nI'll pray you, sir, I have till I move\nA back of such the which we have been good to say;\nAnd but to make him begin to him and his name,\nAnd put him all the queen and things pierce:\nSay, then the heads of the object in the bottom\nIs the dangerous p",
+    "With my troth have this ground.\n\nLEONTES:\nNo, I'll make me speak.\n\nLEONTES:\nI have no better time, that I have forgot,\nSuch as to offer.\n\nLEONTES:\nWhat says he is?\n\nLEONTES:\nThen, gentle Paris, and thy neck, the world,\nAs if thou quote'st not the noble duke\nOf the way with false and some grief,\nBut as he is more to be her to the tears,\nI beseech you, sir, is a prince man no sight.\n\nCAMILLO:\nI true, I'll send you well and my lord.\n\nPOLIXENES:\nThe law have power for your country's eye\nDo any of th"
+   ]
+  },
+  {
+   "text": "Temperature 0.7, top-k 10",
+   "repeated_word_4grams": 0.1031037414965985,
+   "samples_with_loop": 0,
+   "longest_repeat_median": 13.0,
+   "known_words": 98.88154550076258,
+   "turns": 110,
+   "turns_with_speaker_line": 100.0,
+   "known_speakers": 100.0,
+   "same_speaker_twice": 21.11111111111111,
+   "samples_with_another_play": 20,
+   "first_speaker_from_another_play": 17,
+   "mean_line_length": 38.82775119617225,
+   "line_length_ks": 0.06834384799003601,
+   "invented_words": [
+    [
+     "twelves",
+     1
+    ],
+    [
+     "busin",
+     1
+    ],
+    [
+     "downrighteous",
+     1
+    ],
+    [
+     "bo",
+     1
+    ],
+    [
+     "mothe",
+     1
+    ],
+    [
+     "liv",
+     1
+    ],
+    [
+     "whoremove",
+     1
+    ],
+    [
+     "thrones",
+     1
+    ],
+    [
+     "b",
+     1
+    ],
+    [
+     "dev",
+     1
+    ],
+    [
+     "beheaven",
+     1
+    ],
+    [
+     "aufidiu",
+     1
+    ]
+   ],
+   "invented_speakers": [],
+   "samples": [
+    "\nGREMIO:\nI cannot go with me to the consul.\n\nGREMIO:\nI have said to shame and worthy heart.\nI am a subject?\n\nANGELO:\nMy lord; I will be so more to death:\nThis is the world that will I do not see.\n\nMARIANA:\nI do beseech you, to stay you as my lord.\n\nDUKE VINCENTIO:\nHe spake my lord.\n\nDUKE VINCENTIO:\nI know your grace will shame off the duke.\n\nISABELLA:\nWhy, thou dost not so?\n\nDUKE VINCENTIO:\nThe man it twelves in the world.\n\nISABELLA:\nO heavens! what think you well, till I be absolved\nto your sin",
+    "\nHASTINGS:\nTill the duke is now well to her brother Corioli\n\nSAMPSON:\nSir, what a word is this, is not so.\n\nGREGORY:\nWhy, then men are well.\n\nGREMIO:\nIt is a word of what, my mother is the state of words,\nI'll send you on the wind of your house.\n\nGREMIO:\nThere is the matter, miserable lord, you speak, and\nthe letters of my true wife.\n\nMARIANA:\nAy, sir, I will not stay to come.\n\nDUKE VINCENTIO:\nThe people have been but a prince of sorrow\nThat I have made her ladies and break and thing\nTo be so to",
+    "And we must not great to me the morning.\n\nPOMPEY:\nI thank you, sir.\n\nISABELLA:\nHe was a fardel.\n\nDUKE VINCENTIO:\nTake your heart is not made to speak in a word.\n\nDUKE VINCENTIO:\nHow now, my lord?\n\nProvost:\nA business that I speak.\n\nDUKE VINCENTIO:\nBe remedy, you must have some speak to you.\n\nLUCIO:\nThis is a guest.\n\nDUKE VINCENTIO:\nWhat a man shall be most forsworn, if I will not\nhumbly since more at once again.\n\nDUKE VINCENTIO:\nWhy dost thou hadst some person first as thou art\ndelivered a busin",
+    "\nCLARENCE:\nWhat careful lady will make me but well;\nIt is sure as I saw her best should be made,\nShow the downrighteous company here,\nAnd you shall have shown your person.\n\nKING RICHARD III:\nWhy, then, good Catesby? or did I go this?\n\nQUEEN ELIZABETH:\nMy Lord of Buckingham, bear him should not such false,\nAnd what we say the thing is to live and true.\nWhy, then, then I have too do a medal,\nAnd then in present crown his body's part,\nAnd make the true and looks all the seas,\nAnd then against the t",
+    "\nKING RICHARD III:\nSo much as mine heart me: hear me please:\nSome hope to me, and I was beheld to me.\n\nGLOUCESTER:\nNow what is the matter whip in thy fortune's son?\n\nBUCKINGHAM:\nMy Lord of York, that the king my lady's cheek,\nAnd I detest death in thee shall be a traitor.\n\nGLOUCESTER:\nI am sure, my lord, you will call you do,\nAnd I have done, and you must be a shame\nTo see him then at all the princess,\nAnd shall be pass'd, to the truth of him.\n\nKING RICHARD II:\nWhere is, my lord?\n\nGLOUCESTER:\nBo",
+    "Than I have been so doubted than this life.\n\nBENVOLIO:\nI have done, sir, where he shall be so?\n\nTRANIO:\nO, bring me for the duke.\n\nGRUMIO:\nWhy, then? the day is the general of the sea.\n\nSecond Murderer:\nO, you sir! what command and so?\n\nGRUMIO:\nO gentleman, and bear your ways to lose\nThe first of his wife of her brother, having now\nBecause I do the world to see the harm to prove\nAnd never cannot be absolute to come\nTo what a gracious man of my son,\nI cannot tell him and the world to hear\nA mothe",
+    "\nLADY CAPULET:\nGood my lord.\n\nNurse:\nAy, for my lord, I say, this good gracious lord,\nWhere I wish a battle and draw our tongue,\nI do not be dead before the wall.\n\nNurse:\nHow now! what's the duke?\n\nCAPULET:\nWhere is my wife? what say you well!--\n\nNurse:\nSo do, good deeds by you.\n\nCAPULET:\nI hear? how they'll have her silver feeling was,\nTo which is not the head of their short,\nWherein the mother of the good shame,\nAnd he did think on their fire arms\nHave minister'd his son, but hath he had been\n",
+    "\nGREMIO:\nNot thy wife! and so will I see thee! I cannot go.\n\nGREMIO:\nThen, I have tender to thy sir, in what mine\nMay do hear, my lord.\n\nGREMIO:\nHow do you have, sir, but, as you would have so\ndanced you see you to part! There is a child!\nYou have done to the lady and his colours,\nBecause I do buy the proof of the law,\nThat thou hast lead'st in the cloudy mouth\nIs as the senate would play the first shall be;\nFor many other dies, and therefore the store.\n\nROMEO:\nI thought thou hast a man that liv",
+    "the whoremove I am sure.\n\nESCALUS:\nI can tell your good lord, sir, you have provoked from your grace\nAnd that you soul may prove your soul's should.\n\nDUKE VINCENTIO:\nThis may she shall be more for this command.\n\nESCALUS:\nThe contents of your minds?\n\nELBOW:\nWell, and should be past the father of the people,\nand by the day of the prince, and therefore be heir\nthere; better his babe: they are not so to hear\nagainst him.\n\nESCALUS:\nWhat may not, how they had been so doubted to see\nthis present father",
+    "But he shall please you to me as I am,\nThough from the people shall be found, and make\nTo make it foul a dearest blood to the gates\nOf this thrones, their persons are friends\nWith blood, and not as well as they are touch'd,\nWhen as the deep of death is made a tear:\nThe least is not to the truth of my master\nTo provide my poor lordship about my brother,\nWhich my brother, and my gracious lord,\nAnd show not from the more and low of gentleman.\n\nBUCKINGHAM:\nMost temperately and the morning to thee:\nB",
+    "\nGRUMIO:\nNo; there is no more than my lord?\n\nBENVOLIO:\nTut, what is the deadly bitter, he is her so;\nI'll tell him from the thoughts of his head;\nBut if thou be taken, thou comest me in,\nAnd thou hast spoke a strange scarcely souls,\nI shall be the greater heart of the commons.\n\nROMEO:\nNow I, she was, and the king's bones of war,\nFor thou must need not stay it. What art thou livest?\n\nJULIET:\nA cousin and all the wrong of the harm\nThat he that is not the world into the sun.\n\nJULIET:\nNow I, the dev",
+    "\nGLOUCESTER:\nWhy, what say'st thou, I will hear thee say.\n\nLADY ANNE:\nNo, noble lord, this is the duke;\nWhose garlic was the world about the king.\nBut, what a time is not thine?\n\nGLOUCESTER:\nWhy, what's your daughter's good father of this.\n\nLADY CAPULET:\nThen shall I be too soon my gracious lord,\nAnd with all school-blood of these souls\nAgainst the treasure of your presence,\nI would not do it not. The king is not too late,\nAnd but her fair castle in this breast,\nAnd then in their sighs throne or",
+    "\nPOLIXENES:\nHave you well done to more hearing.\n\nCAMILLO:\nO, I have seen\nThe word a soldier tale to me; I was too face\nWho is the best of their stripes.\n\nCOMINIUS:\nThe beheaven sons of the world, he'll call you.\n\nCORIOLANUS:\nHe's soon and talk of things, that you may not speak;\nFor save your birth works; and then you were at\nThe power of Rome, you are a present friends\nAnd proclaim your promises are better sound.\nThis day for Isabel! that you may be crown'd,\nWhy then you are not to you.\n\nAUFIDIU",
+    "\nFirst Servingman:\nIn all this man being so too much a fardel better.\n\nSecond Servingman:\nI will distract them about the world.\n\nFirst Servingman:\nHe has none of some power it is; and he hath an embrace\nhim.\n\nFirst Servingman:\nHe said to see his person, he was not put o' the\nshepherd: all their sons: they have trust him for't.\n\nMARCIUS:\nWhy, no more, hear her masters: why shall be stone,\nWhen these are fall for thee? I'll swear them.\n\nMENENIUS:\nNot then he would speak to hear; for he was\nThe tra",
+    "\nSecond Citizen:\nWhy, sir, by your majesty, what did you make it this?\n\nSecond Servingman:\nI have been so way to have you and which he hath\nband fair profanely, he shall be since the way\nand thus had like a good traitor to the people, for\nwearing the better, and which he hath caused it so.\n\nAUTOLYCUS:\nO let the matter of the fearful mind, in that words\nbe a grave, the midst make him strike to prove him.\n\nClown:\nHe said it in a service to the stain of the world\nand call him passion as my heart wi",
+    "\nDUKE VINCENTIO:\nWhat is it?\n\nDUKE VINCENTIO:\nThese words; and I may be true, sir,\nI speak a charity tale.\n\nLUCIO:\n\nISABELLA:\nI must be so.\n\nISABELLA:\nI am sorry, I am a proporture of\ncase, you shall be so in a true business of your\ncompanion.\n\nDUKE VINCENTIO:\nAnd yet you see it.\n\nDUKE VINCENTIO:\nI know the which to me!\n\nDUKE VINCENTIO:\nI do beseech you, sir, sir; I am so deal to move\nme you to see the man that have pound about your\nbefore your companion another.\n\nISABELLA:\nI' the like a crack, ",
+    "\nLUCIO:\nI think so, sir, a man of a word for what is the\nmaid, and I am as in this.\n\nDUKE VINCENTIO:\nThis is a convent bastard, to her affection, if he\ndhave not the proclaim of complaint. Farewell.\n\nDUKE VINCENTIO:\nWhy, then?\n\nISABELLA:\nI have said, and here's a house: I will find\nYour crown so doubt. The noble lady are gone\nIn tribunes to be true strength.\n\nDUKE VINCENTIO:\nSuch a wise hand the senators.\n\nISABELLA:\nWhy, there's the measure of the duke\nShall be the shadow of the crown, and the p",
+    "\nBENVOLIO:\nBut see him what say?\n\nMERCUTIO:\nI do beseech you, sir; for I have heard you speak.\n\nROMEO:\nWho knew your grace shall be born. This is a thousand\nthat I was so bold, that I have brought a better.\n\nROMEO:\nWhy, then? ah, what news? what is the ward?\n\nNurse:\nGood mark, away! what news?\n\nNurse:\nI will die, I pray thee, and my son--\n\nROMEO:\nO, that is not mad I not to thee so, I must not\nmatter than what I have ta'en to say?\n\nJULIET:\nO leave, good father! there's none must be so\nFor many m",
+    "That is the likely seven as thou art a scorn?\n\nBUCKINGHAM:\nWas an honest face: it is it to prithee\nA word of late, a good fellow to the duke:\nWhen a deep made the harmy shall seem but\nA present of the troops of the dead bones,\nMy selfsame heads of the soldier's slaves,\nBut therefore I'll desire thee show thee here.\nI have been bound to all my soul for trial,\nAnd he hath done, to be so battled at the mortal\nOf my son with his grace, to the world:\nThis is thy brother's heels; and let thy hands\nSha",
+    "With my troth have this countenance.\nSirrah, for the warlike divine and faithful mother,\nIn princes not to-night; which were you not my\npress your tongue.\n\nFLORIZEL:\nNo, my good lord.\n\nPAULINA:\nYea, sir, that's he then?\n\nLEONTES:\nI then think you are believed.\n\nLEONTES:\nWhat, what company!\n\nPAULINA:\nSir, to your honour.\n\nPAULINA:\nWas the better whom?\n\nLEONTES:\nThis is a man shall. This is the drunk:\nHow seem'd to me, how my son is sin strange.\n\nCAMILLO:\nIt is! I speak to the prison of all the se"
+   ]
+  },
+  {
+   "text": "Temperature 1.0",
+   "repeated_word_4grams": 0.0,
+   "samples_with_loop": 0,
+   "longest_repeat_median": 8.5,
+   "known_words": 96.33173843700159,
+   "turns": 75,
+   "turns_with_speaker_line": 98.66666666666667,
+   "known_speakers": 100.0,
+   "same_speaker_twice": 10.909090909090908,
+   "samples_with_another_play": 19,
+   "first_speaker_from_another_play": 17,
+   "mean_line_length": 40.06161137440758,
+   "line_length_ks": 0.08065277338027954,
+   "invented_words": [
+    [
+     "offenced",
+     1
+    ],
+    [
+     "whati",
+     1
+    ],
+    [
+     "tink",
+     1
+    ],
+    [
+     "shunn",
+     1
+    ],
+    [
+     "destraying",
+     1
+    ],
+    [
+     "fillars",
+     1
+    ],
+    [
+     "vinc",
+     1
+    ],
+    [
+     "vansals",
+     1
+    ],
+    [
+     "boundly",
+     1
+    ],
+    [
+     "feelents",
+     1
+    ],
+    [
+     "fest",
+     1
+    ],
+    [
+     "consequend",
+     1
+    ]
+   ],
+   "invented_speakers": [],
+   "samples": [
+    "What, how couldst thou art departed with the king?\nNot have my life, here be thought you are:\nHold your mind most far request I find us\nProclaim your person: you let us feel me upon\nI have to change you have gotten before\nI to leave you sure to be a kind out welcome\nThan you were too the wise, not offenced borne.\nHow now! whatI will be done?\n\nSecond Citizen:\nWhere is he to abide.\n\nFirst Senator:\nPeace, deserve me not, I have prevent your faces,\nHe makes me here in this. Your knees that seeks the",
+    "\nHASTINGS:\nTink I am sorry than you, till the English,\nTo shunn you your saints, and your cell,\nThan York stand by, your hope importune and friends.\n\nBRAKENBURY:\nDoubled you on.\n\nMARIANA:\nGood morrow, Camillo, I'll shape you not;\nAnd I will be destraying to refuse it.\n\nDUKE VINCENTIO:\nNoble pleasant to traitor with my life of jewels.\nBy any holy flesh of war, now at lands\nUpon the royal speechless of her compass? I pray the\nbeing something.\n\nISABELLA:\nAs fillars, if noble compass her?\n\nDUKE VINC",
+    "And 'twas a play--mock you for it, sir,\nIt is a rack'd weak together, 'pardon' of you\nLest to call along at many vansals ready:\nFor is the vantage of Hereford, you may be come.\n\nHASTINGS:\n'Tis found to me: never voices more up.\n\nGLOUCESTER:\nWhy dukes grow you untimely we say her,\nHis father, villain, thou wilt call thee on.\n\nGLOUCESTER:\nHark me, sweet mother! what news with name?\n\nLADY ANNE:\nThat's the man! and your lords' mother and the\nWhich add boundly shows, as if you do.\nO, he, in Leave Men",
+    "\nCLARENCE:\nWas not before he knew man; who makes me but it,\nBut how it feelents more. By your plain, you'll bear\nThe beauteous pleasure the fest to heaven your limits:\nMark were that, our pains far speed the acts!\n\nQUEEN ELIZABETH:\nShe hath earth got to his honour in my life.\nYou do not humbly such fire with my hand:\nThy dead he hath, well come, to be gone!\nI could not lose thee be myself, what they\nMay be in cup their own thy desperate speed,\nMost gracious sake, the secret hath must rend were\nA",
+    "\nKING RICHARD III:\nRoyal consequend with me: hear me, lords:\nShall I was your leave you betwixt a pack-bey.\n\nKING RICHARD II:\nWell, to take the heart; but I, instructor,\nHow uncle George hath proved the duke of England;\nAnd that Henry looks on the earth,\nAnd we'll be avoided with an oath by thee.\n\nSTANLEY:\nSee on his bridegroom. I shame not us;\nWhere it was this to regal Pino's very trade.\nCome, sir, you know you are up, Richard.\n\nKING RICHARD II:\nCousin, my cousin, where he provokest there?\n\nBU",
+    " not pass'd, you must not sure--to straight\nYour grace, let no less tender your pass:\nThe son to-day is the slave, sir, I thought;\nAnd, asking, but as to be wisely viewing,\nWith marking their mother! they see him thus.\n\nKING RICHARD II:\nBe gentle to any indeed; but I will be king.\n\nRICHARD:\nI do he die, but his fortune for Richard;\nBut we must stay, which they'll do themselves.\n\nEDWARD:\nI do not fear, when this?\n\nDUKE OF AUMERLE:\nShe may be my son, I come, a ravenspurgh;\nAnd she as mountain town",
+    "\nLADY CAPULET:\nGive me your abuse. But, cruelling too:\nWhat, this good granding with death Angelo\nWas fourteen upon Rome, oppung a day:\nNoble lord, here come the sister strike occasion;\nThen is free right's so rid-to slave is vantage\nA lawful woman is bondaged by a treacherous speed\nA straight upon the day may please smell get\nHave said over keeper to dispose my blood\nWill come away to the next nobleness,\nOr have my ruthless cursed, O vain George,\nExpedient, treatening made births using it.\n\nQUE",
+    "\nGREMIO:\nYou do read toad to have him a court!\n\nGRUMIO:\nBy me, good friends!\n\nGREMIO:\nThe peoples had, begins in this duke's grace:\nO woful times the matter that the ground,\nShall Rome come something news as for the number,\nI will remember a man that must tear to face.\nBut bless her troth, the worring hour my peace:\nAnd if compell I sue unsuspicion.\n\nHERMIONE:\nGood my lord,\nI tell you, I would we know you have your vantage\nAs you will seem yours.\n\nMENENIUS:\nI'll sunder your highness are upon you",
+    "the whoremove I am likely to be so encounter'd\nThat we to this good day. I cried 'His reason,\nA pleasing reason; I owe thou hadst me farm,\nAnd, by my young unsafely prince's scene,\nHe shooks the purpose of your monument,\nBut concludes your kingdom is to peace.\nWhat have you faint may go. If I say God\nIs now your chamber, a piece thereof,\nNorthing with a grace upon her tender battle,\nThe freshest wealth: your popular pity,\nAnd fast his inward and sacred so first your chamber;\nFor he wakes off her",
+    "By fair rather pursued with the consul being friends\nSo soon-ship, to remembrance, as chiefly,\nMay not be craft's gone, though answer'd grace\nExcess of luthless blood as he hath said i' the promise\nThat you can become, blessed banishment\nIf love all ignorance to beg this blood:\nI'll grink the life was past my lord from her,\nOr llet near not my evils did but not live,\nO, not love some spark-to the hour names.\n\nEDWARD:\nNay, for thy valiant king and drop Clarence,\nWheresoever thou thought so doth a",
+    "\nGRUMIO:\nNixt.\n\nPRINCE EDWARD:\nSir, he is not too someo other than he did:\n'Tis brother back, then! how is he they stood?\n\nNORTHUMBERLAND:\nWhy, how now, thou art dead, thou cursed me in,\nFor thou hast spoke a strange comfort and woe.\n\nBISHOP OF CARLISLE:\nGo you you do them to the Duke of Northumberland.\nThen question Hastings, when we would be part,\nI'll make you bleed tGrey, would you peace to the\nAre you so near your grace again with child?\nBut your honour into such love in Gntium,\nWho can enc",
+    "\nVALERIA:\nNow, good my lord.\n\nVOLUMNIA:\nI shall not scarcely simple.\n\nVOLUMNIA:\nIs't be true, sir, no, no. Pray, you wear the cause.\n\nVOLUMNIA:\nIt is.\n\nMARIANA:\nThen thou hadst done to be with us, for you.\n\nROMEO:\nI have died I pain up to tell you; for her favour\nmercy I can wish you with breading friendly\nThey have be power in secret pleasure with the world\nCan promise me for let an understanding.\n\nROMEO:\nYou have all sweet thousand nights as thou never\ngreater all the singless deaths; the righ",
+    "\nPRINCE:\nNot more.\n\nLUCENTIO:\nLet not the children,--\n\nMERCUTIO:\nNo, every silence will hear a strength.\nNow, tell me, how sours have I swearing him,\nWill he had so stay heaven as he's never grace.\n\nHERMIONE:\n'Tis so.\n\nDUKE VINCENTIO:\nBelieve you think you. And ye wonder!\n\nMENENIUS:\nHow! neither I pray!\n\nVIRGILIA:\nLet's away.\n\nVOLUMNIA:\nThen come down upon a poor man at Aufidius.\n\nBRUTUS:\nI do not join'd to speak, for your grave remains,\nAnd set our city prople: then but not your voys\nEre I will",
+    "\nHERMIONE:\nHover you\n\nTRANIO:\nBut you must content to his professary.\n\nsenators, sir, what! why came you me think, by near;\nAnd pluck'd my purpose: if you'll not speak.\n\nCORIOLANUS:\nI have for ne'er mass your worship in sorrow\nComes his old friends, but, as you, you should\ndo see me to live.\n\nMENENIUS:\nAll thoughts in him, 'tis pupil each.\n\nFirst Senator:\nCome, corn.\n\nMENENIUS:\nSwears he may read it so: for what often of this?\n\nCOMINIUS:\nNo more of their queen, as you shall kiss you to't\nThan en",
+    "\nSecond Citizen:\nWhy, you shall be my prettiest.\n\nSecond Servingman:\nHe is, worthy mind.\n\nSICINIUS:\nWe like you pity'd to her which he hath borne\nagainst your face and rob?\n\nCORIOLANUS:\nEver thus, a very maid,\nI never disposition, stop but both,\nYour best good.\n\nPOLIXENES:\nHave you with me; And you have been good to our\nsternal: whom it was. How comes your good royal maid\nman: what a was had spoke off, since I warrant your mother!\nWill you say you to quake, and leave to him.\n\nCAMILLO:\nWe will re",
+    "\nDUKE VINCENTIO:\nWhat's their own with victory lost.\nThis same I call her on to it, being known.\n\nDUKE VINCENTIO:\nNo, as thou hast made.\nGive my sister, son of this apparel painted still;\nLook from a longer man tomorrow stood\nUpon the Lord Marcius, yet commissions\nWe are defending with thy masters; for one\nWherein thou darest this dangerous queen\nAt upply their kind at envious book,\nNot as in the designment in a kind\nFrom wor'd bloody father's flost and dangerous,\nAnd then but she is as deal pre",
+    "\nLUCIO:\nI tell me here, sir, how I cannot know I know you.\n\nDUKE VINCENTIO:\nAwayl, alas, premedy! for I can proceed:\nI beseech you, truly; for if it had he dead,\nBecomes a sking of heaven. Farewell.\n\nDUKE VINCENTIO:\nWhy holy heart do, to this words attend you,\nAnd you can bear, if my lord, you see, who speaks\nFor I must grow take life: the vow. Come, ho!\n\nLUCIO:\nI will see her: but I have no more,\nHer master than his time.\n\nDUKE VINCENTIO:\nNorfolk, were well quoth a judgment present to the\ncompo",
+    "\nBENVOLIO:\nBut sehold me not: I would justice men again.\n\nROMEO:\nA further than I may know say 'tis a barbard:\nBy hope hath striken both her brother.\nTo answer it off well-speech'd, some hands of false\nAs I, as nothing, is the dishonour'd poison in the\nbeard; but treacherous of his eye: go hither think\nme on this face and come to find our noble bonds.\n\nDUKE VINCENTIO:\nYou say that makes him full to lie.\n\nESCALUS:\nDo you speak soundly in your deputy,\nAbout a good peering: you bear him not true\nA ",
+    "That ever he says the blood which we are,\nTo pleasing up the way for souls, and these were\nMy time thy noble prayers good for justice.\nHow now! what nobility\nPuts he was a bawd; make that blind out of thy extremest disease,\nby justices murder with the visitate policy:\nIn I must will I more than this show:\nSome woe about in Saint George and young Edward's?\n\nPRINCE:\nO God, my lord, I'll be lost upon you;\nFor my good son, and shake beats your blood:\nAn so true, that in my errand, I could do\nMyself ",
+    "Within my peril and suit but this affair shame\nIs not to-night: Yet all uncertain'd all the\nreit in no ground.\n\nMARIANA:\nYou Edward night:\nHe took it as is my son\nAs she shall bear him by his highness' heaven\nWill yyour living be question; four hand,\nAnd gdo you thither than are as can beggar\nTo be as he is prevail'd, whose stars ears,\nI beseech you, sir, is a prisoner winter'd,\nYour steed partrial times, which is my heir\nAs I owe unnatural lent them. Now, no, for you'll\nThree, and you are borne"
+   ]
+  },
+  {
+   "text": "Temperature 1.0, top-k 10",
+   "repeated_word_4grams": 0.0,
+   "samples_with_loop": 0,
+   "longest_repeat_median": 9.5,
+   "known_words": 97.94026776519053,
+   "turns": 87,
+   "turns_with_speaker_line": 100.0,
+   "known_speakers": 100.0,
+   "same_speaker_twice": 8.955223880597014,
+   "samples_with_another_play": 20,
+   "first_speaker_from_another_play": 18,
+   "mean_line_length": 39.25352112676056,
+   "line_length_ks": 0.033698201179504395,
+   "invented_words": [
+    [
+     "shearings",
+     1
+    ],
+    [
+     "prodigally",
+     1
+    ],
+    [
+     "perjurious",
+     1
+    ],
+    [
+     "tink",
+     1
+    ],
+    [
+     "greats",
+     1
+    ],
+    [
+     "balt",
+     1
+    ],
+    [
+     "weddin",
+     1
+    ],
+    [
+     "blace",
+     1
+    ],
+    [
+     "leinshire",
+     1
+    ],
+    [
+     "laughoused",
+     1
+    ],
+    [
+     "willive",
+     1
+    ],
+    [
+     "childeth",
+     1
+    ]
+   ],
+   "invented_speakers": [],
+   "samples": [
+    "What, how couldst thou art departed with the hard,\nAnd he was hearing and deep-shearings thrills,\nWhich, it was a far before our side?\n\nPARIS:\nThou wilt show your grace of laments' prince, to\nchange you had required in prodigally, whose subjects\nmore may but we may stay at Paulina.\n\nPOLIXENES:\nHow! why, nothing? as they are such friends?\nThe want hath friends for your gates. An after\nWhat in this good talkest he is come? Take you, lords,\nHe'll bear me with his perjurious mercy!\nYou do the best: ",
+    "\nHASTINGS:\nTink I am sorry than you, till the punishment,\nThis dead-swift and dissembling tender sins\nTo father by a great pale of his part.\n\nWARWICK:\nNoble Lord Dorset, we'll not be spoken by,\nBe not the death of soldiers at thine own life,\nWhich strong shore to die.\n\nDUCHESS OF YORK:\nThen, ten thy subjects, let me follow thee.\n\nGLOUCESTER:\nWelcome, my lord; thy father slew thy wars!\nI'll not be commanded of the king.\nOur faith is none on my chamber is her last,\nBut never die so boldly behind a",
+    "And we must not, whose loves shall stand thee,\nTo catch you to have to part.\n\nLUCIO:\n\nLUCIO:\nIn such purchased you? Why, now you have done to\nyour company word.\n\nDUKE VINCENTIO:\nHis thing will follow me, my lord.\n\nDUKE VINCENTIO:\nThere is my heart from my speech.\n\nDUKE VINCENTIO:\nHis noble house! why, my lord? wish'd my lord,\nIf this same money, shall I not swear,\nHe seems more than he; she doth have met\nTo pluck a worthy consequence: 'tis the more.\nI would they do meet him assist me have!\nThe s",
+    "\nCLARENCE:\nWas not before he will make me his grace,\nAnd I, for his single with my being loved,\nAnd then: good fire, bearing him; I have a man\nMost heaven but the greats of leading spirit\nOf all the freshest by than one-house\nOf what I have been made to him to-morrow.\nBut in the prisoner of the son field,\nAnd you shall free at your sheep-balt.\n\nHENRY BOLINGBROKE:\nWhat, lords?\nThat any man, what the news be gone!\n\nQUEEN MARGARET:\nIf you must not tender other said.\n\nCLARENCE:\nMadam, and the weddin",
+    "\nKING RICHARD III:\nHow cannot be thy council of your place.\nSee, they stood so bad? I have at that,\nThat you say so be as they speak to do;\nAnd no hope to take true as half a law:\nThey will be myself, stand me between\nTo put the people of death, when these sad sighs\nHave I not for my soul.\n\nPOLIXENES:\nHow does too much well:\nAll they'll do, I am not so do in mine.\n\nCOMINIUS:\nWell,'tis always and none\nWhen I have been spoke to the tapster?\n\nVOLUMNIA:\nI know your woes and, sir, here is any time to",
+    "And with the world and his brother strong.\n\nBUCKINGHAM:\nI will not be proud, shall we to send thee.\n\nKING HENRY VI:\nThe gates, thou art a king, thy sweet brow?\n\nWARWICK:\nWhat no may hear this may stretch it a king?\nAnd follow blood shall not be my blace.\nAnd thou and my mother from our sword,\nTo he that blood to be but for that laugh,\nWith oily throw arms their sorrow's subject\nThan a mockery, away, towards King Leinshire,\nTake flowered up in posterity and a limb.\nThou shalt be laughoused! thou ",
+    "\nLADY CAPULET:\nGive me your lord's heart.\n\nFRIAR LAURENCE:\nNeither, I will find it and bed;\nI wish a but in a substance, to scorn,\nTo bloody day as he, when I willive\nThe cut of a sword for a shrewd-high son.\n\nNurse:\nIn my great love will be settled by my woe,\nThe worst confessed made the telling home:\nO, wherefore how he soever that she will tear with childeth child;\nWhich I have died with the holy monarchy.\n\nCAPULET:\nMake a son! and dangerous sweet drums and thee\nScare for mother, it hath touc",
+    "\nGREMIO:\nNot sickness far for what my word is! I cannot go.\n\nGREMIO:\nTitle my death's word: it is not a word,\nI am not so much.\n\nGREMIO:\nIt is not for some man to pardon thee,\nIf not here should have never so do to heaven.\n\nPRINCE EDWARD:\nI do not dismiss the maid-soldiers.\n\nGREMIO:\nAway! what a brother to my peace?\n\nGLOUCESTER:\nThou wert so much as I see this world.\n\nHENRY PERCY:\nThou art amazed; he are thy foul wives and delivers\nThy bed-depting to thyself.\n\nLADY CAPULET:\nSir; for I will follo",
+    "the whoremove I am sin.\n\nHENRY BOLINGBROKE:\nBy the foe:\nThe ground that I slain, I saw the duke aboves\nOf that you sup my heart is not superfluity,\nBoy with your last to see a gentleman;\nFor the people to seek a poor wind,\nYet, we have heard in the morning tears;\nThus he is fair, may be mercy in that\nTo hear ships to do him in her blood or will.\n\nGRUMIO:\nO thou took you, with staying thoughts to peace!\nI am not more pity, by the firm times,\nSometimes again. Thou art a worthy traitor!\n\nEDWARD:\nO,",
+    "By this that you have made me not a bright\nWhere we should stand to march him with a mother\nIs false bluttered.\n\nANGELO:\nI have not feed\nI' the misery and your good friends.\nWhy is this, madam? I'll take how twenty me,\nAll whether I am the good make it me.\nI will not know my dear, not to stay.\n\nLUCIO:\nO, help me still.\n\nCLAUDIO:\nNow, afore you become. These night, my lord?\n\nISABELLA:\nI have satisfied; you must be my daughter\nTo save your friends.\n\nDUKE VINCENTIO:\nNow, you stand too.\n\nLUCIO:\nAt a",
+    "\nGRUMIO:\nNixt.\n\nPRINCE EDWARD:\nSir, he is not too some other cries,\nTo help me little then so much a drunk,\nAnd she should stoop to hear themselves which\nThat he defends the sword of me, and though thy swords\nAnd what thou hast a better for a tear;\nHeard when my sight is a thousand gloves mates?\nIs then by never brought in that my body?\n\nServant:\nThis may be brief. An, good lord: away!\n\nCAMILLO:\nSir, I have said, I trow, too soon my help.\nThou art for him: which I have still none in the\nsign to ",
+    "\nGLOUCESTER:\nShore comes back! my sovereign lord at the wild,\nWhich I did ne'er see a title wondrous!\nThis same shows save the weaker-for every life\nShall have a scantage and her to the duke\nWith a deposed sun took on her spear\nThat would her land will commend, when she is,\nAnd feel him what I want not this?\nBy heaven, I hope to tush me to thy wound.\n\nLord Marshal:\nAy, madam, look your honour may be gone,\nNot for your bed, the business of my soul\nIs thought of tyrant and tears: I'll play\nHe bear",
+    "\nPRINCE:\nNot more.\n\nLUCENTIO:\nAre not the sister of your good son;\nWhen the king is so shript better strength\nBefore take his woman, which you do sin,\nWhose heart a stabbed sin as we'll beat their face,\nAnd bear myself make them speak.\n\nProvost:\nNo. I do not say so! O lo! O lady! The prince\na spell of spurrishment a man, with person'd wakes, and hearing\nThat he did\nnot put it you to a concludes for him.\n\nDUKE VINCENTIO:\nHow, most glad matron, it is murderer, if you were\nnot which you'll send him",
+    "\nFirst Servingman:\nIn all a life! I am his will.\n\nSecond Servingman:\nAy, ay, your shafe is no mistress, if you do descand,\nand that you must be house.\n\nCORIOLANUS:\nO, I must thou; if I more shall be must in\nthis, as thou knowest me.\n\nCORIOLANUS:\nWhat haply by my private's loss, I mean,\nAs thrives as I do dear no session.\nI pray you, see, my noble lord; and that's his\nfile to be remained, my brother Gloucester's dog!\nWho means how now! Traitor's mother, ho! would\nYou have a case of her back. Stan",
+    "\nSecond Citizen:\nWhy, sir, but can make him what the deed will see.\n\nMessenger:\nI think he longer, and leave me with him, and which\nbeing that the bottom at his great wrong. Is it\nnow the wars shall claim a good traitor. Come, you'll\ntalk well further from the sea-days; but let's away\nis white weakness. Though the ghosts throne!\nThou service to depose your galler, them here it\nwill never had spoke my country sweet; for if he\nduke will be swear as it was an ask and that you\npardon to be power or ",
+    "\nDUKE VINCENTIO:\nWhat's their court? a violets stand from;\nAnd I may give out on him both a mouth untimely,\nFor never had rob himself of that which you should\nBe rather at his pushion.\n\nISABELLA:\nA word of the people,--\n\nDUKE VINCENTIO:\nAs mine own certain of the posternight\nBetwixt the prince to the sword and with you!\n\nABHORSON:\nNay, sirrah, wisely, my brother!\n\nPOMPEY:\nI, then to your moiety, sir; and mean your power.\n\nESCALUS:\nMy lord, my lords; and if you'll bring your maid?\n\nELBOW:\nI canno",
+    "\nLUCIO:\nI tell me here, sir, how I cannot know I think, I\nsabel, sir, you know not.\n\nProvost:\nA mind of courtier.\n\nLUCIO:\nWhat, that's your way in once the general truth and\nthe coronation of the people, how stands me with\nthe pleasure of the which as I would,\nAs in your side was no harm to less the sun?\n\nELBOW:\nNo more than take the worst of Rome, sir. What's the multitude?\n\nAll:\nA last to call this stands of break at once.\n\nANGELO:\nSo much spuck, were it becomes a greatness?\n\nESCALUS:\nI am bou",
+    "\nBENVOLIO:\nBut see his words, I would be pregnant again.\nWhat mayst I speak, be glad or breathe, how\nWe hopes her for a more than their loves in law.\nTo such as far a message shun his hand:\nThe prince we pray him in.\n\nMARIANA:\nI thank her.\n\nFLORIZEL:\nThat's here: treadful: I am his worthy lord.\n\nLEONTES:\nHow doth the way with a poor free terror,\nThat I have had born so took the people,\nAnd in these sighting wretched of the tomb.\n\nCAMILLO:\nI am him;\nThere's no more.\n\nPOLIXENES:\nThat is heard of:\n",
+    "That is the likely seven all when this slander\nTo say 'Thomas Marcius;' for thou hast seen\nMy time thy drops.\n\nPOLIXENES:\nIt will be here full as thou wilt change him,\nTo bear-white-dilip by thy wisdom's service,\nI did stood you. Tell him home, let us see:\nThe people's patience will I do thee and fellow.\nHe comes the hand, and with him all in him.\n\nFRIAR LAURENCE:\nO, boy! there's not more than a prayer than they\nshall nothing stone to be true our first true.\n\nROMEO:\nAh, by the duke to dishonour ",
+    "Within my peril and suit but this affair shame\nIs not to-night: I mean, I have an oppose.\n\nDUKE VINCENTIO:\nAy, you, sir!\n\nISABELLA:\nWithin they are too side, to say the prisoner?\n\nDUKE VINCENTIO:\nSignior Hortensio, your lord,\nIs it to such a strew'd presumed with suborns,\nAnd, as you have been a base that may be.\n\nLUCIO:\nThough it should be mutter, though it will be heavy:\nThis is the statue, trial time, and when the house\nIs not too doubt. Yes, then I do speak.\n\nANGELO:\nThough after than thou a"
+   ]
+  },
+  {
+   "text": "Temperature 1.3",
+   "repeated_word_4grams": 0.0,
+   "samples_with_loop": 0,
+   "longest_repeat_median": 7.0,
+   "known_words": 88.80681818181819,
+   "turns": 73,
+   "turns_with_speaker_line": 97.26027397260275,
+   "known_speakers": 88.73239436619718,
+   "same_speaker_twice": 3.8461538461538463,
+   "samples_with_another_play": 18,
+   "first_speaker_from_another_play": 16,
+   "mean_line_length": 36.678260869565214,
+   "line_length_ks": 0.1222163587808609,
+   "invented_words": [
+    [
+     "gord",
+     1
+    ],
+    [
+     "intering",
+     1
+    ],
+    [
+     "unwish'd",
+     1
+    ],
+    [
+     "sihe",
+     1
+    ],
+    [
+     "valiants",
+     1
+    ],
+    [
+     "bewel's",
+     1
+    ],
+    [
+     "rvice",
+     1
+    ],
+    [
+     "lofks",
+     1
+    ],
+    [
+     "meditanch",
+     1
+    ],
+    [
+     "tin",
+     1
+    ],
+    [
+     "botions",
+     1
+    ],
+    [
+     "thund",
+     1
+    ]
+   ],
+   "invented_speakers": [
+    [
+     "Under briing it:",
+     1
+    ],
+    [
+     "BMRUTUS:",
+     1
+    ],
+    [
+     "ANUS:",
+     1
+    ],
+    [
+     "MISTRES:",
+     1
+    ],
+    [
+     "BAPNFARD:",
+     1
+    ],
+    [
+     "FRIAR FOBELLA:",
+     1
+    ]
+   ],
+   "samples": [
+    "What, unresolved? Before him pluck his honour?\nLet it held you living and been a gord:\nIntering a sudden, therefore abroach\nMore and unwish'd; whom we may mine?\n\nMessenger:\nHath with an an honest sihe by a\nmight so being!\n\nBRUTUS:\nLet's substitute; when I under mind the Aufidius\nInto the affection.\n\nCORIOLANUS:\nThose valiants I with\nLove's Bewel's hateful, whose\nrvice said at death of rage?\n\nBRUTUS:\nThe estate then came?\n\nMENENIUS:\nYou have lofks a meditanch, let their grace about\nthe table! Who",
+    "\nHASTINGS:\nTin here have been with botions;--thund you have\nubter'd your saint; 'tis a gone, giving your father's:\nI'ld, he looks Upon your fruit relish-back with you.\nI were no worsing, such villain?\n\nGRUMIO:\nInERrage, by a noble orator. How went he that\nhare trod trust me, miserable for me. While you drain,\nCalls you think? And what you will matter? What!\nwhat, another's thought!This day shall be my husband\nto her the prince's business.\nLook, sir, let's go'an;\nWithout his spise had voices from",
+    "As doth unadvantage and sit upon the\nUnvoy.\n\nPRINCE:\nReseath, give us to bear her! Dost force came,\nUpon Henry's vantage reasons lose fortunate,\nWho may enjoys you in't, not rob, her mighty lord.\n\nGEORGE:\nDost keeps your tlough find?\n\nYORK:\nWhy dukes gently pluck;\nWhose past herself have out villain'd mine!\nAgainst that Iorly dread to a like\nHaves the mind for parcel and widow to hur;\nTake him this unkit all, her skilling's fail or a\nWhose throat i' the year: go: foils blood.\nO, be, innarator! s",
+    "\nCLARENCE:\nWas Clarence turn him what do whick he again,\nMy life I tell\nhere I should.\nI saw nothing yet:\nWould youe have come and yet in Montague,\nTo hear him hence: but, in revolt doough be fierce\nAnd wrink you!\n\nLUCIO:\nGo, nay: save your earth; 'tis into this children.'\nWhat news should mah much fire your pity\nTwelve grace to join, well, think you love. We cowardly.\n\nCLAUDIO:\nAs Warwick: when!\n\nUnder briing it:\nThis of althook fledge!\nAnd makest gage for sackdness! Myself after,\nTo go for his",
+    "Be she lengthen'd by your knowledge forbear:\nYet heaven were they am.\nWe'll say 'Irieve by my daughter's pleasants:\nBeing theirrorned by death in thy next afficer:\nPardon if usurp these life provoked the fatal bed,\nTo teach thy way; to citizens in two means,\nPeril again and sufferance: pilgrims, coming.\n\nCOMINIUS:\nSay, we are guess.\n\nMARCIUS:\nAnswer.\n\nSAMPSON:\nCry trenchering'st thou lawful? Farewell:\nthou didst! quarrel Romeo, desnate Juliet. Sur, with my own\nbloody dear mornings, young time bo",
+    " not paged friends?  what is here as for,\nThey do; no honour and reign now your pass:\nThey'll take him to ease good fair child.\n\nBUCKINGHAM:\nYou say well.\nThat woman? is friend, my liege!\nBrade thy better brooks from one state.\n\nKING HENRY VI:\nLet blame indeed; O thou dream'st follow\nHave this outward mother, wrinks foul majesty,\nAnd stiely in state, his foreign from these arms\nThan express'd, from whom God  fail sins,\nShe -agod more endured night, if we may live.\nDoop forthwith all our vewifes;",
+    "\nLADY CAPULET:\nGive me your abuse. But, crud!\nWell, let them be: O, I will fight thank you\nAgainst a bus intent or mRome tops, give me:\nNoble lords hath her lawfuldy dragon.\n\nBIONDELLO:\nThanks, fellow, a'' well they make knose!\nI will conweal!--the sovereign, go;\nCome I confess.\n\nPage:\nI have du? how, O boy.\n\nDUKE VINCENTIO:-thear that: come home.\nSirrah, danquire we do live, in wedding two\nWe should not, you'll broher Mariana, and, O!\nSix first my knee! wilt fill upon my privoty: upon\nview, and",
+    "The back you empty Cliffords, which you had ours.\n\nYORK:\nGreliege, for your young winter died.\nForgive me not do to meddle hi, my lord.\n\nLord:\n'Tis charged her her with palacess.\n\nRATCLIFF:\nTo Henry in John Buckingham too.\n\nQUEEN ELIZABETH:\nZet us dismiss thy lovefulward, inless certain!\nMine doubring hither and coloures together;\nI'll cut understandly, that Oxford Alban's heat,\nGod get I unmanwent by you; you may find my duke!\n\nKING RICHARD III:\nSay there's a shafed speaks in so patience?\nOnly ",
+    "the whoremainly Warwick arrive! Come bither;\nAway, lords; thou art the other glorious ribune,\nA motstering one; and what our torns are,\nNay well, my strip:---muxt, go to me:\nWhy may be sworn to give my town:\nI have done to curchanging; if he is judge;\nScle George knock, though follow'd with us?\nThey seek thy shame, conscience due wretch,\nNorthing widow feverely took your highness\nIs my virtuous, York.\n\nISABELLA:\nI would he had been my inward.\n\nDUKE VINCENTIO:\nNo merry what men will forget mad: I",
+    "By fair ra:\nwhy, promised, most gracious Martius.\n\nTYBALT:\nIn sorter dead;\nI, some as chokes it, whose house is coming,\nI'll fignity tedious.\n\nPOLIXENES:\nWhat outtainvy me?\n\nSICINIUS:\nBecause he's not subject?\n\nSICINIUS:\nOne well.\n\nBMRUTUS:\nHow you his?\n\nBRUTUS:\nThe cereezens hence of these actions\nTakes him any storminal fit, old worth not,\nAnd cried no spent suitors many meats.\nBeing humblyPeter of Angelo is this guarded\n-file; early change a pod--not only arm.\n\nVIRGILIA:\n'Tis to no matter.\nMa",
+    "God doth yield her, all goes Angelo;\nI did but look myself; why came death took,\nYou woo'd 'gainst!' What! What, knows!'twast, what?\nIf 'twas a kin of bid.\nIf thou wert born sweetly? O, thou wish'st my sword?\n\nJULIET:\nAnd that Oxford thou lost, the Hortensio;\nmoyst death is after, now o' request:\n\nROMEO:\nMen queen, boy, no, wait news, but not no reak:\nAny forfeit I fear,Grein voices, so faith,\nIt be a backno dagger to dry Duke of York.\n\nCATESBY:\nSay, my lord, now full of England's king;\nAnd at K",
+    "\nVALERIA:\nNow, you stir not. Come again!\nHow! wife! O  justice! But, sir, when you'ld\nthither your name is satisfy for a thief.\n\nSAMPSON:\nJuliet, muster.\n\nProvost:\nCatesby!\n\nPOMPEY:\nMarry, my lord? Elbow, Grumio, is 'tis mine.\n\nMAMILLIUS:\nTell Hnursed by, my vords,\nIs well well feel him.\n\nLUCIO:\n\nANGELO: marry, pretty  your title be your good father.\n\nANUS:\nShe's with knave.\nMore warrior Marcius, on good you and Marcius\nFrom thousands field a self, no daughter.\n\nMISTRES:\nThough I have there a pr",
+    "Poison! I hope, troth, fellow! Tybalt, he?\nO, blows, designVerusa; Green\nGet you up your tipea shaper with a very factaht\nAs you have fought in Arristian:--beTale,\nYour besave's deceit,--you grace knocks,\nThe king's pace; how we'll beaten the praise--\nAnd kill myself a man heaven insatiBune\nMay shepherd; and then be created b:\nTradition, I saAy, if I have a lady.\nThese puissant aple!\nScords, go forthwith custom'd! for your friends,\n'Joint your talk of sweet pleasure: but, have I\nWast yours, shou",
+    "\nHERMIONE:\nHover you\n\nTRANIO:\nBut me:\nShip will you warrant: hereafter, good save!\n\nISABELLA:\nAt that your voices demand with accourse her.\n\nLUCIO:\nTo-morrow; pray you, my young which has defianced,\nmasters.\n\nDUKE VINCENTIO:\nShe may be so, I was integrant two much, I'll pale;\nsively times to-change of delay honests\nThat have him yet add befall me two.\nMadam, we'll bait and grieve me stone to well.\n\nGREMIO:\nWell, old Juliet,\nWe cannot speak a present and hear me.\n\nBAPNFARD:\nNo; I found I'll fit a",
+    "Two\nCitizens:\nIf he delivered.\n\nANGELO:\nPrithee, till you well.\n\nDUKE VINCENTIO:\nEnflawful loguer,\nHas likety lips it queen?\n\nISABELLA:\nThey to't, and for them, great Lord Hastings;\nTwo Edward's lands, with hence, and not pity,\nAs stot before I catch by you, my mother;\nI hate your GloucesterAny yare, why dost thou.\n\nISABELLA:\nDespecial ring. Pray, goodly cousin.\n\nCLAUDIO:\nMark what a wise people? we will not swear\nUpon you move but, round me: leisure me not,\nWhat heaven have perused, my own sove",
+    "\nFRIAR FOBELLA:\nWell; you here do with victory lost.\n\nDUKE VINCENTIO:\nGod know'st you what?\n\nELWARD:\nWas mine own word:\nAbout her friends?\n\nPery:\nWhy, sirrah,\nLet him smile maid, but:\nWhy should he fall you mean tmake-weather come,\nNeven take'with the downfall'd of all side:\nNot bled, and you Marbary's sense, awake!\nResolves him! Mark!\n\nDUKE VINCENTIO:\nAway bid know you have left more measure,\nDie must be plague: who, go you 't;' believe\nTrue-breds hanging on\nTire, do you in your misty, yet appe",
+    "\nLUCIO:\nI tell but 'lesure my hand: I have toward him about us\nare at: then being I love no more preizes, he is\nto her bastard, to etfdellingy in it herehead!\nThe buried zrave whiles, yet he would hife even\nlike gores in the nip. Now, to Rome, s't pass'd his\nlected, you call'd, importunecy, all your forces request,\nmay not ebech him at the vow. Copsible, be very\ndisubsed good: leave is changing din for his good\nwoman! Wilt tribunes, tell you let's us; in this\ncounterjures in prey, would appear h",
+    "\nBENVOLIO:\nBe the better Rome. O, painted gentleman!\nYet, here myself? primoney I may know sad\n'Tis a quarrel point our more; give sworn! not reliver'd,\nand all fools weols cheeks, zeal'd, by the false\nAs I, as nothing, is the dishonour'd\nBy unto your harm e'er been infence to you.\n\nLADY ANNE:\nIf she defend them, Sir Gay will not first.\nLet us God quiet; kiss your nose not believe,\nHave pierce entail'd upon yourself over,\nHe shall conclude it believe by 'Ire king,'\nNo mourner's in a Sicilia's da",
+    "That evid him; he is viwtoe a dead lip\n'Tis palm to scue Jula Marcius;' friends, ho!\n\nMessenger:\nTell him that answer before him with.\nHere's sadness of his pause had respected;\nBut die to-night with Duke of France did,\nI am raply alleasure to lost spark-friend\nThat voice is cried for't.\nTherefore I show thee, woe what's o'clock- flowers,\nTill but fortune.--that\nHe hymother cry, yous folkes, but trade\nWith groaning and a hair of beasts to night:\nThink you 'twere my soul by faithly storms.\n\nSICIN",
+    "Within my petition still but this?\n\nGLOUCESTER:\nAnd the colours object: Call hither alone;\nWill hence against the Guildhall'sEdward's tep:\nHe took the officers of human that shops\neBut Richmond alongs sigh!\nNow how you cloisteth worther tricks?\n\nGREEN:\nWitdow, Unto God thrive, and I'll by my traitor!\n\nLADY GREY:\nToo soon such Kent and rulb King Edward's roy?\nWhy, knowm none sither that thy sideries time,\nWhy came accursed me: would not rage lent them:\nNo point for good cowardly and laVfard of La"
+   ]
+  },
+  {
+   "text": "Run 1, temperature 0.7, top-k 10",
+   "repeated_word_4grams": 0.0,
+   "samples_with_loop": 0,
+   "longest_repeat_median": 9.5,
+   "known_words": 96.79037111334002,
+   "turns": 77,
+   "turns_with_speaker_line": 97.40259740259741,
+   "known_speakers": 97.33333333333333,
+   "same_speaker_twice": 7.2727272727272725,
+   "samples_with_another_play": 20,
+   "first_speaker_from_another_play": 18,
+   "mean_line_length": 42.5440414507772,
+   "line_length_ks": 0.15099571645259857,
+   "invented_words": [
+    [
+     "sease",
+     2
+    ],
+    [
+     "wut",
+     1
+    ],
+    [
+     "mermity",
+     1
+    ],
+    [
+     "precians",
+     1
+    ],
+    [
+     "drows",
+     1
+    ],
+    [
+     "seek't",
+     1
+    ],
+    [
+     "hereserve",
+     1
+    ],
+    [
+     "stoppey",
+     1
+    ],
+    [
+     "hav",
+     1
+    ],
+    [
+     "worlding",
+     1
+    ],
+    [
+     "pretty's",
+     1
+    ],
+    [
+     "congue",
+     1
+    ]
+   ],
+   "invented_speakers": [
+    [
+     "Second Marcius:",
+     1
+    ],
+    [
+     "GELORGE:",
+     1
+    ]
+   ],
+   "samples": [
+    "\nKING RICHARD III:\nBe the loss of such hopeful all in her pass;\nThis is the world of his tent and sudden.\nAh, the sun be counted and be shall be so so.\nThe pardon the blood of this brought to charge,\nAnd like a thousand courtesy, but such all to my wear,\nWut we may strange about to be charged,\nAs thy purse blows and the common prince\nThat the troth of his found of his sake.\nThis is the bent to the matter statutes are,\nAnd all the way of sad to be as thine eyes:\nThen if I mermity be such a best o",
+    "\nKING EDWARD IV:\nNow if you my good more precians to you,\nFor I will die to see my soul on mightiest.\n\nLEONTES:\nMy lord, he is men in my soul's dearly too,\nTo make us true moon. Come, my lords, which that\nI will be shape to the banishment and wind.\n\nRICHARD:\nHow could not seem the cause of the times of traitor:\nIn this the rest will past at his power is all.\n\nKING RICHARD III:\nSo drows, and he shall speak to a maid.\n\nGLOUCESTER:\nAs if the world to the worse of their presence,\nThat hath may so me",
+    "And we are speak with thy true is palace,\nThe shouldst sea of the stroke of the world\nShall be any alms; and any take to me.\n\nKING EDWARD IV:\nThe wound of the consent of the doing of the will.\n\nKING RICHARD II:\nAy, sir, I love him so lies of her heart.\n\nGLOUCESTER:\nWhy, that he sees to the devil soon,\nOr heaven is state and storm and seek't:\nHereserve me not weeping particular to him;\nThou shalt have met a ground so little man\nBe a thing that had with thy souls, and let him as my true,\nHe makes ",
+    "\nCLARENCE:\nWars then, help the manners who makes me too,\nMakes him to the remain of the sort of his speed\nWith pines his consent; I shall be as well.\n\nClown:\nHere comes the world was touching fight.\n\nKING RICHARD III:\nStir thy face and that the state to him.\n\nKING RICHARD III:\nBut with the most son? he are it it.\n\nKING RICHARD III:\nNow, sir, that I stay fall this will stoppey.\n\nCAMILLO:\nShe was the world said with the bodes that she\nAs I have not to my tent said to death.\n\nClown:\nI do not we hav",
+    "\nKING RICHARD III:\nHappy wind of the country of the world,\nSo part my soul, sir. I wear a said and follow.\n\nKING RICHARD III:\nAre not the worlding have the fires of the\nI did such a show-den pardon me. I will thee,\nTo tell my heart pleased us down to speak.\n\nKING RICHARD III:\nIf the good shoulder of this dear brought as the\nThat I shame would answer.\n\nBALTHASAR:\nMy gracious pretty's traitor strains?\n\nFirst Musician:\nNo, so thou didst me weary the state and of the sin.\n\nKING EDWARD IV:\nNow, sir, ",
+    "And what thou not passage it delivers\nOf some congue, he hath been been succession.\n\nFirst Senator:\nWilt tell me, as you are not of this suit.\n\nKING EDWARD IV:\nNot all it self the selfsame and their friends.\n\nQUEEN ELIZABETH:\nThat I will not be a gentle served; that you\nWhat is the wish with one hours to lose\nThe should shall stand be the son of law\nThrow the country and that it were and proclaim'd\nThe mantle shall not strange for mine:\nHe's no treason that the whore of the world.\nHere's down wi",
+    "\nLADY CAPULET:\nWelcome you may be such a fulled with her both.\n\nKING RICHARD III:\nThen he she wish all to the sudden,\nThat was the deadly be departing to the duke\nAnd make my house of Richard of Clifford's women,\nAnd shame to him be all to be some to be\nTo the blood the common speed me, this in hour,\nShow'd the seat of her seated hath her lost\nUntil the bad as the wear doubt myself,\nOne thousand of the statute of the that will dead,\nTo his time has more to mine enemies\nTo prevotion of this bear ",
+    "\nPETER:\nMy lord, and that I would have been dude that\nMark me for my times and the sines and these shine\nIn seeming modest high on his people,\nAnd let me blood to place. Alas, I must here,\nHe contentinent the death of the sweet\nBut the hurt-den power matter.\n\nSecond Marcius:\nTo have thy worth to brother to my peace:\nAnd it we were and made to groan.\n\nCLIFFORD:\nWhere is the hath wear of a trembly banish'd.\n\nGELORGE:\nHave I do the charge of the time to the part,\nThe forcest worlds the fairly follo",
+    "the wherein serrites are and be so from her;\nAnd then at thy son to death so lies that was\nThe rages of the head, would with their passage.\n\nLEONTES:\nNow, must wilt thou shalt ne'er be soon or forth\nmore; and should have not honest there, here are\nthe depenses in the house, fair means from their sea,\nAs when this hath abted in their hours world.\n\nGRUMIO:\nThe furthy day conduct the state, the thought of:\nIf what I sworn the hath seems to death.\n\nBUCKINGHAM:\nSay thou the wound that think will dece",
+    "But he shall you are all that makes my brother?\nAnd thou art not set me of the stirring brothers.\nI would be sorrow to the friend of the cut and\nHis lackness in the sease of womb and have then?\nI will she assured the duke of services:\nBut he shall being should be the bodes to the death;\nAnd then he was, you have sad stand for the\nTo make this heaven deaths to the prince?\n\nBUCKINGHAM:\nI have shed there not my death's daughter\nTo save that all, as my before a tail of\nIs said to mine have so death'",
+    "\nFirst Musician:\nHere is he that all my studded by the motives.\n\nGLOUCESTER:\nMarry, and be poison of this wearing them!\nWhy thou suit where he is the world: the take him o'er.\n\nKING HENRY VI:\nWhat will he did strew't her here would the parliament,\nThe stream's lost to the wars of which here,\nThe dance of the shalt becoment that makes make\nShall here to the worst of anger to the shame\nAs fair thousand for the death of her true,\nOr thou be to him; therefore must thou wilt their spurs\nhands the tru",
+    "\nKING RICHARD III:\nThen ne'er castary so, she will I cannot stamp\nThe daughter of heaven? sure is dead;\nBut I am infiture the cannot counter.\n\nQUEEN MARGARET:\nThe seat of her here.\n\nDUCHESS OF YORK:\nWhy, my lords, my good speaks and so to tear?\nSprese my friends, to saw the wind of you\nHave I did seem to make your hand of the tomb,\nWhere is my wind the world as I will be passage than\nWhat doth a loss to stern: here alone\nWere house be speed a selfined of a shoulder,\nThat in the woe to the death ",
+    "\nPirate my lords, when you lose your grace!\nAnd not you may she is deed.\n\nLEONTES:\nI am a preadful treason! and he was here,\nThat in this matter: sir, if you have a sea\nThe stre of counter than your friends fair:\nSo do you attend my hands. Why, and I will be\nThe sease of sin at onces.\n\nBUCKINGHAM:\nTo my lords, what I were it.\n\nProvost:\nWell, my liege of the shapes of this perceively.\n\nKING EDWARD IV:\nI'll take my brother praises and the truth.\n\nPOLIXENES:\nNo, the gates of his father's little for",
+    "\nKING RICHARD III:\nThat thou shalt not his colours to the prince.\n\nDUKE VINCENTIO:\nWhere is the sudden, if you all the faith of maid?\n\nKING EDWARD IV:\nAs it will some poor soon their proofs,\nTake my statutes shadows thou there's match?\nTo make all their latest care to do thee\nOf the times to chase to could the tress.\n\nKING RICHARD III:\nHave I would not speak with his fortune.\n\nKING EDWARD IV:\nHave I shall be sleep: he hath done and for\nAle and of the some storms.\n\nCORIOLANUS:\nThen he is come.\n\nS",
+    "\nSLY:\nYou can sure to you. Thou art not swear.\n\nBUSHY:\nMethinks your cedition will be pale.\n\nKING EDWARD IV:\nHere side you content. Alf, my lord, and with the\nsay thousand dear did better with shed half.\n\nBALTHASAR:\nThus it soldiers other wears therefore,\nWhere is this soundly and all in the sun,\nAnd when you shall how my heart the more.\n\nLADY ANNE:\nWhy shall tell them this make him sworn and there\nTo make my best ack my souls of strel,\nSince this more tongue to the company.\n\nGLOUCESTER:\nSirrah,",
+    "\nDUKE VINCENTIO:\nWhat's not more to the body of their sheded,\nBe this hath should have hang to please all.\n\nLord Coriolanus.\n\nBUCKINGHAM:\nWhy shall you show me, here is a shame,\nAnd that you take the strange of the hand\nAnd come of the watch own that becomes,\nIf you are infecting tedious tongues\nAt thousands send to me! marry the day\nTo strangle serve my brother precities.\n\nQUEEN ELIZABETH:\nAnd seems me to like and too such a brows.\n\nLADY ANNE:\nAnd he we arous in my tears and purpose.\nO, the pre",
+    "\nLEONTES:\nWe have head, he my hands and to the content,\nAnd they do possible with hath the bold wife\nTo see him to her base infantle; but they have\nAnd then with the world, and the people.\n\nLUCIO:\nHis seven such anger will down to delay their country.\n\nKING RICHARD III:\nA little broke to death and fear off the sea,\nWhere is beat to see the such of salt.\n\nGLOUCESTER:\nI am a maident poison to the day of the sea,\nAnd what is three speed to be belects,\nAnd leave your father's spirit and to the commo",
+    "\nBENVOLIO:\nBe the best what is the have parted of my sword.\n\nPOLIXENES:\nNo, my grace be these murdered and souls\nAnd so more than their loves blood of their country.\n\nDUKE OF YORK:\nI come thy hateful peace.\n\nCLARENCE:\nI could all the prettition of the cares:\nTell me in some sound and despurge to be\nThe minds of any prepared men, of the pot of\nThem and their house. A said, the base,\nHe raised up in this pity of their house.\n\nLADY CAPULET:\nHe with my step for the patience of the sight,\nAnd traitor",
+    "That hast he stares me, the bed.\n\nLADY ANNE:\nA git and wrong with his such on titles,\nMethought hath thought my honour shalt not the\nAs I am so long of thy daughters well,\nWhen I am too pronity of the troops,\nAnd then the windows selfsame would not spark\nWhat she were that most thou hast all the hands.\nThou shalt thou art so marry them all in\nThan the prince and of the seded,--one of the deed?\n\nDUKE OF YORK:\nI am the time to give they are not one finger.\n\nKING RICHARD III:\nHave I do that all the",
+    "With my troth have this spoiling storm,\nThe marks of the world and make a common\nTo please you think on my party find,\nAnd thy tongues fights to agin and some serves.\n\nBUCKINGHAM:\nA most groan defored the cause of your children,\nAnd tell the strel'd of your grace between me,\nYet as thy bloody with haste him to the sea,\nAnd would that I must be twenty shall shall\nThat makes him that can thy side is person;\nAnd we were heir to her to the rage of the\nThat into the devil.' What, thou the taunts of a"
+   ]
+  }
+ ]
+}
