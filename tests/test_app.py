@@ -50,19 +50,29 @@ def test_example_button_fills_the_prompt_and_writes(app):
 
 
 def test_compare_writes_the_same_text_both_ways(app):
-    click(app, "Compare KV cache speed")
-    comparison = app.session_state["run"]["comparison"]
-    assert comparison["same"]
-    assert comparison["with_read"] < comparison["without_read"]
+    click(app, "Write")
+    before = written(app)
+    click(app, "Compare with and without the cache")
+    run = app.session_state["run"]
+    assert run["comparison"]["same"] and written(app) == before
+    assert sum(s["processed"] for s in run["steps"]) < run["comparison"]["without_read"]
 
 
 def test_step_buttons_stay_in_range(app):
     click(app, "Write")
     click(app, "◀")
-    assert app.session_state["step"] == 1
+    assert app.session_state["position"] == 1
     click(app, "▶")
     click(app, "▶")
-    assert app.session_state["step"] == 3
+    assert app.session_state["position"] == 3
+
+
+def test_play_and_pause(app):
+    click(app, "Write")
+    click(app, "Play")
+    assert app.session_state["playing"]
+    click(app, "Pause")
+    assert not app.session_state["playing"]
 
 
 def test_unknown_characters(app):

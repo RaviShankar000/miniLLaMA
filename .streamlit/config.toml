@@ -1,8 +1,15 @@
-# One fixed dark theme, so the confidence colours look the same for everyone,
-# and no developer toolbar (Deploy button and menu).
+# A warm, paper-like light theme with one accent colour, so the confidence
+# view reads like ink, and no developer toolbar (Deploy button and menu).
 [theme]
-base = "dark"
-primaryColor = "#6366f1"
+base = "light"
+backgroundColor = "#F6F1E7"
+secondaryBackgroundColor = "#EFE8DA"
+textColor = "#1F1B16"
+primaryColor = "#8C3B2E"
+linkColor = "#8C3B2E"
+borderColor = "#DDD3C2"
+codeBackgroundColor = "#EFE8DA"
+headingFont = "serif"
 
 [client]
 toolbarMode = "minimal"
