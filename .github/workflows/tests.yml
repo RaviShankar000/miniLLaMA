@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu-latest no longer ships Python 3.9, so that job uses 22.04
+        include:
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.12"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        # CPU-only PyTorch: the default Linux wheel pulls several GB of CUDA libraries
+        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-dev.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Score the trained checkpoint
+        run: python evaluate.py --device cpu
+
+      - name: Short training run
+        run: >
+          python train.py --steps 50 --warmup_steps 10 --eval_interval 50 --batch_size 8 --device cpu
+          --checkpoint /tmp/smoke.pt --history /tmp/smoke.json --plot /tmp/smoke.png
