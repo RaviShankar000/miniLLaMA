@@ -76,3 +76,41 @@ def test_generate_text_helper():
     )
     assert text.startswith("ROMEO:")
     assert len(text) == len("ROMEO:") + 20
+
+
+def test_cache_matches_no_cache_past_context_window():
+    # Small context so the cache-rebuild path is exercised several times
+    torch.manual_seed(0)
+    model = MiniLLM(vocab_size=65, d_model=64, n_layers=2, n_heads=4,
+                    n_kv_heads=2, ffn_hidden_dim=128, max_seq_len=16).eval()
+    prompt = torch.randint(0, 65, (1, 5))
+    cached = generate_with_cache(model, prompt.clone(), max_new_tokens=40,
+                                 temperature=0.0, max_seq_len=16)
+    uncached = generate_no_cache(model, prompt.clone(), max_new_tokens=40,
+                                 temperature=0.0, max_seq_len=16)
+    assert torch.equal(cached, uncached)
+
+
+def test_zero_new_tokens_returns_prompt():
+    model = MiniLLM(**MiniLLaMAConfig().model_dict()).eval()
+    prompt = torch.randint(0, 65, (1, 8))
+    assert torch.equal(generate_with_cache(model, prompt.clone(), max_new_tokens=0), prompt)
+    assert torch.equal(generate_no_cache(model, prompt.clone(), max_new_tokens=0), prompt)
+
+
+def test_long_prompt_is_kept_in_output():
+    torch.manual_seed(0)
+    model = MiniLLM(vocab_size=65, d_model=64, n_layers=2, n_heads=4,
+                    n_kv_heads=2, ffn_hidden_dim=128, max_seq_len=16).eval()
+    prompt = torch.randint(0, 65, (1, 30))
+    out = generate_with_cache(model, prompt.clone(), max_new_tokens=5,
+                              temperature=0.0, max_seq_len=16)
+    assert out.shape[1] == 35
+    assert torch.equal(out[:, :30], prompt)
+
+
+def test_forward_rejects_input_longer_than_context():
+    model = MiniLLM(vocab_size=65, d_model=64, n_layers=2, n_heads=4,
+                    n_kv_heads=2, ffn_hidden_dim=128, max_seq_len=16).eval()
+    with pytest.raises(ValueError, match="exceeds max_seq_len"):
+        model(torch.zeros(1, 17, dtype=torch.long))

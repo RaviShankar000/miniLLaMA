@@ -366,6 +366,12 @@ class MiniLLM(nn.Module):
         """
         b, seq_len = idx.shape
 
+        if seq_len > self.max_seq_len:
+            raise ValueError(
+                f"Input length {seq_len} exceeds max_seq_len {self.max_seq_len}. "
+                "Crop the context to the last max_seq_len tokens first."
+            )
+
         # Verify context length bounds with cache
         if past_key_values is not None:
             cached_len = past_key_values[0][0].shape[2]

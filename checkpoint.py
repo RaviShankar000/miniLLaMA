@@ -77,8 +77,9 @@ def load_checkpoint(
     if not os.path.exists(path):
         raise FileNotFoundError(f"Checkpoint not found at: {path}")
 
-    # Load with weights_only=False to allow full training metadata dicts
-    checkpoint = torch.load(path, map_location=device, weights_only=False)
+    # weights_only=True still handles the metadata (dicts, lists, numbers)
+    # and refuses to run arbitrary pickled code from untrusted files
+    checkpoint = torch.load(path, map_location=device, weights_only=True)
 
     is_full = isinstance(checkpoint, dict) and "model_state_dict" in checkpoint
 
@@ -91,6 +92,7 @@ def load_checkpoint(
         config = checkpoint.get("config", {})
         training_config = checkpoint.get("training_config", {})
         opt_state = checkpoint.get("optimizer_state_dict", None)
+        rng_state = checkpoint.get("rng_state", None)
 
         if optimizer is not None and opt_state is not None:
             optimizer.load_state_dict(opt_state)
@@ -103,6 +105,7 @@ def load_checkpoint(
         val_losses = []
         config = {}
         training_config = {}
+        rng_state = None
 
     if model is not None:
         model.load_state_dict(state_dict)
@@ -117,6 +120,7 @@ def load_checkpoint(
         "val_losses": val_losses,
         "config": config,
         "training_config": training_config,
+        "rng_state": rng_state,
         "is_full_checkpoint": is_full,
         "raw_checkpoint": checkpoint,
     }

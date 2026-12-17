@@ -95,11 +95,12 @@ def generate_with_cache(
     Safely rebuilds the cache if context exceeds max_seq_len.
     """
     model.eval()
-    if idx.size(1) > max_seq_len:
-        idx = idx[:, -max_seq_len:]
+    if max_new_tokens <= 0:
+        return idx
 
-    # 1. Prefill step: process prompt tokens once
-    logits, _, past_key_values = model(idx, use_cache=True)
+    # 1. Prefill step: process prompt tokens once (only the last window fits,
+    #    but the full prompt is kept in the returned sequence)
+    logits, _, past_key_values = model(idx[:, -max_seq_len:], use_cache=True)
     next_tok = sample_next_token(
         logits[:, -1, :], temperature=temperature, top_k=top_k
     )
@@ -109,9 +110,11 @@ def generate_with_cache(
     for _ in range(max_new_tokens - 1):
         cached_len = past_key_values[0][0].shape[2]
 
-        # Context boundary check: if full, safely rebuild cache from latest window
+        # Context boundary check: if full, rebuild the cache from the latest
+        # window. next_tok is already the last entry of idx and gets fed below,
+        # so it must be left out of the rebuilt cache.
         if cached_len + 1 > max_seq_len:
-            recent_context = idx[:, -(max_seq_len - 1) :]
+            recent_context = idx[:, -max_seq_len:-1]
             _, _, past_key_values = model(recent_context, use_cache=True)
 
         # Single-token forward pass with cached K/V

@@ -93,6 +93,8 @@ def train(
         ckpt_info = load_checkpoint(resume_path, model=model, optimizer=optimizer, device=device)
         start_step = ckpt_info["step"] + 1
         best_val_loss = ckpt_info["best_val_loss"]
+        if ckpt_info["rng_state"] is not None:
+            torch.set_rng_state(ckpt_info["rng_state"].cpu())
         if os.path.exists(history_path):
             with open(history_path, "r") as f:
                 try:
@@ -121,6 +123,8 @@ def train(
     if start_step >= config.training_steps:
         print(f"Training already completed (step {start_step} >= {config.training_steps}).")
         return model, history
+
+    last_checkpoint = os.path.splitext(output_checkpoint)[0] + "_last.pt"
 
     print(f"Starting training from step {start_step} to {config.training_steps}...")
     start_time = time.time()
@@ -190,20 +194,24 @@ def train(
                 f"acc={eval_res['accuracy']:.2f}%"
             )
 
-            # Save best checkpoint
-            if current_val_loss < best_val_loss:
+            # Save best checkpoint, plus the latest one so --resume can
+            # continue from where training actually stopped
+            is_best = current_val_loss < best_val_loss
+            if is_best:
                 best_val_loss = current_val_loss
-                save_checkpoint(
-                    path=output_checkpoint,
-                    model=model,
-                    optimizer=optimizer,
-                    step=step,
-                    best_val_loss=best_val_loss,
-                    train_losses=[h["train_loss"] for h in history],
-                    val_losses=[h["validation_loss"] for h in history],
-                    config=config,
-                    training_config=config,
-                )
+            ckpt_kwargs = dict(
+                model=model,
+                optimizer=optimizer,
+                step=step,
+                best_val_loss=best_val_loss,
+                train_losses=[h["train_loss"] for h in history],
+                val_losses=[h["validation_loss"] for h in history],
+                config=config,
+                training_config=config,
+            )
+            save_checkpoint(path=last_checkpoint, **ckpt_kwargs)
+            if is_best:
+                save_checkpoint(path=output_checkpoint, **ckpt_kwargs)
                 print(f"*** Best model saved to {output_checkpoint} (val_loss: {best_val_loss:.4f}) ***")
 
     total_time = time.time() - start_time
@@ -218,7 +226,12 @@ def train(
 
 def main():
     parser = argparse.ArgumentParser(description="Train MiniLLaMA")
-    parser.add_argument("--resume", type=str, default=None, help="Path to checkpoint to resume from")
+    parser.add_argument(
+        "--resume",
+        type=str,
+        default=None,
+        help="Checkpoint to resume from (use MiniLLaMA_best_last.pt to continue from the latest eval step)",
+    )
     parser.add_argument("--checkpoint", type=str, default="MiniLLaMA_best.pt", help="Output checkpoint path")
     parser.add_argument("--steps", type=int, default=3000, help="Total training steps")
     parser.add_argument("--device", type=str, default="auto", help="Compute device")
