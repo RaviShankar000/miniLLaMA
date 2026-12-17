@@ -20,11 +20,11 @@ In short:
 - **I measured what it writes, not just what it predicts.** It only loops when decoding is greedy, and 98.9% of its words are real at the settings I use, but it forgets which play it's in and often gives one speaker two speeches in a row ([what it gets wrong](#what-it-gets-wrong)).
 - **I found out why its test score is worse than its validation score.** Most of the test text is *The Tempest*, which isn't in the training text at all, and 82% of the extra loss is on its character names, which the model has never seen ([section 5](#why-test-is-worse-than-validation-an-unseen-play-and-unseen-names)).
 - **Honest speed numbers.** The KV cache makes generation about 3.4x faster on the CPU, only 1.2x to 1.4x on the Mac's GPU, and hardly helps once the output is much longer than 256 characters.
-- **48 automated tests**, run by GitHub Actions on Python 3.9 and 3.12, and a script for every number in this README ([section 8](#reproduce-every-number)).
+- **54 automated tests**, run by GitHub Actions on Python 3.9 and 3.12, and a script for every number in this README ([section 8](#reproduce-every-number)).
 
-![25-second demo: an example prompt, the result shaded by how sure the model was, its top guesses step by step, a higher temperature, and the speed comparison](screenshots/demo.gif)
+![29-second demo: an example prompt, what it wrote and how sure it was of each character, its top guesses step by step, the greedy loop and its fix, and the speed comparison](screenshots/demo.gif)
 
-25 seconds, recorded on my laptop: clicking an example prompt, the text shaded by how sure the model was of each character, stepping through its top 8 guesses, writing again at a higher temperature, and comparing speed with and without the KV cache. That comparison uses the default 300 characters, which runs past the 256-character window, so the speedup is smaller than in [section 7](#7-the-kv-cache-is-it-correct-and-is-it-faster).
+29 seconds, recorded on my laptop: an example prompt, what it wrote and how sure it was of each character, stepping through its top 8 guesses, the greedy loop and its fix, and the speed comparison with and without the KV cache.
 
 ## Quick start
 
@@ -347,7 +347,7 @@ The drift into other plays is the one that surprised me most. The prompts are sh
 
 ### Automated tests
 
-48 pytest tests cover the model (shapes, parameter count, shared weights), the KV cache, training and the learning rate schedule, checkpoints and resuming, generation (including that the same seed gives the same text, and empty prompts), the measurements in `generation_eval.py` and `analysis.py`, and the match with Hugging Face:
+54 pytest tests cover the model (shapes, parameter count, shared weights), the KV cache, training and the learning rate schedule, checkpoints and resuming, generation (including that the same seed gives the same text, and empty prompts), the measurements in `generation_eval.py` and `analysis.py`, the web page (run without a browser), and the match with Hugging Face:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -434,9 +434,11 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Pick one of the example prompts, or type the start of some text and press Write. You can change the temperature, top-k, length and seed. The text comes back shaded by how sure the model was of each character, and below it a slider steps through the text one character at a time, showing the 8 characters the model thought most likely.
+Pick an example prompt or type the start of some text, set the temperature, top-k, length and seed (or tick Greedy), and press **Write**. What it wrote appears as plain text you can copy, and the **Confidence** tab colours each character by the chance the model gave it, from dim (unsure) to bright amber (sure). Below that, **How it picked each character** steps through the text one character at a time, with the slider or the ◀ ▶ buttons. It highlights the character the model picked and shows the 8 it thought most likely.
 
-The "Compare speed" button writes the same text with and without the KV cache and shows both speeds. On my laptop that's about 3.2x faster at 200 characters and 1.25x at 600. It's slower than the benchmark because the page also works out the top 8 for every step.
+**Show a failure** writes from `ROMEO:` with greedy decoding, which loops on "the sea of the sea", and **Show the fix** writes the same prompt with temperature 0.7 and top-k 10.
+
+**Compare KV cache speed** writes the same text with and without the cache, and shows both speeds and how many characters the model read each way. Over three tries on my laptop it was 3.1x to 3.8x faster at 200 characters (206 characters read instead of 21,300) and 1.2x to 1.3x at 600. That's a bit slower than the benchmark, because the page also works out the top 8 for every step. The page's dark theme is set in `.streamlit/config.toml`.
 
 ### Generate text from Python
 
@@ -503,6 +505,7 @@ miniLLaMA/
 ├── evaluate.py                # data splits, loss, perplexity, accuracy
 ├── checkpoint.py              # save and load
 ├── app.py                     # Streamlit page
+├── .streamlit/config.toml     # the page's theme
 ├── compare_hf.py              # check against Hugging Face's LLaMA
 ├── ablation.py                # swap parts out and retrain
 ├── generation_eval.py         # measure the text it writes
