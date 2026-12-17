@@ -207,30 +207,44 @@ A training step with dropout takes about 0.9 s on my M1's GPU, so 2,000 steps is
 
 ### How good is it?
 
-An accuracy figure doesn't say much alone, so I compared the model with simple count tables built from the same training text. Each one predicts the next character from the previous 0, 1 or 2 characters. These are the scores on the test split:
+An accuracy figure doesn't say much alone, so I compared the model with simple count tables built from the same training text. Each one predicts the next character from the previous 0, 1 or 2 characters. These are the scores on the validation and test splits:
 
-| Model | Test loss | Perplexity | Accuracy |
-|---|---:|---:|---:|
-| Letter frequencies only | 3.3620 | 28.85 | 14.60% |
-| Bigram counts | 2.4895 | 12.05 | 27.07% |
-| Trigram counts | 2.0990 | 8.16 | 37.60% |
-| MiniLLaMA, run 1 (500 steps) | 1.5915 | 4.91 | 53.16% |
-| **MiniLLaMA, final** | **1.5769** | **4.84** | **56.05%** |
+| Model | Validation loss | Validation accuracy | Test loss | Test perplexity | Test accuracy |
+|---|---:|---:|---:|---:|---:|
+| Letter frequencies only | 3.3332 | 15.19% | 3.3620 | 28.85 | 14.60% |
+| Bigram counts | 2.4746 | 26.91% | 2.4895 | 12.05 | 27.07% |
+| Trigram counts | 2.0385 | 38.50% | 2.0990 | 8.16 | 37.60% |
+| MiniLLaMA, run 1 (500 steps) | 1.4650 | 56.32% | 1.5915 | 4.91 | 53.16% |
+| **MiniLLaMA, final** | **1.3766** | **59.41%** | **1.5769** | **4.84** | **56.05%** |
 
 A perplexity of 4.84 means the model is about as unsure as if it were choosing between 4.8 equally likely characters.
 
 ### Why test is so much worse than validation
 
-The final model scores 1.3766 on validation and 1.5769 on test, a gap of 0.20. Picking the checkpoint on validation explains only a little of that. The bigger reason is what's in the test text. Splitting the test loss into tenths:
+The final model scores 1.3766 on validation and 1.5769 on test, a gap of 0.20. Picking the checkpoint on validation can explain only a little of that. The rest comes from what's in the test text. Splitting the test loss into tenths:
 
 | Part of the test split | 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th | 10th |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Final model | 1.30 | 1.30 | 1.25 | 1.41 | 1.67 | 1.63 | 1.75 | 1.63 | 1.99 | 1.83 |
 | Run 1 | 1.39 | 1.39 | 1.35 | 1.48 | 1.67 | 1.66 | 1.72 | 1.64 | 1.87 | 1.74 |
 
-The validation split and the start of the test split are *The Taming of the Shrew*, which also appears earlier in the file, so the model has seen its characters and style in training. The last 2.8% of the file is *The Tempest*. None of its characters (Prospero, Ariel, Miranda, Gonzalo, Sebastian, Antonio) appear anywhere in the training text, and that's where the loss jumps. The count tables show the same thing on a smaller scale: the trigram table goes from 2.0385 on validation to 2.0990 on test.
+Who is speaking in each part of the file:
 
-So the test score is partly a score on a play the model has never seen. The final model improved on the familiar part (1.30 against 1.39) but did no better on *The Tempest*, and slightly worse at the very end.
+- **Validation and the first 44% of the test split** are *The Taming of the Shrew*. The play starts at 87.9% of the file, before the training text ends at 90%, so its opening scenes, characters and style are in the training data.
+- **The last 56% of the test split** (the last 2.8% of the file, 31,213 characters) is *The Tempest*. This copy is cut off partway through Act 2, so it's only part of the play. Its first speaker line is at 97.2% of the file, and none of its speakers (Prospero, Miranda, Ariel, Caliban, Ferdinand, Gonzalo, Sebastian, Antonio, Alonso) speaks anywhere in the training text. The only overlap I found is the name Antonio, mentioned twice in passing. So the model has never seen any of this play.
+
+That explains the first jump, at the 5th tenth. To find out where the second one, at the 9th and 10th, comes from, I split each tenth into the speaker name lines (like `PROSPERO:`) and everything else:
+
+| Tenths of the test split | Speaker names, run 1 | Speaker names, final | Everything else, run 1 | Everything else, final |
+|---|---:|---:|---:|---:|
+| 1 to 4 (*Shrew*) | 0.82 to 1.20 | 0.66 to 1.22 | 1.42 to 1.49 | 1.33 to 1.42 |
+| 5 to 10 (*Tempest*, though the 5th starts with the end of *Shrew*) | 3.83 to 4.03 | 5.13 to 5.60 | 1.53 to 1.58 | 1.45 to 1.52 |
+
+Names it has never seen cost 2.5 to 3.7 times as much per character as the dialogue around them, and tenths 9 and 10 are a quick back-and-forth between Sebastian, Antonio and Gonzalo, so names make up 12.1% and 9.2% of the characters there, against 3.4% to 6.1% in the rest of *The Tempest*. The second jump comes from that and not from harder dialogue.
+
+It also changes what the test score says. On the dialogue of *The Tempest*, the final model is better than run 1. It's worse only on the new names, where it confidently guesses a name it knows.
+
+The count tables point the same way on a smaller scale: the trigram table goes from 2.0385 on validation to 2.0990 on test.
 
 ### Right more often, but overconfident
 
@@ -244,7 +258,7 @@ Training properly helped less than the validation numbers suggest. Test accuracy
 | Accuracy | 53.16% | 56.05% |
 | Calibration error (ECE, 10 bins) | 0.052 | 0.091 |
 
-The final model is more confident overall, which pays off when it's right but costs more when it's wrong. Its confidence is now about 9 points above its accuracy on test, against 5 points for run 1, so it has become more overconfident on text that isn't like its training data.
+The final model is more confident overall, which pays off when it's right but costs more when it's wrong. On test, its average confidence is 9 points above its accuracy, against 5 points for run 1 (ECE, which compares confidence and accuracy within each band of confidence, is 0.091 against 0.052). The section above shows where most of that comes from: speaker names it has never seen.
 
 ### Is it really LLaMA?
 
