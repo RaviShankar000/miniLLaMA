@@ -219,7 +219,7 @@ An accuracy figure doesn't say much alone, so I compared the model with simple c
 
 A perplexity of 4.84 means the model is about as unsure as if it were choosing between 4.8 equally likely characters.
 
-### Why test is so much worse than validation
+### Why test is worse than validation: an unseen play and unseen names
 
 The final model scores 1.3766 on validation and 1.5769 on test, a gap of 0.20. Picking the checkpoint on validation can explain only a little of that. The rest comes from what's in the test text. Splitting the test loss into tenths:
 
@@ -238,9 +238,9 @@ That explains the first jump, at the 5th tenth. To find out where the second one
 | Tenths of the test split | Speaker names, run 1 | Speaker names, final | Everything else, run 1 | Everything else, final |
 |---|---:|---:|---:|---:|
 | 1 to 4 (*Shrew*) | 0.82 to 1.20 | 0.66 to 1.22 | 1.42 to 1.49 | 1.33 to 1.42 |
-| 5 to 10 (*Tempest*, though the 5th starts with the end of *Shrew*) | 3.83 to 4.03 | 5.13 to 5.60 | 1.53 to 1.58 | 1.45 to 1.52 |
+| 5 to 10 (*Tempest*; the 5th is about 40% *Shrew*, then the start of *The Tempest* and its first speaker names) | 3.83 to 4.03 | 5.13 to 5.60 | 1.53 to 1.58 | 1.45 to 1.52 |
 
-Names it has never seen cost 2.5 to 3.7 times as much per character as the dialogue around them, and tenths 9 and 10 are a quick back-and-forth between Sebastian, Antonio and Gonzalo, so names make up 12.1% and 9.2% of the characters there, against 3.4% to 6.1% in the rest of *The Tempest*. The second jump comes from that and not from harder dialogue.
+Names it has never seen cost much more per character than the dialogue around them: about 2.5 times as much for run 1 and 3.5 to 3.8 times for the final model, so the penalty grew with training. Tenths 9 and 10 are a quick back-and-forth between Sebastian, Antonio and Gonzalo, so names make up 12.1% and 9.2% of the characters there, against 3.4% to 6.1% in the rest of *The Tempest*. The second jump comes from that and not from harder dialogue.
 
 It also changes what the test score says. On the dialogue of *The Tempest*, the final model is better than run 1. It's worse only on the new names, where it confidently guesses a name it knows.
 
