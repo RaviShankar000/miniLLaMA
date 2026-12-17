@@ -230,17 +230,18 @@ The final model scores 1.3766 on validation and 1.5769 on test, a gap of 0.20. P
 
 Who is speaking in each part of the file:
 
-- **Validation and the first 44% of the test split** are *The Taming of the Shrew*. The play starts at 87.9% of the file, before the training text ends at 90%, so its opening scenes, characters and style are in the training data.
-- **The last 56% of the test split** (the last 2.8% of the file, 31,213 characters) is *The Tempest*. This copy is cut off partway through Act 2, so it's only part of the play. Its first speaker line is at 97.2% of the file, and none of its speakers (Prospero, Miranda, Ariel, Caliban, Ferdinand, Gonzalo, Sebastian, Antonio, Alonso) speaks anywhere in the training text. The only overlap I found is the name Antonio, mentioned twice in passing. So the model has never seen any of this play.
+- **Validation and the first 38% of the test split** are *The Taming of the Shrew*. The play starts at 86.6% of the file, with the Christopher Sly scenes that frame it, well before the training text ends at 90%. So its opening acts, characters and style are in the training data.
+- **The last 62% of the test split** (the last 3.1% of the file, 34,655 characters) is *The Tempest*, from the storm scene that opens it to partway through Act 2, where this copy of the file ends. None of its 14 speaker labels (Prospero, Miranda, Ariel, Caliban, Ferdinand, Gonzalo, Sebastian, Antonio, Alonso, Adrian, Francisco, Master, Boatswain, Mariners) is used as a speaker anywhere in the training text, and none of its 592 lines of 30 or more characters appears there either. The word "Antonio" does occur twice in training, both times in *Shrew*, where Petruchio names his late father. So the model has never seen any of this play.
 
-That explains the first jump, at the 5th tenth. To find out where the second one, at the 9th and 10th, comes from, I split each tenth into the speaker name lines (like `PROSPERO:`) and everything else:
+*The Tempest* starts 80% of the way through the 4th tenth, which is why that tenth already rises, and the 5th is the first one that is all *Tempest*. To find out where the second jump, at the 9th and 10th, comes from, I split each tenth into the speaker lines (like `PROSPERO:`, the line after each blank line) and everything else:
 
 | Tenths of the test split | Speaker names, run 1 | Speaker names, final | Everything else, run 1 | Everything else, final |
 |---|---:|---:|---:|---:|
-| 1 to 4 (*Shrew*) | 0.82 to 1.20 | 0.66 to 1.22 | 1.42 to 1.49 | 1.33 to 1.42 |
-| 5 to 10 (*Tempest*; the 5th is about 40% *Shrew*, then the start of *The Tempest* and its first speaker names) | 3.83 to 4.03 | 5.13 to 5.60 | 1.53 to 1.58 | 1.45 to 1.52 |
+| 1 to 3 (*Shrew*) | 0.92 to 1.16 | 0.73 to 1.17 | 1.41 to 1.43 | 1.31 to 1.35 |
+| 4 (*Shrew*, with *The Tempest* starting in its last 20%) | 1.63 | 1.77 | 1.47 | 1.38 |
+| 5 to 10 (*Tempest*) | 3.77 to 4.03 | 5.18 to 5.60 | 1.53 to 1.58 | 1.44 to 1.53 |
 
-Names it has never seen cost much more per character than the dialogue around them: about 2.5 times as much for run 1 and 3.5 to 3.8 times for the final model, so the penalty grew with training. Tenths 9 and 10 are a quick back-and-forth between Sebastian, Antonio and Gonzalo, so names make up 12.1% and 9.2% of the characters there, against 3.4% to 6.1% in the rest of *The Tempest*. The second jump comes from that and not from harder dialogue.
+In *Shrew* the speaker names are the easiest part of the text, cheaper than the dialogue. In *The Tempest*, comparing the two within each tenth, the names cost about 2.5 times as much as the dialogue for run 1 and 3.5 to 3.8 times for the final model, so the penalty grew with training. Tenths 9 and 10 are a quick back-and-forth between Sebastian, Antonio and Gonzalo, so names make up 11.9% and 9.2% of the characters there, against 3.4% to 5.9% in the rest of *The Tempest*. The second jump comes from that and not from harder dialogue.
 
 It also changes what the test score says. On the dialogue of *The Tempest*, the final model is better than run 1. It's worse only on the new names, where it confidently guesses a name it knows.
 
@@ -480,7 +481,7 @@ miniLLaMA/
 
 - It is not a good writer. It picks up speaker names, line breaks and the rhythm of verse, but the sentences don't mean much, and they're grammatical only in short stretches. With 1 MB of training text the model starts overfitting before it can learn much more, so more data would probably help more than more steps.
 - Most of the improvement from better training showed up on the validation split. The test loss barely moved.
-- The test split is the last 5% of one file, so it covers only a few plays. A different split could give a somewhat different score.
+- The test split is the last 5% of one file, so it covers only two plays: the end of *Shrew* and the start of *The Tempest*. A different split could give quite a different score.
 - The cache hardly helps on long outputs. Dropping a block of old characters at once, instead of one per step, would mean far fewer rebuilds, but the text would no longer match the uncached version exactly.
 - The cache grows by copying itself on every step (`torch.cat`). Reserving the full 256 positions up front would avoid that.
 - The part-swapping runs are short (1,000 steps) and use one model size. A bigger model could rank the parts differently.
