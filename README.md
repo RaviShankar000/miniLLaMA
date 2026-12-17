@@ -4,20 +4,20 @@ MiniLLaMA is a 2.76M-parameter character-level language model, built from the sa
 
 ```
 ROMEO:
-The man that weary lies found when thou dost please
-This birthsome singer winded me to the man
-The damned of thy souls and do those arms
-To shall power the wife to come.
+The land can fear the bold as we are answer'd,
+And shall be this true, thou wouldst confirm.
+
+FRIAR LAURENCE:
+I say, go to: provoke not my sovereign:
 ```
 
 In short:
 
 - **Every part is written out in plain PyTorch.** RMSNorm, rotary position embeddings, grouped query attention, SwiGLU, tied embeddings and the KV cache are all in `model.py`, with no model library behind them.
-- **It learned more than letter frequencies.** It predicts the next character correctly 54.8% of the time on held-out text. A trigram table built from the same training data gets 38.1%.
-- **Honest speed numbers.** The KV cache makes generation about 3.5x faster on the CPU, only 1.3x to 1.5x on the Mac's GPU, and hardly helps at all once the output is much longer than 256 characters. Section 6 explains why.
-- **26 automated tests**, including one that compares cached and uncached generation at every step.
-
-It is not a good writer. It picks up speaker names, line breaks and the rhythm of verse, but the sentences don't mean much.
+- **It matches Hugging Face's LLaMA.** I loaded my weights into their `LlamaForCausalLM` and the scores agree to within 0.00002.
+- **It learned more than letter frequencies.** On test text it never saw, it predicts the next character correctly 56.1% of the time. A trigram table built from the same training data gets 37.6%.
+- **I tested which parts matter** by swapping them out one at a time, with three seeds each ([section 6](#6-which-parts-actually-help)).
+- **Honest speed numbers.** The KV cache makes generation about 3.4x faster on the CPU, only 1.2x to 1.4x on the Mac's GPU, and hardly helps once the output is much longer than 256 characters.
 
 ## Quick start
 
@@ -33,10 +33,10 @@ Things to try:
 
 | Run | What you should see |
 |---|---|
-| `python evaluate.py` | Validation loss 1.5259, perplexity 4.60, accuracy 54.80% |
+| `streamlit run app.py` | A page where you type a prompt and watch the model write |
+| `python evaluate.py` | Test loss 1.5769, perplexity 4.84, accuracy 56.05% |
 | `python benchmark_inference.py --device cpu` | Generation speed with and without the KV cache |
-| `python -m pytest tests/` | 26 passed |
-| The Python snippet in [section 7](#7-setup-and-running) | The ROMEO text above |
+| The Python snippet in [section 8](#8-setup-and-running) | The ROMEO text above |
 
 ---
 
@@ -47,12 +47,13 @@ Things to try:
 3. [How each step is done](#3-how-each-step-is-done)
 4. [Training](#4-training)
 5. [Testing and results](#5-testing-and-results)
-6. [The KV cache: is it correct, and is it faster?](#6-the-kv-cache-is-it-correct-and-is-it-faster)
-7. [Setup and running](#7-setup-and-running)
-8. [Project structure](#8-project-structure)
-9. [Design decisions and tradeoffs](#9-design-decisions-and-tradeoffs)
-10. [Problems I ran into](#10-problems-i-ran-into)
-11. [Limitations and what I'd improve](#11-limitations-and-what-id-improve)
+6. [Which parts actually help?](#6-which-parts-actually-help)
+7. [The KV cache: is it correct, and is it faster?](#7-the-kv-cache-is-it-correct-and-is-it-faster)
+8. [Setup and running](#8-setup-and-running)
+9. [Project structure](#9-project-structure)
+10. [Design decisions and tradeoffs](#10-design-decisions-and-tradeoffs)
+11. [Problems I ran into](#11-problems-i-ran-into)
+12. [Limitations and what I'd improve](#12-limitations-and-what-id-improve)
 
 ---
 
@@ -68,9 +69,12 @@ I wanted to understand how a modern language model works by building one small e
 | Greedy, temperature and top-k sampling | `generate.py` |
 | Training loop with evaluation, checkpoints and resume | `train.py`, `checkpoint.py` |
 | Loss, perplexity and accuracy on held-out text | `evaluate.py` |
+| Comparison with Hugging Face's LLaMA | `compare_hf.py` |
+| Swapping parts out to see what they do | `ablation.py` |
 | Speed benchmark | `benchmark_inference.py` |
+| Web page for trying it | `app.py` |
 
-PyTorch does the tensors and gradients, Matplotlib draws the loss curve, and pytest runs the tests. Those are the only dependencies.
+PyTorch does the tensors and gradients, Matplotlib draws the loss curve and Streamlit runs the page. The tests also need pytest and Hugging Face's transformers, which is only there to compare against.
 
 ---
 
@@ -101,7 +105,7 @@ x = x + SwiGLU(RMSNorm(x))        256 → 680 → 256
 | Key/value heads | 2 (each shared by 4 query heads) |
 | SwiGLU hidden size | 680 |
 | Context length | 256 characters |
-| Dropout | 0 |
+| Dropout | 0.2, during training only |
 
 Where the 2,763,264 parameters are:
 
@@ -113,7 +117,7 @@ Where the 2,763,264 parameters are:
 | RMSNorm weights | 2,304 | 0.1% |
 | **Total** | **2,763,264** | |
 
-That is 11.05 MB as 32-bit floats. The checkpoint file is 33.2 MB because it also stores the optimizer state.
+That is 11.05 MB as 32-bit floats. The checkpoint file is about the same size, since it holds only the weights and settings.
 
 ---
 
@@ -121,7 +125,7 @@ That is 11.05 MB as 32-bit floats. The checkpoint file is 33.2 MB because it als
 
 ### Step 1: Load and split the data
 
-`shakespeare.txt` has 1,115,394 characters. The first 90% (1,003,854) is for training and the last 10% (111,540) for validation. I split by position, so the validation text is a separate stretch of the file.
+`shakespeare.txt` has 1,115,394 characters. The first 90% (1,003,854) is for training, the next 5% (55,770) for validation and the last 5% (55,770) for testing. I split by position, so each part is a separate stretch of the file. Validation decides which checkpoint to keep. The test part is only for scoring the finished model.
 
 ### Step 2: Turn text into numbers
 
@@ -151,7 +155,7 @@ The scores for the last position go through one of these:
 - temperature: below 1 is safer, above 1 is more random,
 - top-k: only the k highest scores can be picked.
 
-The chosen character is added to the text and the loop repeats, using the KV cache described in [section 6](#6-the-kv-cache-is-it-correct-and-is-it-faster).
+The chosen character is added to the text and the loop repeats, using the KV cache described in [section 7](#7-the-kv-cache-is-it-correct-and-is-it-faster).
 
 ---
 
@@ -160,26 +164,42 @@ The chosen character is added to the text and the loop repeats, using the KV cac
 | Setting | Value |
 |---|---|
 | Optimizer | AdamW, weight decay 0.01 |
-| Learning rate | 3e-4, constant |
+| Learning rate | climbs to 1e-3 over 100 steps, then falls along a cosine curve to 1e-4 |
+| Steps | 2,000 |
 | Batch | 64 sequences of 256 characters (16,384 per step) |
+| Dropout | 0.2 |
 | Gradient clipping | 1.0 |
-| Evaluation | every 250 steps, on 20 random validation batches |
+| Evaluation | every 250 steps, on the whole validation split |
 | Seed | 1337 |
-
-The run was set to 3,000 steps, but its log ends at step 502. The checkpoint in the repo is from step 500, where validation loss was lowest:
 
 | Step | Train loss | Validation loss | Perplexity | Accuracy |
 |---:|---:|---:|---:|---:|
-| 0 | 3.8655 | 3.8696 | 47.92 | 14.61% |
-| 250 | 1.5292 | 1.6757 | 5.34 | 50.34% |
-| **500** | **1.2952** | **1.5224** | **4.58** | **54.89%** |
-| 502 | 1.2685 | 1.5308 | 4.62 | 54.59% |
+| 250 | 1.5352 | 1.6270 | 5.09 | 51.68% |
+| 500 | 1.3627 | 1.4765 | 4.38 | 55.72% |
+| 750 | 1.2642 | 1.4238 | 4.15 | 57.43% |
+| 1000 | 1.2047 | 1.3976 | 4.05 | 58.12% |
+| 1250 | 1.1557 | 1.3863 | 4.00 | 58.60% |
+| 1500 | 1.1178 | 1.3831 | 3.99 | 59.15% |
+| **1750** | **1.0896** | **1.3766** | **3.96** | **59.41%** |
+| 2000 | 1.0711 | 1.3794 | 3.97 | 59.39% |
 
-![Training and validation loss over the 502 steps](loss_curve.png)
+The checkpoint in the repo is from step 1,750, where validation loss was lowest.
 
-An earlier run did go to 3,000 steps (`historical_training_history.json`). Validation loss was lowest at step 1,500 (1.4885), then rose to 1.5172 by the end while training loss kept falling to 1.0162. That is overfitting, and it means the step-500 checkpoint still had a little room to improve.
+![Training and validation loss](loss_curve.png)
 
-On my M1's GPU a training step takes about 0.83 s (around 19,700 characters per second, timed over 40 steps), so 502 steps is roughly 7 minutes plus evaluation.
+### It took three tries
+
+| Run | Settings | Best validation loss | What happened |
+|---|---|---:|---|
+| 1 | Constant 3e-4, no dropout | 1.4650 | Stopped after 502 steps, so it was undertrained |
+| 2 | Warmup and cosine, dropout 0.1 | 1.4085 | Best at step 1,000, then overfitted |
+| 3 | Warmup and cosine, dropout 0.2 | **1.3766** | The one I kept |
+
+In run 2 the training loss kept falling after step 1,000 (1.13 to 0.94) while the validation loss rose from 1.4085 to 1.4631. The model had started memorising the plays, so I stopped it at about 1,900 steps and raised the dropout. The logs for all three are in `results/`, and run 1's checkpoint is `MiniLLaMA_500steps.pt`.
+
+All three are scored on the 5% validation split used now. Run 1 was trained before I made that split, and its log shows 1.5224 at step 500. That was measured on 20 random batches from the old 10% holdout, which is now the validation and test parts together, so the two numbers aren't comparable. Rescored on the new split, the same checkpoint gets 1.4650.
+
+A training step with dropout takes about 0.9 s on my M1's GPU, so 2,000 steps is roughly 30 minutes plus evaluation.
 
 ---
 
@@ -187,18 +207,56 @@ On my M1's GPU a training step takes about 0.83 s (around 19,700 characters per 
 
 ### How good is it?
 
-54.8% accuracy doesn't say much alone, so I compared it with simple count tables built from the same training text. Each one predicts the next character from the previous 0, 1 or 2 characters:
+An accuracy figure doesn't say much alone, so I compared the model with simple count tables built from the same training text. Each one predicts the next character from the previous 0, 1 or 2 characters. These are the scores on the test split:
 
-| Model | Validation loss | Perplexity | Accuracy |
+| Model | Test loss | Perplexity | Accuracy |
 |---|---:|---:|---:|
-| Letter frequencies only | 3.3473 | 28.43 | 14.90% |
-| Bigram counts | 2.4819 | 11.96 | 26.98% |
-| Trigram counts | 2.0684 | 7.91 | 38.05% |
-| **MiniLLaMA** | **1.5272** | **4.61** | **54.82%** |
+| Letter frequencies only | 3.3620 | 28.85 | 14.60% |
+| Bigram counts | 2.4895 | 12.05 | 27.07% |
+| Trigram counts | 2.0990 | 8.16 | 37.60% |
+| MiniLLaMA, run 1 (500 steps) | 1.5915 | 4.91 | 53.16% |
+| **MiniLLaMA, final** | **1.5769** | **4.84** | **56.05%** |
 
-A perplexity of 4.61 means the model is about as unsure as if it were choosing between 4.6 equally likely characters.
+A perplexity of 4.84 means the model is about as unsure as if it were choosing between 4.8 equally likely characters.
 
-These figures cover the validation text once from start to end. `evaluate.py` uses 50 random batches instead and gives almost the same result (1.5259, 4.60, 54.80%). The 1.5224 in the training table is a bit lower because it comes from only 20 batches, and it is the number the checkpoint was picked on.
+### Why test is so much worse than validation
+
+The final model scores 1.3766 on validation and 1.5769 on test, a gap of 0.20. Picking the checkpoint on validation explains only a little of that. The bigger reason is what's in the test text. Splitting the test loss into tenths:
+
+| Part of the test split | 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th | 9th | 10th |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Final model | 1.30 | 1.30 | 1.25 | 1.41 | 1.67 | 1.63 | 1.75 | 1.63 | 1.99 | 1.83 |
+| Run 1 | 1.39 | 1.39 | 1.35 | 1.48 | 1.67 | 1.66 | 1.72 | 1.64 | 1.87 | 1.74 |
+
+The validation split and the start of the test split are *The Taming of the Shrew*, which also appears earlier in the file, so the model has seen its characters and style in training. The last 2.8% of the file is *The Tempest*. None of its characters (Prospero, Ariel, Miranda, Gonzalo, Sebastian, Antonio) appear anywhere in the training text, and that's where the loss jumps. The count tables show the same thing on a smaller scale: the trigram table goes from 2.0385 on validation to 2.0990 on test.
+
+So the test score is partly a score on a play the model has never seen. The final model improved on the familiar part (1.30 against 1.39) but did no better on *The Tempest*, and slightly worse at the very end.
+
+### Right more often, but overconfident
+
+Training properly helped less than the validation numbers suggest. Test accuracy went up by 2.9 points, but test loss improved by only about 1%. I checked where the loss comes from on the test split:
+
+| | Run 1 | Final |
+|---|---:|---:|
+| Average loss when the top guess is right | 0.390 | 0.292 |
+| Average loss when the top guess is wrong | 2.955 | 3.216 |
+| Average confidence in its top guess | 58.4% | 65.1% |
+| Accuracy | 53.16% | 56.05% |
+| Calibration error (ECE, 10 bins) | 0.052 | 0.091 |
+
+The final model is more confident overall, which pays off when it's right but costs more when it's wrong. Its confidence is now about 9 points above its accuracy on test, against 5 points for run 1, so it has become more overconfident on text that isn't like its training data.
+
+### Is it really LLaMA?
+
+`compare_hf.py` copies my weights into Hugging Face's `LlamaForCausalLM` and runs both on the same test text:
+
+| Check | Result |
+|---|---:|
+| Largest difference in any score, over 16,384 characters | 1.3e-5 |
+| Same top choice | 100% |
+| Same 200 greedy characters | yes |
+
+The two store RoPE differently. Mine rotates neighbouring pairs of numbers, and theirs pairs the first half of a head with the second half, so the query and key weights have to be reordered first. Without that step the scores are off by as much as 11.3, so the check does notice mistakes. It also means the losses in this README would come out the same if computed with Hugging Face's model, so they aren't the result of a bug in my forward pass.
 
 ### What the text looks like
 
@@ -206,25 +264,49 @@ Same prompt (`ROMEO:` and a new line) and `seed=1337` each time, first lines onl
 
 | Setting | Output | What I see |
 |---|---|---|
-| Greedy | And the season of the season of the sea, / And the seas of the seas, and the seas, | Stuck in a loop straight away |
-| Temperature 0.7 | Come, here's now you lies up the mind; / Lest with the wisdom to the singer of sees | Mostly real words, little meaning |
-| Temperature 1.0 | Carllan thee, passage rolence when thou poor plain. | Some invented words |
-| Temperature 1.3 | Cprulan thede.' Eivingrzes nate wail, for any this. | Falls apart |
-| Top-k 10, temperature 1.0 | Then an the peers and boldly heaven, / That answer-boe and bid with this bastand | Close to 0.7, a bit looser |
+| Greedy | The state is the matter of the sea-side, / And then the sea of the sea of the sea, | Stuck in a loop by the second line |
+| Temperature 0.7 | The land can fear the root is even and / Though thy father bid thee to be a fool | Real words, little meaning |
+| Temperature 1.0 | Canst hell deny Edward's sun he was bone: | Looser, with the odd invented word later on ("forestance") |
+| Temperature 1.3 | Canst helcome. / ESCALUS: / Go; get a jount: and this is it bitter, tell, | Spelling starts to fall apart |
+| Top-k 10, temperature 1.0 | Nay, an hour fear is land that handled / Though thy fearful butts betwixt a fonger man, | Close to temperature 1.0 |
 
 Temperature 0.7 with top-k 10 is what I'd use. It produced the sample at the top of this page.
 
 ### Automated tests
 
-26 pytest tests cover the model (shapes, parameter count, shared weights), the KV cache, checkpoint save and load, and generation:
+36 pytest tests cover the model (shapes, parameter count, shared weights), the KV cache, training and the learning rate schedule, checkpoints and resuming, generation, and the match with Hugging Face:
 
 ```bash
+pip install -r requirements-dev.txt
 python -m pytest tests/
 ```
 
+GitHub Actions runs them on Python 3.9 and 3.12 for every push to `main`, then scores the checkpoint and does a 50-step training run.
+
 ---
 
-## 6. The KV cache: is it correct, and is it faster?
+## 6. Which parts actually help?
+
+To see whether the LLaMA parts are worth it, I swapped each one for the older version it replaced and trained the model again. Every version used run 3's settings (dropout 0.2, peak learning rate 1e-3, 100 warmup steps, cosine decay to 1e-4) but trained for only 1,000 steps, with the learning rate falling over those 1,000 steps instead of 2,000. Each was trained three times, with seeds 1, 2 and 3. The numbers below are averages of the three, scored after the last step, so the full model's 1.3998 isn't the same run as the 1.3976 at step 1,000 in the training table. These are validation scores, so the test split stayed unused:
+
+| Version | Parameters | Validation loss | Accuracy | Change in loss, per seed |
+|---|---:|---:|---:|---|
+| **Full model** | 2,763,264 | **1.3998** | **58.12%** | |
+| 8 key/value heads instead of 2 | 3,156,480 | 1.3889 | 58.49% | -0.0083, -0.0136, -0.0107 |
+| LayerNorm instead of RMSNorm | 2,765,568 | 1.3910 | 58.30% | -0.0097, -0.0077, -0.0091 |
+| Learned positions instead of RoPE | 2,828,800 | 1.4538 | 56.48% | +0.0575, +0.0583, +0.0463 |
+| GELU instead of SwiGLU | 2,763,264 | 1.4455 | 56.59% | +0.0422, +0.0469, +0.0479 |
+
+The full model's three scores were within 0.0025 of each other, and every change went the same way with all three seeds, so I don't think any of this is luck.
+
+- **RoPE and SwiGLU help the most.** Taking either one out costs about 1.5 points of accuracy. The GELU version has the same number of parameters (I made its hidden layer 1.5 times wider), so the gain comes from the gating and not from size.
+- **RMSNorm and shared key/value heads don't improve accuracy here.** Both cost a little, less than half a point. That fits why LLaMA uses them: RMSNorm is cheaper to compute, and shared heads make the model and its cache smaller. With 8 full heads this model has 14% more parameters and a 4 times bigger cache.
+
+These were short runs on one small model. A bigger model trained for longer could rank them differently.
+
+---
+
+## 7. The KV cache: is it correct, and is it faster?
 
 Without a cache, every new character means running the whole text through the model again. With it, the prompt is processed once, each layer keeps its keys and values, and each new character needs a pass over just that character.
 
@@ -237,30 +319,30 @@ I fed validation text through the trained model one character at a time and comp
 | Length | Largest difference in any score |
 |---:|---:|
 | 8 | 5.7e-6 |
-| 32 | 6.2e-6 |
-| 128 | 7.9e-6 |
-| 256 | 1.1e-5 |
+| 32 | 7.9e-6 |
+| 128 | 8.3e-6 |
+| 256 | 1.0e-5 |
 
 That is normal 32-bit rounding. Greedy output is also identical with and without the cache for 600 characters, well past the 256-character context.
 
 ### Is it faster?
 
-200 characters from the prompt `ROMEO:`, greedy, average of 5 runs after warmup, on an Apple M1 with PyTorch 2.8.0:
+Greedy generation from the prompt `ROMEO:`, average of 5 runs after warmup, on an Apple M1 with PyTorch 2.8.0. I ran everything twice and list both where they differ:
 
-| Device | Without cache | With cache | Speedup |
-|---|---:|---:|---:|
-| CPU | 182 char/s | 682 char/s | 3.74x |
-| GPU (MPS), 1st try | 57 char/s | 76 char/s | 1.34x |
-| GPU (MPS), 2nd try | 51 char/s | 78 char/s | 1.54x |
-| GPU (MPS), 3rd try | 46 char/s | 64 char/s | 1.37x |
+| Device | Length | Without cache | With cache | Speedup |
+|---|---:|---:|---:|---:|
+| CPU | 200 | 230 to 254 char/s | 764 to 882 char/s | 3.3x to 3.5x |
+| CPU | 600 | 136 to 151 char/s | 153 to 167 char/s | 1.1x |
+| GPU (MPS) | 200 | 74 to 78 char/s | 91 to 106 char/s | 1.2x to 1.4x |
+| GPU (MPS) | 600 | 99 to 113 char/s | 94 to 110 char/s | about 1x, no gain |
 
-That surprised me: the CPU is about 9 times faster than the GPU here. My best explanation is that the model is so small that starting work on the GPU costs more than the work itself. A pass over 128 characters takes about as long on the GPU as one over 32, which fits, but I haven't profiled it. The GPU results also move around between runs, so I list all three instead of the best one.
+That surprised me: the CPU is about 8 times faster than the GPU here. My best explanation is that the model is so small that starting work on the GPU costs more than the work itself. I haven't profiled it to be sure. The GPU numbers also move around more between runs.
 
-**The weak spot is long output.** Once the text passes 256 characters the oldest one has to drop out, every position shifts, and the cache is rebuilt for each new character. For 600 characters on the CPU the overall speedup is only 1.06x (3.66 s without the cache, 3.44 s with it), while a 200-character run timed the same way gave 3.47x.
+**The weak spot is long output.** Once the text passes 256 characters the oldest one has to drop out. The keys and values in the upper layers were computed while that character was still visible, so reusing them would give different scores from a fresh pass. I rebuild the cache for each new character instead, which keeps the output exact but loses most of the speed. On the CPU the speedup drops from about 3.4x for 200 characters to 1.1x for 600, and on the GPU it disappears.
 
 ---
 
-## 7. Setup and running
+## 8. Setup and running
 
 ```bash
 # 1. Clone
@@ -273,17 +355,24 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Generate text
+### Use the web page
+
+```bash
+streamlit run app.py
+```
+
+Pick one of the example prompts, or type the start of some text and press Write. You can change the temperature, top-k, length and seed. The text comes back shaded by how sure the model was of each character, and below it a slider steps through the text one character at a time, showing the 8 characters the model thought most likely.
+
+The "Compare speed" button writes the same text with and without the KV cache and shows both speeds. On my laptop that's about 3.2x faster at 200 characters and 1.25x at 600. It's slower than the benchmark because the page also works out the top 8 for every step.
+
+### Generate text from Python
 
 ```python
-from config import MiniLLaMAConfig
-from model import MiniLLM
-from tokenizer import CharTokenizer
-from checkpoint import load_checkpoint
+from evaluate import load_model
 from generate import generate_text
+from tokenizer import CharTokenizer
 
-model = MiniLLM(**MiniLLaMAConfig().model_dict())
-load_checkpoint("MiniLLaMA_best.pt", model=model)
+model = load_model("MiniLLaMA_best.pt")
 
 print(generate_text(model, CharTokenizer(), "ROMEO:\n",
                     max_new_tokens=200, temperature=0.7, top_k=10, seed=1337))
@@ -291,28 +380,36 @@ print(generate_text(model, CharTokenizer(), "ROMEO:\n",
 
 ### Train
 
-Training writes over `MiniLLaMA_best.pt` by default, so give it another name to keep the one in the repo. `training_history.json` and `loss_curve.png` are overwritten either way.
+Training writes over `MiniLLaMA_best.pt` and `loss_curve.png` by default, so give it other names to keep the ones in the repo:
 
 ```bash
-python train.py --steps 1500 --checkpoint my_model.pt
-python train.py --steps 3000 --checkpoint my_model.pt --resume my_model_last.pt
+python train.py --checkpoint my_model.pt --plot my_loss.png
+python train.py --checkpoint my_model.pt --plot my_loss.png --resume my_model_last.pt
 ```
 
-`my_model.pt` is the best checkpoint so far and `my_model_last.pt` is the one from the latest evaluation.
+`my_model.pt` is the best checkpoint so far. `my_model_last.pt` is the one from the latest evaluation, and it also stores the optimizer so an interrupted run can continue.
+
+### Repeat the experiments
+
+```bash
+python compare_hf.py          # needs requirements-dev.txt
+python ablation.py            # 15 runs, about 4 hours on an M1
+python ablation.py --report   # just print the table from results/ablation.json
+```
 
 ### Main options
 
 | Option | Default | Used by |
 |---|---|---|
-| `--device` | `auto` (CUDA, then MPS, then CPU) | all three scripts |
-| `--checkpoint` | `MiniLLaMA_best.pt` | all three; for `train.py` it's the output file |
-| `--steps`, `--batch_size`, `--learning_rate` | 3000, 64, 3e-4 | `train.py` |
-| `--eval_steps` | 50 | `evaluate.py` |
+| `--device` | `auto` (CUDA, then MPS, then CPU) | `train.py`, `evaluate.py`, `benchmark_inference.py` |
+| `--checkpoint` | `MiniLLaMA_best.pt` | the same three and `compare_hf.py`; for `train.py` it's the output file |
+| `--steps`, `--batch_size`, `--learning_rate` | 2000, 64, 1e-3 | `train.py` |
+| `--dropout`, `--warmup_steps`, `--seed` | 0.2, 100, 1337 | `train.py` |
 | `--prompt`, `--gen_len` | `ROMEO:`, 200 | `benchmark_inference.py` |
 
 ---
 
-## 8. Project structure
+## 9. Project structure
 
 ```
 miniLLaMA/
@@ -320,52 +417,57 @@ miniLLaMA/
 ├── tokenizer.py               # characters ↔ ids
 ├── model.py                   # the model, including the cached attention
 ├── generate.py                # sampling, generation with and without the cache
-├── train.py                   # training loop, evaluation, loss plot
-├── evaluate.py                # loss, perplexity, accuracy
-├── benchmark_inference.py     # speed with and without the cache
+├── train.py                   # training loop, learning rate schedule, loss plot
+├── evaluate.py                # data splits, loss, perplexity, accuracy
 ├── checkpoint.py              # save and load
+├── app.py                     # Streamlit page
+├── compare_hf.py              # check against Hugging Face's LLaMA
+├── ablation.py                # swap parts out and retrain
+├── benchmark_inference.py     # speed with and without the cache
+├── walkthrough.ipynb          # notebook going through the model step by step
 ├── tests/                     # pytest suite
+├── .github/workflows/tests.yml
 ├── shakespeare.txt            # the dataset
-├── MiniLLaMA_best.pt          # trained checkpoint (step 500)
-├── training_history.json      # losses from this run and the earlier one
-├── historical_training_history.json   # the earlier 3,000-step run
-├── loss_curve.png
-├── decoding_samples.json      # older samples (no seed saved)
-├── Untitled30 (1).ipynb       # notebook walking through the project
-└── make_notebook.py           # generates the notebook
+├── MiniLLaMA_best.pt          # final model (step 1,750)
+├── MiniLLaMA_500steps.pt      # first model, kept for comparison
+├── loss_curve.png             # final run
+├── results/                   # training logs and ablation scores
+├── requirements.txt           # to run it
+└── requirements-dev.txt       # to run the tests and the Hugging Face check
 ```
 
 ---
 
-## 9. Design decisions and tradeoffs
+## 10. Design decisions and tradeoffs
 
 | Decision | What I chose | Why, and what it costs |
 |---|---|---|
 | Tokens | Single characters | No tokenizer to train and a tiny output layer. The cost is that the model has to learn spelling first, and 256 tokens of context is only a few lines of text. |
-| Key/value heads | 2, shared by 8 query heads | The cache is 4 times smaller. At this size that only saves 1.5 MB, so it's here because LLaMA-style models do it. I haven't compared the accuracy with 8 full heads. |
+| Key/value heads | 2, shared by 8 query heads | The cache is 4 times smaller. At this size that only saves 1.5 MB, so it's here because LLaMA-style models do it. It does cost a little accuracy ([section 6](#6-which-parts-actually-help)). |
 | Feed-forward size | 680 | SwiGLU has three matrices instead of two, so the usual 4x width is cut to about 8/3 to keep the parameter count similar. |
 | Shared embedding and output weights | Yes | Saves 16,640 parameters, under 1% here. It matters far more with a large vocabulary. |
-| Dropout | 0 | Fine for 500 steps. The longer run overfits after 1,500, so it would need some. |
-| Full context | Rebuild the cache on every step | Gives exactly the same text as running without a cache. The cost is losing nearly all the speedup on long outputs. |
+| Dropout | 0.2 | With 0.1 the model overfitted after step 1,000. With 0.2 it kept improving until step 1,750 and ended lower (1.3766 against 1.4085). |
+| Text longer than 256 characters | Rebuild the cache for every new character | Gives the same text as running without a cache. The cost is losing nearly all the speedup on long outputs. |
 | Loading checkpoints | `weights_only=True` | A downloaded checkpoint can't run code on your machine. |
 
 ---
 
-## 10. Problems I ran into
+## 11. Problems I ran into
 
 - **The KV cache went wrong after 256 characters.** When the context filled up, the cache was rebuilt from text that already included the newest character, and then that character was fed in again. The model saw it twice, and the output drifted away from the uncached version. The tests missed it because they only generated short text. The fix was one line in `generate.py`.
 - **The first test for that bug didn't catch it.** It compared the greedy output of a small untrained model, and it passed on the broken code too. The test now feeds the same varied characters down both paths and compares the scores at every step. I ran it against the old code to make sure it fails there.
 - **Resuming repeated old steps.** Only the best checkpoint was saved, so resuming went back to the best step instead of the last one, and the saved random state was never restored. Training now also writes a `_last.pt` file and restores the random state.
+- **My explanation of the cache rebuild was wrong.** I wrote that the cache can't be reused past 256 characters because every position shifts. RoPE only cares about the distance between characters, so a shift alone wouldn't matter. The real reason is in [section 7](#7-the-kv-cache-is-it-correct-and-is-it-faster).
 - **Some numbers in my first README were wrong.** It claimed about 76,000 characters per second for training; when I timed it again I got 19,700. I measured the speeds again for this version and dropped what I couldn't back up.
 
 ---
 
-## 11. Limitations and what I'd improve
+## 12. Limitations and what I'd improve
 
-- The text is grammatical only in short stretches. A longer run would help a little (the earlier one reached 1.4885), but a model this small on 1 MB of text won't write sensible paragraphs.
-- The checkpoint stopped early. I'd train for about 1,500 steps with some dropout and a learning rate that decays.
+- It is not a good writer. It picks up speaker names, line breaks and the rhythm of verse, but the sentences don't mean much, and they're grammatical only in short stretches. With 1 MB of training text the model starts overfitting before it can learn much more, so more data would probably help more than more steps.
+- Most of the improvement from better training showed up on the validation split. The test loss barely moved.
+- The test split is the last 5% of one file, so it covers only a few plays. A different split could give a somewhat different score.
 - The cache hardly helps on long outputs. Dropping a block of old characters at once, instead of one per step, would mean far fewer rebuilds, but the text would no longer match the uncached version exactly.
 - The cache grows by copying itself on every step (`torch.cat`). Reserving the full 256 positions up front would avoid that.
-- Validation text was also used to pick the checkpoint, so its loss is slightly optimistic. A separate test split would fix that.
-- I checked resuming with a short run by hand; there's no automated test for it yet.
+- The part-swapping runs are short (1,000 steps) and use one model size. A bigger model could rank the parts differently.
 - All speeds come from one laptop. I haven't timed it on an NVIDIA GPU.
