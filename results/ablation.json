@@ -1,0 +1,152 @@
+[
+  {
+    "variant": "full model",
+    "seed": 1,
+    "steps": 1000,
+    "parameters": 2763264,
+    "validation_loss": 1.4011,
+    "accuracy": 58.14,
+    "train_loss": 1.211,
+    "minutes": 17.2
+  },
+  {
+    "variant": "8 key/value heads (MHA)",
+    "seed": 1,
+    "steps": 1000,
+    "parameters": 3156480,
+    "validation_loss": 1.3928,
+    "accuracy": 58.45,
+    "train_loss": 1.2019,
+    "minutes": 18.3
+  },
+  {
+    "variant": "LayerNorm",
+    "seed": 1,
+    "steps": 1000,
+    "parameters": 2765568,
+    "validation_loss": 1.3914,
+    "accuracy": 58.27,
+    "train_loss": 1.2086,
+    "minutes": 15.9
+  },
+  {
+    "variant": "learned positions",
+    "seed": 1,
+    "steps": 1000,
+    "parameters": 2828800,
+    "validation_loss": 1.4586,
+    "accuracy": 56.38,
+    "train_loss": 1.3011,
+    "minutes": 15.7
+  },
+  {
+    "variant": "GELU feed-forward",
+    "seed": 1,
+    "steps": 1000,
+    "parameters": 2763264,
+    "validation_loss": 1.4433,
+    "accuracy": 56.57,
+    "train_loss": 1.3095,
+    "minutes": 19.1
+  },
+  {
+    "variant": "full model",
+    "seed": 2,
+    "steps": 1000,
+    "parameters": 2763264,
+    "validation_loss": 1.3997,
+    "accuracy": 58.05,
+    "train_loss": 1.2195,
+    "minutes": 17.2
+  },
+  {
+    "variant": "8 key/value heads (MHA)",
+    "seed": 2,
+    "steps": 1000,
+    "parameters": 3156480,
+    "validation_loss": 1.3861,
+    "accuracy": 58.57,
+    "train_loss": 1.2054,
+    "minutes": 17.9
+  },
+  {
+    "variant": "LayerNorm",
+    "seed": 2,
+    "steps": 1000,
+    "parameters": 2765568,
+    "validation_loss": 1.392,
+    "accuracy": 58.4,
+    "train_loss": 1.2188,
+    "minutes": 14.4
+  },
+  {
+    "variant": "learned positions",
+    "seed": 2,
+    "steps": 1000,
+    "parameters": 2828800,
+    "validation_loss": 1.458,
+    "accuracy": 56.42,
+    "train_loss": 1.3118,
+    "minutes": 13.8
+  },
+  {
+    "variant": "GELU feed-forward",
+    "seed": 2,
+    "steps": 1000,
+    "parameters": 2763264,
+    "validation_loss": 1.4466,
+    "accuracy": 56.67,
+    "train_loss": 1.3188,
+    "minutes": 14.7
+  },
+  {
+    "variant": "full model",
+    "seed": 3,
+    "steps": 1000,
+    "parameters": 2763264,
+    "validation_loss": 1.3986,
+    "accuracy": 58.18,
+    "train_loss": 1.2175,
+    "minutes": 15.4
+  },
+  {
+    "variant": "8 key/value heads (MHA)",
+    "seed": 3,
+    "steps": 1000,
+    "parameters": 3156480,
+    "validation_loss": 1.3879,
+    "accuracy": 58.45,
+    "train_loss": 1.2069,
+    "minutes": 16.8
+  },
+  {
+    "variant": "LayerNorm",
+    "seed": 3,
+    "steps": 1000,
+    "parameters": 2765568,
+    "validation_loss": 1.3895,
+    "accuracy": 58.24,
+    "train_loss": 1.21,
+    "minutes": 14.3
+  },
+  {
+    "variant": "learned positions",
+    "seed": 3,
+    "steps": 1000,
+    "parameters": 2828800,
+    "validation_loss": 1.4449,
+    "accuracy": 56.63,
+    "train_loss": 1.3096,
+    "minutes": 14.7
+  },
+  {
+    "variant": "GELU feed-forward",
+    "seed": 3,
+    "steps": 1000,
+    "parameters": 2763264,
+    "validation_loss": 1.4465,
+    "accuracy": 56.53,
+    "train_loss": 1.3205,
+    "minutes": 17.9
+  }
+]
