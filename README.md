@@ -22,13 +22,17 @@ In short:
 - **Honest speed numbers.** The KV cache makes generation about 3.4x faster on the CPU, only 1.2x to 1.4x on the Mac's GPU, and hardly helps once the output is much longer than 256 characters.
 - **55 automated tests**, run by GitHub Actions on Python 3.9 and 3.12, and a script for every number in this README ([section 8](#reproduce-every-number)).
 
+**Live app (Streamlit):** https://minillama-cx9fu22epjnt3x3vdmdskj.streamlit.app/ (last checked working on 18 December 2026)
+
+It runs on Streamlit's free hosting, which is slower than my laptop: about 220 characters a second, and 2.4 times faster with the KV cache than without it. If nobody has opened it for a while it may be asleep, and waking it up takes a little while.
+
 ![26-second demo: an example prompt, what it wrote and how sure it was of each character, playing through its choices, the greedy loop and its fix, and the speed with and without the KV cache](screenshots/demo.gif)
 
 26 seconds, recorded on my laptop: an example prompt, what it wrote and how sure it was of each character, playing through its choices one character at a time, the greedy loop and its fix, and the speed with and without the KV cache.
 
 ## Quick start
 
-You need Python 3.9+. The trained checkpoint and the dataset are in the repo, so nothing has to be trained first:
+Try it in the live app above, or run it on your own machine. You need Python 3.9+. The trained checkpoint and the dataset are in the repo, so nothing has to be trained first:
 
 ```bash
 git clone https://github.com/RaviShankar000/miniLLaMA.git && cd miniLLaMA
