@@ -1,6 +1,8 @@
 # MiniLLaMA: A Small LLaMA-Style Language Model in PyTorch
 
-MiniLLaMA is a 2.76M-parameter character-level language model, built from the same parts as LLaMA and trained on Tiny Shakespeare. Give it the start of a line and it keeps writing, one character at a time:
+[![tests](https://github.com/RaviShankar000/miniLLaMA/actions/workflows/tests.yml/badge.svg)](https://github.com/RaviShankar000/miniLLaMA/actions/workflows/tests.yml)
+
+MiniLLaMA is a 2.76M-parameter character-level language model that I wrote from scratch in PyTorch, with the same parts as Meta's LLaMA, and trained on 1 MB of Shakespeare on my laptop. Loaded into Hugging Face's LLaMA code, its weights give the same scores to within 0.00002, and on text it never saw it predicts the next character correctly 56.1% of the time, against 37.6% for a trigram table. Give it the start of a line and it keeps writing, one character at a time:
 
 ```
 ROMEO:
@@ -14,10 +16,15 @@ I say, go to: provoke not my sovereign:
 In short:
 
 - **Every part is written out in plain PyTorch.** RMSNorm, rotary position embeddings, grouped query attention, SwiGLU, tied embeddings and the KV cache are all in `model.py`, with no model library behind them.
-- **It matches Hugging Face's LLaMA.** I loaded my weights into their `LlamaForCausalLM` and the scores agree to within 0.00002.
-- **It learned more than letter frequencies.** On test text it never saw, it predicts the next character correctly 56.1% of the time. A trigram table built from the same training data gets 37.6%.
-- **I tested which parts matter** by swapping them out one at a time, with three seeds each ([section 6](#6-which-parts-actually-help)).
+- **I tested which parts matter** by swapping each one out and retraining three times. RoPE and SwiGLU each add 1.5 to 1.6 points of accuracy; RMSNorm and grouped query attention don't help accuracy at this size ([section 6](#6-which-parts-actually-help)).
+- **I measured what it writes, not just what it predicts.** It only loops when decoding is greedy, and 98.9% of its words are real at the settings I use, but it forgets which play it's in and often gives one speaker two speeches in a row ([what it gets wrong](#what-it-gets-wrong)).
+- **I found out why its test score is worse than its validation score.** Most of the test text is *The Tempest*, which isn't in the training text at all, and 82% of the extra loss is on its character names, which the model has never seen ([section 5](#why-test-is-worse-than-validation-an-unseen-play-and-unseen-names)).
 - **Honest speed numbers.** The KV cache makes generation about 3.4x faster on the CPU, only 1.2x to 1.4x on the Mac's GPU, and hardly helps once the output is much longer than 256 characters.
+- **48 automated tests**, run by GitHub Actions on Python 3.9 and 3.12, and a script for every number in this README ([section 8](#reproduce-every-number)).
+
+![25-second demo: an example prompt, the result shaded by how sure the model was, its top guesses step by step, a higher temperature, and the speed comparison](screenshots/demo.gif)
+
+25 seconds, recorded on my laptop: clicking an example prompt, the text shaded by how sure the model was of each character, stepping through its top 8 guesses, writing again at a higher temperature, and comparing speed with and without the KV cache. That comparison uses the default 300 characters, which runs past the 256-character window, so the speedup is smaller than in [section 7](#7-the-kv-cache-is-it-correct-and-is-it-faster).
 
 ## Quick start
 
@@ -71,6 +78,8 @@ I wanted to understand how a modern language model works by building one small e
 | Loss, perplexity and accuracy on held-out text | `evaluate.py` |
 | Comparison with Hugging Face's LLaMA | `compare_hf.py` |
 | Swapping parts out to see what they do | `ablation.py` |
+| Measuring the text it writes | `generation_eval.py` |
+| The numbers behind the other tables in this README | `analysis.py` |
 | Speed benchmark | `benchmark_inference.py` |
 | Web page for trying it | `app.py` |
 
@@ -125,7 +134,7 @@ That is 11.05 MB as 32-bit floats. The checkpoint file is about the same size, s
 
 ### Step 1: Load and split the data
 
-`shakespeare.txt` has 1,115,394 characters. The first 90% (1,003,854) is for training, the next 5% (55,770) for validation and the last 5% (55,770) for testing. I split by position, so each part is a separate stretch of the file. Validation decides which checkpoint to keep. The test part is only for scoring the finished model.
+`shakespeare.txt` is Andrej Karpathy's Tiny Shakespeare, the `data/tinyshakespeare/input.txt` file from his char-rnn repository (I checked that the two are identical byte for byte). It has 1,115,394 characters. The first 90% (1,003,854) is for training, the next 5% (55,770) for validation and the last 5% (55,770) for testing. I split by position, so each part is a separate stretch of the file. Validation decides which checkpoint to keep. The test part is only for scoring the finished model.
 
 ### Step 2: Turn text into numbers
 
@@ -243,6 +252,8 @@ Who is speaking in each part of the file:
 
 In *Shrew* the speaker names are the easiest part of the text, cheaper than the dialogue. In *The Tempest*, comparing the two within each tenth, the names cost about 2.5 times as much as the dialogue for run 1 and 3.5 to 3.8 times for the final model, so the penalty grew with training. Tenths 9 and 10 are a quick back-and-forth between Sebastian, Antonio and Gonzalo, so names make up 11.9% and 9.2% of the characters there, against 3.4% to 5.9% in the rest of *The Tempest*. The second jump comes from that and not from harder dialogue.
 
+Put together: if *The Tempest*'s speaker lines cost what its dialogue costs, the test loss would be 1.4132 instead of 1.5769, so the unseen names account for 82% of the 0.20 gap with validation.
+
 It also changes what the test score says. On the dialogue of *The Tempest*, the final model is better than run 1. It's worse only on the new names, where it confidently guesses a name it knows.
 
 The count tables point the same way on a smaller scale: the trigram table goes from 2.0385 on validation to 2.0990 on test.
@@ -285,11 +296,58 @@ Same prompt (`ROMEO:` and a new line) and `seed=1337` each time, first lines onl
 | Temperature 1.3 | Canst helcome. / ESCALUS: / Go; get a jount: and this is it bitter, tell, | Spelling starts to fall apart |
 | Top-k 10, temperature 1.0 | Nay, an hour fear is land that handled / Though thy fearful butts betwixt a fonger man, | Close to temperature 1.0 |
 
-Temperature 0.7 with top-k 10 is what I'd use. It produced the sample at the top of this page.
+Temperature 0.7 with top-k 10 produced the sample at the top of this page. `python generation_eval.py --samples` prints all of these.
+
+### Measuring what it writes
+
+A few samples don't say much, so I also measured the writing. `generation_eval.py` takes 20 speeches spread through the validation text, gives the model each one's speaker line and first line, and lets it write 500 characters with each setting. The 500 characters that really follow in the file are scored the same way, so every column has a real reference:
+
+| Text | Samples that loop | Repeated word 4-grams | Words found in training | Same speaker twice in a row | Samples that drift into another play | Line lengths vs training (KS) |
+|---|---:|---:|---:|---:|---:|---:|
+| Real text that follows | 0 of 20 | 0.1% | 95.2% | 0% | 0 of 20 | 0.10 |
+| Trigram counts | 0 of 20 | 0.0% | 43.9% | 0% | 1 of 20 | 0.51 |
+| Greedy | 17 of 20 | 45.6% | 99.8% | 75% | 11 of 20 | 0.24 |
+| Temperature 0.7 | 0 of 20 | 0.0% | 98.8% | 26% | 20 of 20 | 0.09 |
+| **Temperature 0.7, top-k 10** | 0 of 20 | 0.1% | 98.9% | 21% | 20 of 20 | 0.07 |
+| Temperature 1.0 | 0 of 20 | 0.0% | 96.3% | 11% | 19 of 20 | 0.08 |
+| Temperature 1.0, top-k 10 | 0 of 20 | 0.0% | 97.9% | 9% | 20 of 20 | 0.03 |
+| Temperature 1.3 | 0 of 20 | 0.0% | 88.8% | 4% | 18 of 20 | 0.12 |
+| Run 1, temperature 0.7, top-k 10 | 0 of 20 | 0.0% | 96.8% | 7% | 20 of 20 | 0.15 |
+
+What the columns mean:
+
+- A sample loops if the same 40 or more characters appear twice in it. Repeated word 4-grams is the share of four-word sequences that already appeared earlier in the same sample.
+- Words found in training is the share of words that also appear somewhere in the training text. The real text scores lower than the model because it brings in names and words the model has never seen (Curtis, Licio, mustard).
+- Same speaker twice in a row is how often two speeches in a row start with the same speaker line.
+- All 20 prompts come from *The Taming of the Shrew*, so a sample drifts if it brings in a character the model knows from training who never speaks in that play.
+- Line lengths vs training compares the lengths of the dialogue lines with those in the training text (the Kolmogorov-Smirnov distance: 0 means the same spread of lengths). The real text scores 0.10 because one play isn't exactly like the whole file.
+- The trigram table rarely writes a real speaker name at all (3% of its speaker lines), so its 0% and 1 of 20 in the speaker columns mean little.
+
+What I take from it:
+
+- Greedy decoding loops in 17 of 20 samples. Every sampling setting I tried stops that.
+- Temperature trades spelling for variety: 98.9% of words are real at 0.7 with top-k 10, and 88.8% at 1.3.
+- Temperature 1.0 with top-k 10 gives the most natural line lengths and far fewer repeated speakers than 0.7 (9% against 21%), at the cost of a few more made-up words. Temperature 0.7 with top-k 10 gives the most real words. The difference is small, and I still use 0.7 for the samples on this page.
+- Against run 1 at the same setting, the final model writes about a third as many made-up words (1.1% against 3.2%) and line lengths much closer to the real ones (0.07 against 0.15), but it gives one speaker two speeches in a row three times as often (21% against 7%). That fits it being more confident, as in the calibration table above.
+
+### What it gets wrong
+
+| Problem | Example | How often |
+|---|---|---|
+| It forgets which play it's in | A *Shrew* prompt continued by GREMIO, then ANGELO, ISABELLA and DUKE VINCENTIO from *Measure for Measure* | 20 of 20 samples at temperature 0.7, top-k 10; in 17 of them the very first new speaker is from another play |
+| One speaker gets two speeches in a row | GREMIO: ... GREMIO: | 21% of consecutive speeches at temperature 0.7, top-k 10 (real text: 0%) |
+| Greedy decoding loops | "And then the sea of the sea of the sea," | 17 of 20 greedy samples |
+| Made-up words | "downrighteous" and "twelves" at temperature 0.7, "lofks" and "intering" at 1.3 | 1.1% of words at temperature 0.7, top-k 10; 11.2% at 1.3 |
+| Made-up speaker names | BMRUTUS:, BAPNFARD:, FRIAR FOBELLA: | 11% of speaker lines at temperature 1.3, none at 1.0 or below |
+| It can't predict characters it hasn't seen | The speaker lines of *The Tempest* in the test text | They cost 3.5 to 3.8 times as much as the dialogue around them |
+| Overconfident on unfamiliar text | On the test split it's 65.1% sure of its top guess on average, but right 56.05% of the time | Calibration table above |
+| The sentences don't mean much | "The land can fear the bold as we are answer'd," | Not measured |
+
+The drift into other plays is the one that surprised me most. The prompts are short (one speaker line and one line of the speech), so the model has little to go on, but it also switches plays between speeches inside one sample. The most common outsider is DUKE VINCENTIO from *Measure for Measure*, the play just before *Shrew* in the file, which has a different character called Vincentio.
 
 ### Automated tests
 
-36 pytest tests cover the model (shapes, parameter count, shared weights), the KV cache, training and the learning rate schedule, checkpoints and resuming, generation, and the match with Hugging Face:
+48 pytest tests cover the model (shapes, parameter count, shared weights), the KV cache, training and the learning rate schedule, checkpoints and resuming, generation (including that the same seed gives the same text, and empty prompts), the measurements in `generation_eval.py` and `analysis.py`, and the match with Hugging Face:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -404,13 +462,22 @@ python train.py --checkpoint my_model.pt --plot my_loss.png --resume my_model_la
 
 `my_model.pt` is the best checkpoint so far. `my_model_last.pt` is the one from the latest evaluation, and it also stores the optimizer so an interrupted run can continue.
 
-### Repeat the experiments
+### Reproduce every number
 
-```bash
-python compare_hf.py          # needs requirements-dev.txt
-python ablation.py            # 15 runs, about 4 hours on an M1
-python ablation.py --report   # just print the table from results/ablation.json
-```
+Apart from the retraining commands, these only read the checkpoints, logs and saved samples in the repo, so on my laptop they give the same numbers every time. Speeds depend on the machine, and generated samples could come out slightly different on another one.
+
+| README section | Command | Time on my M1 |
+|---|---|---|
+| Validation and test scores (4 and 5) | `python evaluate.py`, and `python evaluate.py --checkpoint MiniLLaMA_500steps.pt` for run 1 | 3 s each |
+| Parameter counts (2), count tables, calibration and what the test split contains (5), cache accuracy (7) | `python analysis.py` | 15 s |
+| Match with Hugging Face (5) | `python compare_hf.py` (needs `requirements-dev.txt`) | 7 s |
+| Text samples (5) | `python generation_eval.py --samples` | 6 s |
+| Measuring what it writes, what it gets wrong (5) | `python generation_eval.py`, or `--report` to re-score the saved samples | 7 min, or a few seconds |
+| Which parts help (6) | `python ablation.py --report` prints the saved results; `python ablation.py` retrains all 15 | instant, or about 4 h |
+| Speed (7) | `python benchmark_inference.py --device cpu --gen_len 200`, then with `--gen_len 600` and `--device mps` | under a minute each |
+| Training table and loss curve (4) | `python train.py --checkpoint my_model.pt --plot my_loss.png --history my_history.json` | about 35 min |
+
+I haven't checked that retraining gives exactly the same model. It trained on the Mac's GPU, where some operations aren't guaranteed to give the same result every time, so expect numbers close to these rather than identical.
 
 ### Main options
 
@@ -438,6 +505,8 @@ miniLLaMA/
 ├── app.py                     # Streamlit page
 ├── compare_hf.py              # check against Hugging Face's LLaMA
 ├── ablation.py                # swap parts out and retrain
+├── generation_eval.py         # measure the text it writes
+├── analysis.py                # the numbers behind the other tables
 ├── benchmark_inference.py     # speed with and without the cache
 ├── walkthrough.ipynb          # notebook going through the model step by step
 ├── tests/                     # pytest suite
@@ -446,7 +515,8 @@ miniLLaMA/
 ├── MiniLLaMA_best.pt          # final model (step 1,750)
 ├── MiniLLaMA_500steps.pt      # first model, kept for comparison
 ├── loss_curve.png             # final run
-├── results/                   # training logs and ablation scores
+├── results/                   # training logs, ablation scores, generated samples
+├── screenshots/demo.gif
 ├── requirements.txt           # to run it
 └── requirements-dev.txt       # to run the tests and the Hugging Face check
 ```
@@ -486,3 +556,7 @@ miniLLaMA/
 - The cache grows by copying itself on every step (`torch.cat`). Reserving the full 256 positions up front would avoid that.
 - The part-swapping runs are short (1,000 steps) and use one model size. A bigger model could rank the parts differently.
 - All speeds come from one laptop. I haven't timed it on an NVIDIA GPU.
+
+### With more compute
+
+In 2,000 steps the model reads 2,000 × 16,384 characters, so it sees each character of the training text about 33 times, and with dropout 0.1 it started overfitting after about 1,000 steps. The first limit is data, not model size. A rough rule from DeepMind's Chinchilla paper is about 20 training tokens per parameter, which for 2.76M parameters would be around 55M tokens, against the 1M characters here. So with more compute I'd add text first (the rest of Shakespeare's plays, then other writers of the time) and only then make the model bigger, because a bigger model on the same 1 MB would likely overfit even sooner. I haven't run any of this, so it's a plan, not a result.
