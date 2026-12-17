@@ -129,3 +129,27 @@ def test_forward_rejects_input_longer_than_context():
                     n_kv_heads=2, ffn_hidden_dim=128, max_seq_len=16).eval()
     with pytest.raises(ValueError, match="exceeds max_seq_len"):
         model(torch.zeros(1, 17, dtype=torch.long))
+
+
+def small_model():
+    torch.manual_seed(0)
+    return MiniLLM(vocab_size=65, d_model=64, n_layers=2, n_heads=4,
+                   n_kv_heads=2, ffn_hidden_dim=128, max_seq_len=16).eval()
+
+
+def test_same_seed_gives_same_text():
+    model, tokenizer = small_model(), CharTokenizer()
+    write = lambda seed: generate_text(model, tokenizer, "ROMEO:", max_new_tokens=30,
+                                       temperature=1.0, seed=seed)
+    assert write(7) == write(7)
+    assert write(7) != write(8)
+
+
+def test_empty_prompt_starts_from_a_new_line():
+    text = generate_text(small_model(), CharTokenizer(), "", max_new_tokens=5, temperature=0.0)
+    assert text.startswith("\n") and len(text) == 6
+
+
+def test_unknown_characters_are_left_out_of_the_prompt():
+    tokenizer = CharTokenizer()
+    assert tokenizer.decode(tokenizer.encode("Hi 2026, café!")) == "Hi , caf!"
