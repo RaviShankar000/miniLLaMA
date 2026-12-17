@@ -10,10 +10,8 @@ import time
 from typing import Dict, Any, List
 import torch
 
-from config import MiniLLaMAConfig
-from model import MiniLLM
+from evaluate import load_model, pick_device
 from tokenizer import CharTokenizer
-from checkpoint import load_checkpoint
 from generate import generate_no_cache, generate_with_cache
 
 
@@ -162,15 +160,7 @@ def main():
     parser.add_argument("--device", type=str, default="auto")
     args = parser.parse_args()
 
-    if args.device == "auto":
-        if torch.cuda.is_available():
-            device = "cuda"
-        elif torch.backends.mps.is_available():
-            device = "mps"
-        else:
-            device = "cpu"
-    else:
-        device = args.device
+    device = pick_device(args.device)
 
     print("=" * 60)
     print("MINILLAMA INFERENCE BENCHMARK")
@@ -179,15 +169,10 @@ def main():
     print(f"OS:               {platform.system()} {platform.release()} ({platform.machine()})")
     print(f"PyTorch Version:  {torch.__version__}")
 
-    cfg = MiniLLaMAConfig()
-    model = MiniLLM(**cfg.model_dict()).to(device)
+    model = load_model(args.checkpoint, device)
+    print(f"Checkpoint:       {args.checkpoint}")
     print(f"Parameters:       {model.get_num_params():,}")
 
-    try:
-        load_checkpoint(args.checkpoint, model=model, device=device)
-        print(f"Loaded checkpoint: {args.checkpoint}")
-    except Exception as e:
-        print(f"Notice: Running with initialized weights ({e})")
 
     tokenizer = CharTokenizer()
     prompt_ids = tokenizer.encode(args.prompt)

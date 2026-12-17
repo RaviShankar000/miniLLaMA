@@ -1,7 +1,8 @@
 """
-Training script for MiniLLaMA.
-Supports training from scratch and resuming from checkpoint.
-Logs step, train_loss, and validation_loss, and saves training_history.json and loss_curve.png.
+Train MiniLLaMA, from scratch or from a checkpoint.
+
+Learning rate: linear warmup, then cosine decay. The best checkpoint is chosen
+by loss on the whole validation split; the test split is never touched here.
 """
 
 import argparse
@@ -9,253 +10,160 @@ import json
 import math
 import os
 import time
-from typing import Dict, Any, List
+from typing import Any, Dict, List, Optional
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import torch
 import torch.nn as nn
 
+from checkpoint import load_checkpoint, save_checkpoint
 from config import MiniLLaMAConfig
+from evaluate import evaluate_split, get_batch, get_data_splits, pick_device
 from model import MiniLLM
-from tokenizer import CharTokenizer
-from checkpoint import save_checkpoint, load_checkpoint
-from evaluate import get_data_splits, get_batch, evaluate_model
 
 
-def plot_loss_curve(
-    train_history: List[Dict[str, Any]],
-    output_path: str = "loss_curve.png",
-    title: str = "MiniLLaMA Training vs Validation Loss",
-):
-    """
-    Plots training and validation loss curves.
-    """
-    steps = [h["step"] for h in train_history]
-    train_losses = [h["train_loss"] for h in train_history]
-    val_losses = [h["validation_loss"] for h in train_history]
+def learning_rate_at(step: int, config: MiniLLaMAConfig) -> float:
+    """Linear warmup to the peak, then cosine down to the minimum."""
+    if step < config.warmup_steps:
+        return config.learning_rate * (step + 1) / config.warmup_steps
+    span = max(1, config.training_steps - 1 - config.warmup_steps)
+    progress = min(1.0, (step - config.warmup_steps) / span)
+    cosine = 0.5 * (1 + math.cos(math.pi * progress))
+    return config.min_learning_rate + cosine * (config.learning_rate - config.min_learning_rate)
 
+
+def plot_loss_curve(history: List[Dict[str, Any]], path: str):
+    steps = [h["step"] for h in history]
     plt.figure(figsize=(9, 5), dpi=150)
-    plt.plot(steps, train_losses, "b-o", label="Training Loss", markersize=4, alpha=0.85)
-    plt.plot(steps, val_losses, "r-s", label="Validation Loss", markersize=4, alpha=0.85)
-
-    plt.title(title, fontsize=14, fontweight="bold")
-    plt.xlabel("Training Steps", fontsize=12)
-    plt.ylabel("Loss (Cross-Entropy)", fontsize=12)
-    plt.legend(fontsize=11)
+    plt.plot(steps, [h["train_loss"] for h in history], "b-o", label="Training loss", markersize=4)
+    plt.plot(steps, [h["validation_loss"] for h in history], "r-s", label="Validation loss", markersize=4)
+    plt.xlabel("Training step")
+    plt.ylabel("Cross-entropy loss")
+    plt.legend()
     plt.grid(True, linestyle="--", alpha=0.6)
     plt.tight_layout()
-    plt.savefig(output_path)
+    plt.savefig(path)
     plt.close()
-    print(f"Loss curve saved to: {output_path}")
 
 
 def train(
     config: MiniLLaMAConfig,
-    resume_path: str = None,
-    output_checkpoint: str = "MiniLLaMA_best.pt",
+    resume_path: Optional[str] = None,
+    output_checkpoint: Optional[str] = "MiniLLaMA_best.pt",
     history_path: str = "training_history.json",
-    plot_path: str = "loss_curve.png",
+    plot_path: Optional[str] = "loss_curve.png",
     data_path: str = "shakespeare.txt",
 ):
-    # Set seed
+    """output_checkpoint=None trains without saving any weights (ablation runs)."""
+    device = pick_device(config.device)
+    train_data, val_data, _, _ = get_data_splits(data_path)
+
+    torch.manual_seed(config.seed)
+    model = MiniLLM(**config.model_dict()).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate)
+    # Reseed so that runs with the same seed see the same batches even if their
+    # models used a different amount of randomness to initialise
     torch.manual_seed(config.seed)
 
-    # Determine device
-    if config.device == "auto":
-        if torch.cuda.is_available():
-            device = "cuda"
-        elif torch.backends.mps.is_available():
-            device = "mps"
-        else:
-            device = "cpu"
-    else:
-        device = config.device
-    print(f"Using device: {device}")
-
-    # Load dataset
-    train_data, val_data, tokenizer = get_data_splits(data_path)
-    print(f"Dataset: {len(train_data):,} train tokens, {len(val_data):,} val tokens, vocab size: {len(tokenizer)}")
-
-    # Model
-    model = MiniLLM(**config.model_dict()).to(device)
-    print(f"Model parameters: {model.get_num_params():,}")
-
-    # Optimizer
-    optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate)
-
-    start_step = 0
-    best_val_loss = float("inf")
+    start_step, best_val_loss = 0, float("inf")
     history: List[Dict[str, Any]] = []
-
-    # Resume if requested
-    if resume_path and os.path.exists(resume_path):
-        print(f"Resuming training from: {resume_path}")
-        ckpt_info = load_checkpoint(resume_path, model=model, optimizer=optimizer, device=device)
-        start_step = ckpt_info["step"] + 1
-        best_val_loss = ckpt_info["best_val_loss"]
-        if ckpt_info["rng_state"] is not None:
-            torch.set_rng_state(ckpt_info["rng_state"].cpu())
+    if resume_path:
+        info = load_checkpoint(resume_path, model=model, optimizer=optimizer, device=device)
+        start_step = info["step"] + 1
+        best_val_loss = info["best_val_loss"]
+        if info["rng_state"] is not None:
+            torch.set_rng_state(info["rng_state"].cpu())
         if os.path.exists(history_path):
-            with open(history_path, "r") as f:
-                try:
-                    data = json.load(f)
-                    if isinstance(data, dict):
-                        historical_history = data.get("historical_run", [])
-                        history = data.get("current_run", [])
-                    else:
-                        historical_history = []
-                        history = data
-                except Exception:
-                    historical_history = []
-                    history = []
-        else:
-            historical_history = []
-        print(f"Resumed at step {start_step} with best_val_loss: {best_val_loss:.4f}")
-    else:
-        historical_history = []
-        if os.path.exists("historical_training_history.json"):
-            try:
-                with open("historical_training_history.json") as f:
-                    historical_history = json.load(f)
-            except Exception:
-                historical_history = []
+            with open(history_path) as f:
+                history = [h for h in json.load(f) if h["step"] <= start_step]
+        print(f"Resumed from {resume_path} at step {start_step}")
 
-    if start_step >= config.training_steps:
-        print(f"Training already completed (step {start_step} >= {config.training_steps}).")
-        return model, history
-
-    last_checkpoint = os.path.splitext(output_checkpoint)[0] + "_last.pt"
-
-    print(f"Starting training from step {start_step} to {config.training_steps}...")
+    print(f"{model.get_num_params():,} parameters, {device}, steps {start_step} to {config.training_steps}")
     start_time = time.time()
     model.train()
 
     for step in range(start_step, config.training_steps):
-        # Fetch batch
+        lr = learning_rate_at(step, config)
+        for group in optimizer.param_groups:
+            group["lr"] = lr
+
         xb, yb = get_batch(train_data, config.batch_size, config.max_seq_len, device=device)
-
-        # Forward pass
-        logits, loss = model(xb, yb)
-
-        # Backward & Optimize
+        _, loss = model(xb, yb)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
         optimizer.step()
 
-        # Logging
         if step % config.log_interval == 0:
-            elapsed = time.time() - start_time
-            print(f"Step {step:5d}/{config.training_steps} | Loss: {loss.item():.4f} | Elapsed: {elapsed:.1f}s")
+            print(f"step {step:5d} | loss {loss.item():.4f} | lr {lr:.2e} | {time.time() - start_time:.0f}s", flush=True)
 
-        # Evaluation & checkpointing
-        if step % config.eval_interval == 0 or step == config.training_steps - 1:
-            eval_res = evaluate_model(
-                model=model,
-                val_data=val_data,
-                batch_size=config.batch_size,
-                context_len=config.max_seq_len,
-                eval_steps=config.eval_steps,
-                device=device,
-                seed=config.seed + step,
-            )
-
-            # Also compute quick training loss estimate
-            model.eval()
-            with torch.no_grad():
-                tr_xb, tr_yb = get_batch(train_data, config.batch_size, config.max_seq_len, device=device)
-                _, tr_loss = model(tr_xb, tr_yb)
-            model.train()
-
-            current_train_loss = tr_loss.item()
-            current_val_loss = eval_res["val_loss"]
-
-            entry = {
-                "step": step,
-                "train_loss": round(current_train_loss, 4),
-                "validation_loss": round(current_val_loss, 4),
-                "perplexity": round(eval_res["perplexity"], 2),
-                "accuracy": round(eval_res["accuracy"], 2),
-            }
-            history.append(entry)
-
-            # Save history JSON
-            save_payload = (
-                {"historical_run": historical_history, "current_run": history}
-                if historical_history
-                else history
-            )
+        done = step + 1
+        if done % config.eval_interval == 0 or done == config.training_steps:
+            val = evaluate_split(model, val_data, config.batch_size, device)
+            # Same amount of training text, scored the same way (dropout off)
+            trn = evaluate_split(model, train_data[: len(val_data)], config.batch_size, device)
+            history.append({
+                "step": done,
+                "train_loss": round(trn["loss"], 4),
+                "validation_loss": round(val["loss"], 4),
+                "perplexity": round(val["perplexity"], 2),
+                "accuracy": round(val["accuracy"], 2),
+            })
             with open(history_path, "w") as f:
-                json.dump(save_payload, f, indent=2)
+                json.dump(history, f, indent=2)
+            print(f">>> {done} steps: train {trn['loss']:.4f}, val {val['loss']:.4f}, acc {val['accuracy']:.2f}%", flush=True)
 
-            print(
-                f">>> Eval @ {step:5d}: train={current_train_loss:.4f}, "
-                f"val={current_val_loss:.4f}, ppl={eval_res['perplexity']:.2f}, "
-                f"acc={eval_res['accuracy']:.2f}%"
-            )
+            is_best = val["loss"] < best_val_loss
+            best_val_loss = min(best_val_loss, val["loss"])
+            if output_checkpoint:
+                saved = dict(
+                    model=model, step=step, best_val_loss=best_val_loss,
+                    train_losses=[h["train_loss"] for h in history],
+                    val_losses=[h["validation_loss"] for h in history],
+                    config=config,
+                )
+                # The latest one keeps the optimizer state so it can be resumed;
+                # the best one is only for using the model, so it stays small
+                last = os.path.splitext(output_checkpoint)[0] + "_last.pt"
+                save_checkpoint(path=last, optimizer=optimizer, **saved)
+                if is_best:
+                    save_checkpoint(path=output_checkpoint, **saved)
 
-            # Save best checkpoint, plus the latest one so --resume can
-            # continue from where training actually stopped
-            is_best = current_val_loss < best_val_loss
-            if is_best:
-                best_val_loss = current_val_loss
-            ckpt_kwargs = dict(
-                model=model,
-                optimizer=optimizer,
-                step=step,
-                best_val_loss=best_val_loss,
-                train_losses=[h["train_loss"] for h in history],
-                val_losses=[h["validation_loss"] for h in history],
-                config=config,
-                training_config=config,
-            )
-            save_checkpoint(path=last_checkpoint, **ckpt_kwargs)
-            if is_best:
-                save_checkpoint(path=output_checkpoint, **ckpt_kwargs)
-                print(f"*** Best model saved to {output_checkpoint} (val_loss: {best_val_loss:.4f}) ***")
-
-    total_time = time.time() - start_time
-    print(f"\nTraining completed in {total_time:.2f} seconds ({total_time / 60:.1f} minutes).")
-
-    # Generate loss curve plot
-    if history:
-        plot_loss_curve(history, output_path=plot_path)
-
+    print(f"Finished in {(time.time() - start_time) / 60:.1f} minutes")
+    if history and plot_path:
+        plot_loss_curve(history, plot_path)
     return model, history
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train MiniLLaMA")
-    parser.add_argument(
-        "--resume",
-        type=str,
-        default=None,
-        help="Checkpoint to resume from (use MiniLLaMA_best_last.pt to continue from the latest eval step)",
-    )
-    parser.add_argument("--checkpoint", type=str, default="MiniLLaMA_best.pt", help="Output checkpoint path")
-    parser.add_argument("--steps", type=int, default=3000, help="Total training steps")
-    parser.add_argument("--device", type=str, default="auto", help="Compute device")
-    parser.add_argument("--data_path", type=str, default="shakespeare.txt", help="Path to shakespeare.txt")
-    parser.add_argument("--batch_size", type=int, default=64)
-    parser.add_argument("--learning_rate", type=float, default=3e-4)
-    parser.add_argument("--eval_interval", type=int, default=250)
-    parser.add_argument("--log_interval", type=int, default=50)
-    args = parser.parse_args()
-
-    cfg = MiniLLaMAConfig(
-        training_steps=args.steps,
-        device=args.device,
-        batch_size=args.batch_size,
-        learning_rate=args.learning_rate,
-        eval_interval=args.eval_interval,
-        log_interval=args.log_interval,
-    )
+    d = MiniLLaMAConfig()
+    p = argparse.ArgumentParser(description="Train MiniLLaMA")
+    p.add_argument("--resume", type=str, default=None, help="A *_last.pt checkpoint to continue from")
+    p.add_argument("--checkpoint", type=str, default="MiniLLaMA_best.pt", help="Where to save the best model")
+    p.add_argument("--history", type=str, default="training_history.json")
+    p.add_argument("--plot", type=str, default="loss_curve.png")
+    p.add_argument("--data_path", type=str, default="shakespeare.txt")
+    p.add_argument("--steps", type=int, default=d.training_steps)
+    p.add_argument("--batch_size", type=int, default=d.batch_size)
+    p.add_argument("--learning_rate", type=float, default=d.learning_rate, help="Peak learning rate")
+    p.add_argument("--warmup_steps", type=int, default=d.warmup_steps)
+    p.add_argument("--dropout", type=float, default=d.dropout)
+    p.add_argument("--eval_interval", type=int, default=d.eval_interval)
+    p.add_argument("--seed", type=int, default=d.seed)
+    p.add_argument("--device", type=str, default="auto")
+    a = p.parse_args()
 
     train(
-        config=cfg,
-        resume_path=args.resume,
-        output_checkpoint=args.checkpoint,
-        data_path=args.data_path,
+        MiniLLaMAConfig(
+            training_steps=a.steps, batch_size=a.batch_size, learning_rate=a.learning_rate,
+            warmup_steps=a.warmup_steps, dropout=a.dropout, eval_interval=a.eval_interval,
+            seed=a.seed, device=a.device,
+        ),
+        resume_path=a.resume, output_checkpoint=a.checkpoint,
+        history_path=a.history, plot_path=a.plot, data_path=a.data_path,
     )
 
 

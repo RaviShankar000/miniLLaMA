@@ -28,3 +28,6 @@ build/
 
 # Latest training checkpoint (written every eval step)
 *_last.pt
+
+# Local training runs
+runs/

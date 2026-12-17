@@ -13,7 +13,7 @@ from checkpoint import save_checkpoint, load_checkpoint
 
 def test_full_checkpoint_save_and_load(tmp_path):
     cfg = MiniLLaMAConfig()
-    model = MiniLLM(**cfg.model_dict())
+    model = MiniLLM(**cfg.model_dict()).eval()
     opt = torch.optim.AdamW(model.parameters(), lr=1e-4)
 
     ckpt_path = str(tmp_path / "checkpoint.pt")
@@ -29,7 +29,7 @@ def test_full_checkpoint_save_and_load(tmp_path):
     )
 
     # Fresh model & optimizer
-    fresh_model = MiniLLM(**cfg.model_dict())
+    fresh_model = MiniLLM(**cfg.model_dict()).eval()
     fresh_opt = torch.optim.AdamW(fresh_model.parameters(), lr=1e-4)
 
     info = load_checkpoint(ckpt_path, model=fresh_model, optimizer=fresh_opt)
@@ -52,14 +52,14 @@ def test_full_checkpoint_save_and_load(tmp_path):
 
 def test_raw_state_dict_backward_compatibility(tmp_path):
     cfg = MiniLLaMAConfig()
-    model = MiniLLM(**cfg.model_dict())
+    model = MiniLLM(**cfg.model_dict()).eval()
 
     # Save ONLY state_dict (like historical MiniLLaMA_best.pt)
     raw_path = str(tmp_path / "raw_best.pt")
     torch.save(model.state_dict(), raw_path)
 
     # Fresh model
-    fresh_model = MiniLLM(**cfg.model_dict())
+    fresh_model = MiniLLM(**cfg.model_dict()).eval()
     info = load_checkpoint(raw_path, model=fresh_model)
 
     assert info["is_full_checkpoint"] is False

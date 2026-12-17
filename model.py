@@ -104,6 +104,33 @@ class SwiGLU(nn.Module):
         return out
 
 
+class GELUMLP(nn.Module):
+    """
+    Plain two-matrix feed-forward network, only used as an ablation of SwiGLU.
+    """
+
+    def __init__(self, d_model: int, hidden_dim: int, dropout: float = 0.0):
+        super().__init__()
+        self.dropout = dropout
+        self.w_up = nn.Linear(d_model, hidden_dim, bias=False)
+        self.w_down = nn.Linear(hidden_dim, d_model, bias=False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        out = self.w_down(F.gelu(self.w_up(x)))
+        return F.dropout(out, p=self.dropout, training=self.training)
+
+
+def make_norm(kind: str, dim: int) -> nn.Module:
+    return {"rmsnorm": RMSNorm, "layernorm": nn.LayerNorm}[kind](dim)
+
+
+def make_ffn(kind: str, d_model: int, hidden_dim: int, dropout: float) -> nn.Module:
+    if kind == "gelu":
+        # 2 matrices instead of 3, so 1.5x the width keeps the parameter count equal
+        return GELUMLP(d_model, hidden_dim * 3 // 2, dropout=dropout)
+    return {"swiglu": SwiGLU}[kind](d_model, hidden_dim, dropout=dropout)
+
+
 class GroupedQueryAttention(nn.Module):
     """
     Grouped Query Attention (GQA) with RoPE and KV Cache.
@@ -117,8 +144,10 @@ class GroupedQueryAttention(nn.Module):
         n_heads: int,
         n_kv_heads: int,
         dropout: float = 0.0,
+        use_rope: bool = True,
     ):
         super().__init__()
+        self.use_rope = use_rope
         assert d_model % n_heads == 0, f"d_model ({d_model}) must be divisible by n_heads ({n_heads})"
         assert n_heads % n_kv_heads == 0, f"n_heads ({n_heads}) must be divisible by n_kv_heads ({n_kv_heads})"
 
@@ -173,8 +202,9 @@ class GroupedQueryAttention(nn.Module):
         sin = rope_sin[position_offset : position_offset + seq]
 
         # Apply RoPE to Q and K (not V!)
-        q = apply_rope(q, cos, sin)
-        k = apply_rope(k, cos, sin)
+        if self.use_rope:
+            q = apply_rope(q, cos, sin)
+            k = apply_rope(k, cos, sin)
 
         # 4. KV Cache update: concatenate along sequence dimension (dim=2)
         if past_kv is not None:
@@ -238,14 +268,17 @@ class TransformerBlock(nn.Module):
         n_kv_heads: int,
         ffn_hidden_dim: int,
         dropout: float = 0.0,
+        norm: str = "rmsnorm",
+        position: str = "rope",
+        ffn: str = "swiglu",
     ):
         super().__init__()
-        self.attn_norm = RMSNorm(d_model)
+        self.attn_norm = make_norm(norm, d_model)
         self.attention = GroupedQueryAttention(
-            d_model, n_heads, n_kv_heads, dropout=dropout
+            d_model, n_heads, n_kv_heads, dropout=dropout, use_rope=position == "rope"
         )
-        self.ffn_norm = RMSNorm(d_model)
-        self.ffn = SwiGLU(d_model, ffn_hidden_dim, dropout=dropout)
+        self.ffn_norm = make_norm(norm, d_model)
+        self.ffn = make_ffn(ffn, d_model, ffn_hidden_dim, dropout)
 
     def forward(
         self,
@@ -300,9 +333,13 @@ class MiniLLM(nn.Module):
         ffn_hidden_dim: int = 680,
         max_seq_len: int = 256,
         dropout: float = 0.0,
-        **kwargs,
+        norm: str = "rmsnorm",
+        position: str = "rope",
+        ffn: str = "swiglu",
     ):
         super().__init__()
+        if position not in ("rope", "learned"):
+            raise ValueError(f"Unknown position encoding: {position}")
         self.vocab_size = vocab_size
         self.d_model = d_model
         self.n_layers = n_layers
@@ -314,17 +351,19 @@ class MiniLLM(nn.Module):
 
         # Token embedding
         self.token_emb = nn.Embedding(vocab_size, d_model)
+        self.pos_emb = nn.Embedding(max_seq_len, d_model) if position == "learned" else None
 
         # Transformer blocks
         self.layers = nn.ModuleList([
             TransformerBlock(
-                d_model, n_heads, n_kv_heads, ffn_hidden_dim, dropout=dropout
+                d_model, n_heads, n_kv_heads, ffn_hidden_dim, dropout=dropout,
+                norm=norm, position=position, ffn=ffn,
             )
             for _ in range(n_layers)
         ])
 
         # Final normalization and LM head
-        self.final_norm = RMSNorm(d_model)
+        self.final_norm = make_norm(norm, d_model)
         self.lm_head = nn.Linear(d_model, vocab_size, bias=False)
 
         # Weight tying: share token embedding and output head
@@ -382,6 +421,9 @@ class MiniLLM(nn.Module):
                 )
 
         x = self.token_emb(idx)
+        if self.pos_emb is not None:
+            start = past_key_values[0][0].shape[2] if past_key_values is not None else 0
+            x = x + self.pos_emb(torch.arange(start, start + seq_len, device=idx.device))
 
         new_key_values = [] if use_cache else None
 

@@ -16,14 +16,20 @@ class MiniLLaMAConfig:
     n_kv_heads: int = 2
     ffn_hidden_dim: int = 680
     max_seq_len: int = 256
-    dropout: float = 0.0
+    dropout: float = 0.2
+
+    # Swappable parts, used by ablation.py. The defaults are the LLaMA choices.
+    norm: str = "rmsnorm"        # or "layernorm"
+    position: str = "rope"       # or "learned"
+    ffn: str = "swiglu"          # or "gelu"
 
     # Training hyperparameters
-    learning_rate: float = 3e-4
+    learning_rate: float = 1e-3  # peak, reached after warmup
+    min_learning_rate: float = 1e-4
+    warmup_steps: int = 100
     batch_size: int = 64
-    training_steps: int = 3000
+    training_steps: int = 2000
     eval_interval: int = 250
-    eval_steps: int = 20
     log_interval: int = 50
     seed: int = 1337
     device: str = "auto"
@@ -41,6 +47,9 @@ class MiniLLaMAConfig:
             "ffn_hidden_dim": self.ffn_hidden_dim,
             "max_seq_len": self.max_seq_len,
             "dropout": self.dropout,
+            "norm": self.norm,
+            "position": self.position,
+            "ffn": self.ffn,
         }
 
     @classmethod
