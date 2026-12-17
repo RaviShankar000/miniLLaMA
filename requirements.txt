@@ -1,3 +1,4 @@
-torch>=2.0.0
-matplotlib>=3.5.0
-pytest>=7.0.0
+# Tested versions in the comments
+torch>=2.0,<3          # 2.8.0
+matplotlib>=3.5,<4     # 3.9.4
+streamlit>=1.40,<2     # 1.50.0
