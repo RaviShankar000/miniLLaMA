@@ -35,8 +35,8 @@ def load(path):
 
 def report(runs):
     base = {r["seed"]: r["validation_loss"] for r in runs if r["variant"] == "full model"}
-    print("\n| Variant | Parameters | Validation loss | Change from full model, per seed |")
-    print("|---|---:|---:|---|")
+    print("\n| Variant | Parameters | Validation loss | Accuracy | Change from full model, per seed |")
+    print("|---|---:|---:|---:|---|")
     for name in VARIANTS:
         rs = sorted((r for r in runs if r["variant"] == name), key=lambda r: r["seed"])
         if not rs:
@@ -44,7 +44,8 @@ def report(runs):
         losses = [r["validation_loss"] for r in rs]
         spread = f" ± {statistics.stdev(losses):.4f}" if len(losses) > 1 else ""
         diffs = ", ".join(f"{r['validation_loss'] - base[r['seed']]:+.4f}" for r in rs if r["seed"] in base)
-        print(f"| {name} | {rs[0]['parameters']:,} | {statistics.mean(losses):.4f}{spread} | {diffs} |")
+        accuracy = statistics.mean(r["accuracy"] for r in rs)
+        print(f"| {name} | {rs[0]['parameters']:,} | {statistics.mean(losses):.4f}{spread} | {accuracy:.2f}% | {diffs} |")
 
 
 def main():
