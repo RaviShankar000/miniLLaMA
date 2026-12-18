@@ -20,7 +20,7 @@ import torch
 import torch.nn as nn
 
 from checkpoint import load_checkpoint, save_checkpoint
-from config import MiniLLaMAConfig
+from config import BEST_CHECKPOINT, DATA_PATH, LOSS_CURVE, MiniLLaMAConfig
 from evaluate import evaluate_split, get_batch, get_data_splits, pick_device
 from model import MiniLLM
 
@@ -52,10 +52,10 @@ def plot_loss_curve(history: List[Dict[str, Any]], path: str):
 def train(
     config: MiniLLaMAConfig,
     resume_path: Optional[str] = None,
-    output_checkpoint: Optional[str] = "MiniLLaMA_best.pt",
+    output_checkpoint: Optional[str] = BEST_CHECKPOINT,
     history_path: str = "training_history.json",
-    plot_path: Optional[str] = "loss_curve.png",
-    data_path: str = "shakespeare.txt",
+    plot_path: Optional[str] = LOSS_CURVE,
+    data_path: str = DATA_PATH,
 ):
     """output_checkpoint=None trains without saving any weights (ablation runs)."""
     device = pick_device(config.device)
@@ -142,10 +142,10 @@ def main():
     d = MiniLLaMAConfig()
     p = argparse.ArgumentParser(description="Train MiniLLaMA")
     p.add_argument("--resume", type=str, default=None, help="A *_last.pt checkpoint to continue from")
-    p.add_argument("--checkpoint", type=str, default="MiniLLaMA_best.pt", help="Where to save the best model")
+    p.add_argument("--checkpoint", type=str, default=BEST_CHECKPOINT, help="Where to save the best model")
     p.add_argument("--history", type=str, default="training_history.json")
-    p.add_argument("--plot", type=str, default="loss_curve.png")
-    p.add_argument("--data_path", type=str, default="shakespeare.txt")
+    p.add_argument("--plot", type=str, default=LOSS_CURVE)
+    p.add_argument("--data_path", type=str, default=DATA_PATH)
     p.add_argument("--steps", type=int, default=d.training_steps)
     p.add_argument("--batch_size", type=int, default=d.batch_size)
     p.add_argument("--learning_rate", type=float, default=d.learning_rate, help="Peak learning rate")

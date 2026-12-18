@@ -10,6 +10,7 @@ import time
 from typing import Dict, Any, List
 import torch
 
+from config import BEST_CHECKPOINT
 from evaluate import load_model, pick_device
 from tokenizer import CharTokenizer
 from generate import generate_no_cache, generate_with_cache
@@ -152,7 +153,7 @@ def benchmark_forward_pass(
 
 def main():
     parser = argparse.ArgumentParser(description="Inference Benchmark for MiniLLaMA")
-    parser.add_argument("--checkpoint", type=str, default="MiniLLaMA_best.pt")
+    parser.add_argument("--checkpoint", type=str, default=BEST_CHECKPOINT)
     parser.add_argument("--prompt", type=str, default="ROMEO:")
     parser.add_argument("--gen_len", type=int, default=200)
     parser.add_argument("--warmup", type=int, default=3)

@@ -15,7 +15,7 @@ import torch
 import torch.nn.functional as F
 
 from checkpoint import load_checkpoint
-from config import MiniLLaMAConfig
+from config import BEST_CHECKPOINT, DATA_PATH, MiniLLaMAConfig
 from model import MiniLLM
 from tokenizer import CharTokenizer
 
@@ -29,7 +29,7 @@ def pick_device(name: str = "auto") -> str:
 
 
 def get_data_splits(
-    data_path: str = "shakespeare.txt",
+    data_path: str = DATA_PATH,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, CharTokenizer]:
     """Returns (train, validation, test, tokenizer)."""
     if not os.path.exists(data_path):
@@ -98,8 +98,8 @@ def load_model(path: str, device: str = "cpu") -> MiniLLM:
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate a MiniLLaMA checkpoint")
-    parser.add_argument("--checkpoint", type=str, default="MiniLLaMA_best.pt")
-    parser.add_argument("--data_path", type=str, default="shakespeare.txt")
+    parser.add_argument("--checkpoint", type=str, default=BEST_CHECKPOINT)
+    parser.add_argument("--data_path", type=str, default=DATA_PATH)
     parser.add_argument("--batch_size", type=int, default=64)
     parser.add_argument("--device", type=str, default="auto", help="cpu, mps, cuda or auto")
     args = parser.parse_args()

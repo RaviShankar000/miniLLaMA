@@ -17,7 +17,7 @@ from generate import sample_next_token
 from tokenizer import CharTokenizer
 
 # Next to this file, so the page also works when started from another folder
-CHECKPOINT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "MiniLLaMA_best.pt")
+CHECKPOINT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checkpoints", "MiniLLaMA_best.pt")
 REPO = "https://github.com/RaviShankar000/miniLLaMA"
 TOP_N = 8
 INK = "31, 27, 22"  # text colour, #1F1B16 in .streamlit/config.toml
@@ -195,8 +195,8 @@ try:
     model, tokenizer = load_model()
 except Exception as error:  # missing or damaged checkpoint
     st.error(
-        f"The model couldn't be loaded ({type(error).__name__}). MiniLLaMA_best.pt should be in the same "
-        "folder as app.py, as it is in the repo. If it's there, the file may be damaged: download it again."
+        f"The model couldn't be loaded ({type(error).__name__}). checkpoints/MiniLLaMA_best.pt should be "
+        "next to app.py, as it is in the repo. If it's there, the file may be damaged: download it again."
     )
     st.stop()
 for key, value in DEFAULTS.items():

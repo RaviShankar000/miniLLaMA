@@ -2,8 +2,16 @@
 Configuration for MiniLLaMA model and training.
 """
 
+import os
 from dataclasses import dataclass, asdict
 from typing import Dict, Any
+
+# File locations, relative to this file so scripts work from any folder
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(ROOT, "data", "shakespeare.txt")
+BEST_CHECKPOINT = os.path.join(ROOT, "checkpoints", "MiniLLaMA_best.pt")
+RUN1_CHECKPOINT = os.path.join(ROOT, "checkpoints", "MiniLLaMA_500steps.pt")
+LOSS_CURVE = os.path.join(ROOT, "assets", "loss_curve.png")
 
 
 @dataclass

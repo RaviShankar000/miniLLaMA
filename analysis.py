@@ -16,14 +16,15 @@ from typing import List, Tuple
 import torch
 import torch.nn.functional as F
 
+from config import BEST_CHECKPOINT, DATA_PATH, RUN1_CHECKPOINT
 from evaluate import get_data_splits, load_model
 from generate import generate_no_cache, generate_with_cache
 
-CHECKPOINTS = (("run 1", "MiniLLaMA_500steps.pt"), ("final", "MiniLLaMA_best.pt"))
+CHECKPOINTS = (("run 1", RUN1_CHECKPOINT), ("final", BEST_CHECKPOINT))
 SCORED = 55_552  # characters evaluate.py scores in each split (217 windows of 256)
 
 
-def read_text(path: str = "shakespeare.txt") -> Tuple[str, int, int]:
+def read_text(path: str = DATA_PATH) -> Tuple[str, int, int]:
     """The whole file, and where validation and test start (same split as evaluate.py)."""
     with open(path, encoding="utf-8") as f:
         text = f.read()
@@ -78,7 +79,7 @@ def per_character(model, data: torch.Tensor):
 
 
 def show_params():
-    model = load_model("MiniLLaMA_best.pt")
+    model = load_model(BEST_CHECKPOINT)
     groups = {"Embedding and output layer (shared)": 0, "Attention": 0, "SwiGLU": 0, "RMSNorm weights": 0}
     for name, p in model.named_parameters():  # the shared output weight is listed once
         key = ("Embedding and output layer (shared)" if "token_emb" in name or "lm_head" in name else
@@ -175,7 +176,7 @@ def show_test_split():
 @torch.no_grad()
 def show_cache():
     _, val, _, tok = get_data_splits()
-    model = load_model("MiniLLaMA_best.pt")
+    model = load_model(BEST_CHECKPOINT)
     x = val[: model.max_seq_len].view(1, -1)
     full, _ = model(x)
     print("\nKV cache against a full pass (validation text, one character at a time)")

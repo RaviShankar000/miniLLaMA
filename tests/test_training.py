@@ -5,9 +5,10 @@ Tests for the data split, learning-rate schedule, ablation variants and resume.
 import json
 
 import pytest
+
 import torch
 
-from config import MiniLLaMAConfig
+from config import DATA_PATH, MiniLLaMAConfig
 from evaluate import evaluate_split, get_data_splits
 from model import MiniLLM
 from train import learning_rate_at, train
@@ -15,7 +16,7 @@ from train import learning_rate_at, train
 
 def test_splits_cover_the_text_without_overlap():
     train_data, val, test, tok = get_data_splits()
-    with open("shakespeare.txt", encoding="utf-8") as f:
+    with open(DATA_PATH, encoding="utf-8") as f:
         text = f.read()
     assert torch.equal(torch.cat([train_data, val, test]), torch.tensor(tok.encode(text)))
     assert (len(train_data), len(val), len(test)) == (1003854, 55770, 55770)
@@ -54,7 +55,7 @@ def test_resumed_run_matches_uninterrupted_run(tmp_path):
         )
 
     text = tmp_path / "text.txt"
-    with open("shakespeare.txt", encoding="utf-8") as f:
+    with open(DATA_PATH, encoding="utf-8") as f:
         text.write_text(f.read()[:20000])
     common = dict(plot_path=None, data_path=str(text))
 

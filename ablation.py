@@ -13,7 +13,7 @@ import statistics
 import tempfile
 import time
 
-from config import MiniLLaMAConfig
+from config import ROOT, MiniLLaMAConfig
 from model import MiniLLM
 from train import train
 
@@ -52,7 +52,7 @@ def main():
     p = argparse.ArgumentParser(description="Ablation study")
     p.add_argument("--steps", type=int, default=1000)
     p.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
-    p.add_argument("--results", type=str, default="results/ablation.json")
+    p.add_argument("--results", type=str, default=os.path.join(ROOT, "results", "ablation.json"))
     p.add_argument("--report", action="store_true", help="Only print the table")
     a = p.parse_args()
 

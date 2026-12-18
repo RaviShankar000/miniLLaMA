@@ -26,7 +26,7 @@ In short:
 
 It runs on Streamlit's free hosting, which is slower than my laptop: about 220 characters a second, and 2.4 times faster with the KV cache than without it. If nobody has opened it for a while it may be asleep, and waking it up takes a little while.
 
-![26-second demo: an example prompt, what it wrote and how sure it was of each character, playing through its choices, the greedy loop and its fix, and the speed with and without the KV cache](screenshots/demo.gif)
+![26-second demo: an example prompt, what it wrote and how sure it was of each character, playing through its choices, the greedy loop and its fix, and the speed with and without the KV cache](assets/demo.gif)
 
 26 seconds, recorded on my laptop: an example prompt, what it wrote and how sure it was of each character, playing through its choices one character at a time, the greedy loop and its fix, and the speed with and without the KV cache.
 
@@ -138,7 +138,7 @@ That is 11.05 MB as 32-bit floats. The checkpoint file is about the same size, s
 
 ### Step 1: Load and split the data
 
-`shakespeare.txt` is Andrej Karpathy's Tiny Shakespeare, the `data/tinyshakespeare/input.txt` file from his char-rnn repository (I checked that the two are identical byte for byte). It has 1,115,394 characters. The first 90% (1,003,854) is for training, the next 5% (55,770) for validation and the last 5% (55,770) for testing. I split by position, so each part is a separate stretch of the file. Validation decides which checkpoint to keep. The test part is only for scoring the finished model.
+`data/shakespeare.txt` is Andrej Karpathy's Tiny Shakespeare, the `data/tinyshakespeare/input.txt` file from his char-rnn repository (I checked that the two are identical byte for byte). It has 1,115,394 characters. The first 90% (1,003,854) is for training, the next 5% (55,770) for validation and the last 5% (55,770) for testing. I split by position, so each part is a separate stretch of the file. Validation decides which checkpoint to keep. The test part is only for scoring the finished model.
 
 ### Step 2: Turn text into numbers
 
@@ -198,7 +198,7 @@ The chosen character is added to the text and the loop repeats, using the KV cac
 
 The checkpoint in the repo is from step 1,750, where validation loss was lowest.
 
-![Training and validation loss](loss_curve.png)
+![Training and validation loss](assets/loss_curve.png)
 
 ### It took three tries
 
@@ -208,7 +208,7 @@ The checkpoint in the repo is from step 1,750, where validation loss was lowest.
 | 2 | Warmup and cosine, dropout 0.1 | 1.4085 | Best at step 1,000, then overfitted |
 | 3 | Warmup and cosine, dropout 0.2 | **1.3766** | The one I kept |
 
-In run 2 the training loss kept falling after step 1,000 (1.13 to 0.94) while the validation loss rose from 1.4085 to 1.4631. The model had started memorising the plays, so I stopped it at about 1,900 steps and raised the dropout. The logs for all three are in `results/`, and run 1's checkpoint is `MiniLLaMA_500steps.pt`.
+In run 2 the training loss kept falling after step 1,000 (1.13 to 0.94) while the validation loss rose from 1.4085 to 1.4631. The model had started memorising the plays, so I stopped it at about 1,900 steps and raised the dropout. The logs for all three are in `results/`, and run 1's checkpoint is `checkpoints/MiniLLaMA_500steps.pt`.
 
 All three are scored on the 5% validation split used now. Run 1 was trained before I made that split, and its log shows 1.5224 at step 500. That was measured on 20 random batches from the old 10% holdout, which is now the validation and test parts together, so the two numbers aren't comparable. Rescored on the new split, the same checkpoint gets 1.4650.
 
@@ -453,7 +453,7 @@ from evaluate import load_model
 from generate import generate_text
 from tokenizer import CharTokenizer
 
-model = load_model("MiniLLaMA_best.pt")
+model = load_model("checkpoints/MiniLLaMA_best.pt")
 
 print(generate_text(model, CharTokenizer(), "ROMEO:\n",
                     max_new_tokens=200, temperature=0.7, top_k=10, seed=1337))
@@ -461,7 +461,7 @@ print(generate_text(model, CharTokenizer(), "ROMEO:\n",
 
 ### Train
 
-Training writes over `MiniLLaMA_best.pt` and `loss_curve.png` by default, so give it other names to keep the ones in the repo:
+Training writes over `checkpoints/MiniLLaMA_best.pt` and `assets/loss_curve.png` by default, so give it other names to keep the ones in the repo:
 
 ```bash
 python train.py --checkpoint my_model.pt --plot my_loss.png
@@ -476,7 +476,7 @@ Apart from the retraining commands, these only read the checkpoints, logs and sa
 
 | README section | Command | Time on my M1 |
 |---|---|---|
-| Validation and test scores (4 and 5) | `python evaluate.py`, and `python evaluate.py --checkpoint MiniLLaMA_500steps.pt` for run 1 | 3 s each |
+| Validation and test scores (4 and 5) | `python evaluate.py`, and `python evaluate.py --checkpoint checkpoints/MiniLLaMA_500steps.pt` for run 1 | 3 s each |
 | Parameter counts (2), count tables, calibration and what the test split contains (5), cache accuracy (7) | `python analysis.py` | 15 s |
 | Match with Hugging Face (5) | `python compare_hf.py` (needs `requirements-dev.txt`) | 7 s |
 | Text samples (5) | `python generation_eval.py --samples` | 6 s |
@@ -492,7 +492,7 @@ I haven't checked that retraining gives exactly the same model. It trained on th
 | Option | Default | Used by |
 |---|---|---|
 | `--device` | `auto` (CUDA, then MPS, then CPU) | `train.py`, `evaluate.py`, `benchmark_inference.py` |
-| `--checkpoint` | `MiniLLaMA_best.pt` | the same three and `compare_hf.py`; for `train.py` it's the output file |
+| `--checkpoint` | `checkpoints/MiniLLaMA_best.pt` | the same three and `compare_hf.py`; for `train.py` it's the output file |
 | `--steps`, `--batch_size`, `--learning_rate` | 2000, 64, 1e-3 | `train.py` |
 | `--dropout`, `--warmup_steps`, `--seed` | 0.2, 100, 1337 | `train.py` |
 | `--prompt`, `--gen_len` | `ROMEO:`, 200 | `benchmark_inference.py` |
@@ -503,7 +503,7 @@ I haven't checked that retraining gives exactly the same model. It trained on th
 
 ```
 miniLLaMA/
-├── config.py                  # model and training settings
+├── config.py                  # model and training settings, file locations
 ├── tokenizer.py               # characters ↔ ids
 ├── model.py                   # the model, including the cached attention
 ├── generate.py                # sampling, generation with and without the cache
@@ -511,23 +511,24 @@ miniLLaMA/
 ├── evaluate.py                # data splits, loss, perplexity, accuracy
 ├── checkpoint.py              # save and load
 ├── app.py                     # Streamlit page
-├── .streamlit/config.toml     # the page's theme
 ├── compare_hf.py              # check against Hugging Face's LLaMA
 ├── ablation.py                # swap parts out and retrain
 ├── generation_eval.py         # measure the text it writes
 ├── analysis.py                # the numbers behind the other tables
 ├── benchmark_inference.py     # speed with and without the cache
-├── walkthrough.ipynb          # notebook going through the model step by step
-├── tests/                     # pytest suite
-├── .github/workflows/tests.yml
-├── shakespeare.txt            # the dataset
-├── MiniLLaMA_best.pt          # final model (step 1,750)
-├── MiniLLaMA_500steps.pt      # first model, kept for comparison
-├── loss_curve.png             # final run
+├── data/shakespeare.txt       # the dataset
+├── checkpoints/
+│   ├── MiniLLaMA_best.pt      # final model (step 1,750)
+│   └── MiniLLaMA_500steps.pt  # first model, kept for comparison
 ├── results/                   # training logs, ablation scores, generated samples
-├── screenshots/demo.gif
+├── assets/                    # loss curve and demo GIF
+├── notebooks/walkthrough.ipynb  # the model step by step
+├── tests/                     # pytest suite
+├── .streamlit/config.toml     # the page's theme
+├── .github/workflows/tests.yml
 ├── requirements.txt           # to run it
-└── requirements-dev.txt       # to run the tests and the Hugging Face check
+├── requirements-dev.txt       # to run the tests and the Hugging Face check
+└── LICENSE                    # MIT
 ```
 
 ---
@@ -569,3 +570,7 @@ miniLLaMA/
 ### With more compute
 
 In 2,000 steps the model reads 2,000 × 16,384 characters, so it sees each character of the training text about 33 times, and with dropout 0.1 it started overfitting after about 1,000 steps. The first limit is data, not model size. A rough rule from DeepMind's Chinchilla paper is about 20 training tokens per parameter, which for 2.76M parameters would be around 55M tokens, against the 1M characters here. So with more compute I'd add text first (the rest of Shakespeare's plays, then other writers of the time) and only then make the model bigger, because a bigger model on the same 1 MB would likely overfit even sooner. I haven't run any of this, so it's a plan, not a result.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The dataset is Andrej Karpathy's Tiny Shakespeare.

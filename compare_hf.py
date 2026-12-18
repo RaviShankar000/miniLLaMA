@@ -9,6 +9,7 @@ import time
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
 
+from config import BEST_CHECKPOINT
 from evaluate import get_data_splits, load_model
 from model import MiniLLM
 
@@ -78,7 +79,7 @@ def greedy_hf(hf, idx, n):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--checkpoint", type=str, default="MiniLLaMA_best.pt")
+    p.add_argument("--checkpoint", type=str, default=BEST_CHECKPOINT)
     a = p.parse_args()
 
     model = load_model(a.checkpoint)

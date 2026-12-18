@@ -31,3 +31,6 @@ build/
 
 # Local training runs
 runs/
+
+# Default history file from train.py
+training_history.json

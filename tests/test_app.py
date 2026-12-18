@@ -1,6 +1,8 @@
 """The Streamlit page, run without a browser."""
 
 import pytest
+
+from config import BEST_CHECKPOINT, DATA_PATH
 from streamlit.testing.v1 import AppTest
 
 from evaluate import load_model
@@ -26,7 +28,7 @@ def written(at):
 
 
 def expected(prompt, temperature, top_k, length=200):
-    return generate_text(load_model("MiniLLaMA_best.pt"), CharTokenizer(), prompt,
+    return generate_text(load_model(BEST_CHECKPOINT), CharTokenizer(), prompt,
                          max_new_tokens=length, temperature=temperature, top_k=top_k, seed=1337)
 
 
@@ -94,7 +96,7 @@ def test_inspector_matches_a_fresh_full_pass(app):
     length(app, 600)
     click(app, "Write")
     steps, text = app.session_state["run"]["steps"], written(app)
-    model, tokenizer = load_model("MiniLLaMA_best.pt"), CharTokenizer()
+    model, tokenizer = load_model(BEST_CHECKPOINT), CharTokenizer()
     with torch.no_grad():
         for k in (1, 256, 257, 600):  # including after the 256-character window is full
             context = torch.tensor([tokenizer.encode(text[: len("ROMEO:\n") + k - 1])])[:, -256:]
@@ -125,11 +127,11 @@ def test_greedy_ignores_temperature_and_top_k(app):
 
 
 def test_long_prompt_matches_uncached_generation(app):
-    with open("shakespeare.txt") as f:
+    with open(DATA_PATH) as f:
         prompt = f.read()[1_003_854:1_004_254]  # 400 characters of validation text
     app.text_area[0].set_value(prompt)
     click(app, "Write")
-    assert written(app) == generate_text(load_model("MiniLLaMA_best.pt"), CharTokenizer(), prompt,
+    assert written(app) == generate_text(load_model(BEST_CHECKPOINT), CharTokenizer(), prompt,
                                          max_new_tokens=200, temperature=0.7, top_k=10, seed=1337,
                                          use_cache=False)
 

@@ -14,6 +14,7 @@ python generation_eval.py --samples   # the sample table in the README (prompt "
 
 import argparse
 import json
+import os
 import random
 import re
 import statistics
@@ -24,6 +25,7 @@ from typing import List, Optional, Sequence, Tuple
 import torch
 
 from analysis import play_bounds, read_text, speaker_labels
+from config import ROOT, BEST_CHECKPOINT, RUN1_CHECKPOINT
 from evaluate import load_model
 from generate import generate_text, generate_with_cache
 from tokenizer import CharTokenizer
@@ -31,17 +33,17 @@ from tokenizer import CharTokenizer
 LENGTH = 500
 N_PROMPTS = 20
 LOOP = 40  # the same 40 or more characters twice in one sample counts as a loop
-RESULTS = "results/generation.json"
+RESULTS = os.path.join(ROOT, "results", "generation.json")
 
 # label, checkpoint, temperature, top-k
 SETTINGS = [
-    ("Greedy", "MiniLLaMA_best.pt", 0.0, None),
-    ("Temperature 0.7", "MiniLLaMA_best.pt", 0.7, None),
-    ("Temperature 0.7, top-k 10", "MiniLLaMA_best.pt", 0.7, 10),
-    ("Temperature 1.0", "MiniLLaMA_best.pt", 1.0, None),
-    ("Temperature 1.0, top-k 10", "MiniLLaMA_best.pt", 1.0, 10),
-    ("Temperature 1.3", "MiniLLaMA_best.pt", 1.3, None),
-    ("Run 1, temperature 0.7, top-k 10", "MiniLLaMA_500steps.pt", 0.7, 10),
+    ("Greedy", BEST_CHECKPOINT, 0.0, None),
+    ("Temperature 0.7", BEST_CHECKPOINT, 0.7, None),
+    ("Temperature 0.7, top-k 10", BEST_CHECKPOINT, 0.7, 10),
+    ("Temperature 1.0", BEST_CHECKPOINT, 1.0, None),
+    ("Temperature 1.0, top-k 10", BEST_CHECKPOINT, 1.0, 10),
+    ("Temperature 1.3", BEST_CHECKPOINT, 1.3, None),
+    ("Run 1, temperature 0.7, top-k 10", RUN1_CHECKPOINT, 0.7, 10),
 ]
 
 # "PROSPERO:", "First Citizen:", "KING RICHARD III:", "Senators, &C:"
@@ -259,7 +261,7 @@ def report(results: dict):
 
 def samples():
     """The sample table in the README: prompt "ROMEO:" and a new line, seed 1337, 300 characters."""
-    model, tokenizer = load_model("MiniLLaMA_best.pt"), CharTokenizer()
+    model, tokenizer = load_model(BEST_CHECKPOINT), CharTokenizer()
     for label, temperature, top_k in (("Greedy", 0.0, None), ("Temperature 0.7", 0.7, None),
                                       ("Temperature 1.0", 1.0, None), ("Temperature 1.3", 1.3, None),
                                       ("Top-k 10, temperature 1.0", 1.0, 10),
