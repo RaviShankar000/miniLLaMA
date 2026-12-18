@@ -115,8 +115,11 @@ def test_greedy_ignores_temperature_and_top_k(app):
     app.checkbox[0].check()
     click(app, "Write")
     first = written(app)
+    # Greedy greys out the two sliders, so untick it to change them, as a visitor would
+    app.checkbox[0].uncheck().run()
     next(s for s in app.slider if s.label == "Temperature").set_value(1.4)
     next(s for s in app.slider if s.label == "Top-k").set_value(3)
+    app.checkbox[0].check()
     click(app, "Write")
     assert written(app) == first == expected("ROMEO:\n", 0.0, None)
 
