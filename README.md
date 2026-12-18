@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/RaviShankar000/miniLLaMA/actions/workflows/tests.yml/badge.svg)](https://github.com/RaviShankar000/miniLLaMA/actions/workflows/tests.yml)
 
-MiniLLaMA is a 2.76M-parameter character-level language model that I wrote from scratch in PyTorch, with the same parts as Meta's LLaMA, and trained on 1 MB of Shakespeare on my laptop. Loaded into Hugging Face's LLaMA code, its weights give the same scores to within 0.00002, and on text it never saw it predicts the next character correctly 56.1% of the time, against 37.6% for a trigram table. Give it the start of a line and it keeps writing, one character at a time:
+MiniLLaMA is a 2.76M-parameter character-level language model that I wrote from scratch in PyTorch, with the same parts as Meta's LLaMA, and trained on 1 MB of Shakespeare on my laptop. Loaded into Hugging Face's LLaMA code, its weights give the same scores to within 0.000013, and on text it never saw it predicts the next character correctly 56.1% of the time, against 37.6% for a trigram table. Give it the start of a line and it keeps writing, one character at a time:
 
 ```
 ROMEO:
@@ -331,7 +331,7 @@ What I take from it:
 
 - Greedy decoding loops in 17 of 20 samples. Every sampling setting I tried stops that.
 - Temperature trades spelling for variety: 98.9% of words are real at 0.7 with top-k 10, and 88.8% at 1.3.
-- Temperature 1.0 with top-k 10 gives the most natural line lengths and far fewer repeated speakers than 0.7 (9% against 21%), at the cost of a few more made-up words. Temperature 0.7 with top-k 10 gives the most real words. The difference is small, and I still use 0.7 for the samples on this page.
+- Temperature 1.0 with top-k 10 gives the line lengths closest to the training text's (0.03, where the real continuations score 0.10) and far fewer repeated speakers than 0.7 (9% against 21%), at the cost of a few more made-up words. Temperature 0.7 with top-k 10 gives the most real words. The difference is small, and I still use 0.7 for the samples on this page.
 - Against run 1 at the same setting, the final model writes about a third as many made-up words (1.1% against 3.2%) and line lengths much closer to the real ones (0.07 against 0.15), but it gives one speaker two speeches in a row three times as often (21% against 7%). That fits it being more confident, as in the calibration table above.
 
 ### What it gets wrong
@@ -343,7 +343,7 @@ What I take from it:
 | Greedy decoding loops | "And then the sea of the sea of the sea," | 17 of 20 greedy samples |
 | Made-up words | "downrighteous" and "twelves" at temperature 0.7, "lofks" and "intering" at 1.3 | 1.1% of words at temperature 0.7, top-k 10; 11.2% at 1.3 |
 | Made-up speaker names | BMRUTUS:, BAPNFARD:, FRIAR FOBELLA: | 11% of speaker lines at temperature 1.3, none at 1.0 or below |
-| It can't predict characters it hasn't seen | The speaker lines of *The Tempest* in the test text | They cost 3.5 to 3.8 times as much as the dialogue around them |
+| It can't predict characters it hasn't seen | The speaker lines of *The Tempest* in the test text | In each tenth of *The Tempest*, they cost 3.5 to 3.8 times as much as the dialogue around them |
 | Overconfident on unfamiliar text | On the test split it's 65.1% sure of its top guess on average, but right 56.05% of the time | Calibration table above |
 | The sentences don't mean much | "The land can fear the bold as we are answer'd," | Not measured |
 
