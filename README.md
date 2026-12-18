@@ -20,7 +20,7 @@ In short:
 - **I measured what it writes, not just what it predicts.** It only loops when decoding is greedy, and 98.9% of its words are real at the settings I use, but it forgets which play it's in and often gives one speaker two speeches in a row ([what it gets wrong](#what-it-gets-wrong)).
 - **I found out why its test score is worse than its validation score.** Most of the test text is *The Tempest*, which isn't in the training text at all, and 82% of the extra loss is on its character names, which the model has never seen ([section 5](#why-test-is-worse-than-validation-an-unseen-play-and-unseen-names)).
 - **Honest speed numbers.** The KV cache makes generation about 3.4x faster on the CPU, only 1.2x to 1.4x on the Mac's GPU, and hardly helps once the output is much longer than 256 characters.
-- **55 automated tests**, run by GitHub Actions on Python 3.9 and 3.12, and a script for every number in this README ([section 8](#reproduce-every-number)).
+- **64 automated tests**, run by GitHub Actions on Python 3.9 and 3.12, and a script for every number in this README ([section 8](#reproduce-every-number)).
 
 **Live app (Streamlit):** https://minillama-cx9fu22epjnt3x3vdmdskj.streamlit.app/ (last checked working on 18 December 2026)
 
@@ -286,7 +286,7 @@ The final model is more confident overall, which pays off when it's right but co
 | Same top choice | 100% |
 | Same 200 greedy characters | yes |
 
-The two store RoPE differently. Mine rotates neighbouring pairs of numbers, and theirs pairs the first half of a head with the second half, so the query and key weights have to be reordered first. Without that step the scores are off by as much as 11.3, so the check does notice mistakes. It also means the losses in this README would come out the same if computed with Hugging Face's model, so they aren't the result of a bug in my forward pass.
+The two store RoPE differently. Mine rotates neighbouring pairs of numbers, and theirs pairs the first half of a head with the second half, so the query and key weights have to be reordered first. Without that step the scores are off by as much as 19.4, so the check does notice mistakes. It also means the losses in this README would come out the same if computed with Hugging Face's model, so they aren't the result of a bug in my forward pass.
 
 ### What the text looks like
 
@@ -351,7 +351,7 @@ The drift into other plays is the one that surprised me most. The prompts are sh
 
 ### Automated tests
 
-55 pytest tests cover the model (shapes, parameter count, shared weights), the KV cache, training and the learning rate schedule, checkpoints and resuming, generation (including that the same seed gives the same text, and empty prompts), the measurements in `generation_eval.py` and `analysis.py`, the web page (run without a browser), and the match with Hugging Face:
+64 pytest tests cover the model (shapes, parameter count, shared weights), the KV cache, training and the learning rate schedule, checkpoints and resuming, generation (including that the same seed gives the same text, and empty prompts), the measurements in `generation_eval.py` and `analysis.py`, the web page (run without a browser), and the match with Hugging Face:
 
 ```bash
 pip install -r requirements-dev.txt
