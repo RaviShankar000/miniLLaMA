@@ -209,17 +209,13 @@ def main():
     print("\nRunning forward-pass latency benchmark across context lengths...")
     fwd_res = benchmark_forward_pass(model=model, device=device)
 
-    historical_baseline = {32: 6.07, 64: 5.60, 128: 5.46, 256: 5.76}
-
     print("\n" + "=" * 60)
     print("FORWARD-PASS LATENCY BENCHMARK")
     print("=" * 60)
-    print(f"{'Context Length':<16} | {'Historical Baseline':<20} | {'Current Measured':<18}")
+    print(f"{'Context Length':<16} | {'Measured':<18}")
     print("-" * 60)
     for ctx in [32, 64, 128, 256]:
-        hist_val = f"{historical_baseline[ctx]:.2f} ms"
-        meas_val = f"{fwd_res[ctx]:.2f} ms"
-        print(f"{ctx:<16} | {hist_val:<20} | {meas_val:<18}")
+        print(f"{ctx:<16} | {fwd_res[ctx]:.2f} ms")
     print("=" * 60)
 
 
