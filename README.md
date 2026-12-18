@@ -528,6 +528,7 @@ miniLLaMA/
 ├── .github/workflows/tests.yml
 ├── requirements.txt           # to run it
 ├── requirements-dev.txt       # to run the tests and the Hugging Face check
+├── .gitignore
 └── LICENSE                    # MIT
 ```
 
