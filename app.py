@@ -6,6 +6,7 @@ Run with: streamlit run app.py
 """
 
 import html
+import os
 import time
 
 import streamlit as st
@@ -15,7 +16,8 @@ from evaluate import load_model as load_from_checkpoint
 from generate import sample_next_token
 from tokenizer import CharTokenizer
 
-CHECKPOINT = "MiniLLaMA_best.pt"
+# Next to this file, so the page also works when started from another folder
+CHECKPOINT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "MiniLLaMA_best.pt")
 REPO = "https://github.com/RaviShankar000/miniLLaMA"
 TOP_N = 8
 INK = "31, 27, 22"  # text colour, #1F1B16 in .streamlit/config.toml
@@ -66,7 +68,7 @@ def show_char(c: str) -> str:
 
 
 @torch.no_grad()
-def stream(model, tokenizer, ids, max_new, temperature, top_k, use_cache):
+def stream(model, tokenizer, ids, max_new, temperature, top_k, use_cache, generator=None):
     """Same loop as generate.py, but yields after every character."""
     idx = torch.tensor([ids], dtype=torch.long)
     limit = model.max_seq_len
@@ -84,7 +86,7 @@ def stream(model, tokenizer, ids, max_new, temperature, top_k, use_cache):
             logits, _, past = model(fed, past_key_values=past, use_cache=True)
 
         last = logits[:, -1, :]
-        token = sample_next_token(last, temperature=temperature, top_k=top_k)
+        token = sample_next_token(last, temperature=temperature, top_k=top_k, generator=generator)
         idx = torch.cat([idx, token], dim=1)
 
         probs = torch.softmax(last[0], dim=-1)
@@ -102,10 +104,12 @@ def stream(model, tokenizer, ids, max_new, temperature, top_k, use_cache):
 
 def generate_steps(model, tokenizer, ids, length, temperature, top_k, use_cache, seed, box=None):
     """Run the whole generation and time it. Returns the steps and the seconds taken."""
-    torch.manual_seed(int(seed))
+    # Its own random generator, not PyTorch's global one, so two visitors writing at
+    # the same moment can't change each other's text. Same numbers as torch.manual_seed.
+    generator = torch.Generator().manual_seed(int(seed))
     text, steps = tokenizer.decode(ids), []
     t0 = time.perf_counter()
-    for step in stream(model, tokenizer, ids, length, temperature, top_k, use_cache):
+    for step in stream(model, tokenizer, ids, length, temperature, top_k, use_cache, generator):
         steps.append(step)
         text += step["char"]
         if box is not None and len(steps) % 5 == 0:
@@ -187,7 +191,14 @@ def toggle_play(last: int):
 
 st.set_page_config(page_title="MiniLLaMA", layout="centered", initial_sidebar_state="collapsed")
 st.markdown(CSS, unsafe_allow_html=True)
-model, tokenizer = load_model()
+try:
+    model, tokenizer = load_model()
+except Exception as error:  # missing or damaged checkpoint
+    st.error(
+        f"The model couldn't be loaded ({type(error).__name__}). MiniLLaMA_best.pt should be in the same "
+        "folder as app.py, as it is in the repo. If it's there, the file may be damaged: download it again."
+    )
+    st.stop()
 for key, value in DEFAULTS.items():
     st.session_state.setdefault(key, value)
 

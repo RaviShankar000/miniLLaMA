@@ -13,6 +13,8 @@ headingFont = "serif"
 
 [client]
 toolbarMode = "minimal"
+# Visitors see only the type of an unexpected error; the full trace goes to the server log
+showErrorDetails = "type"
 
 [browser]
 gatherUsageStats = false

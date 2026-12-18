@@ -15,6 +15,7 @@ def sample_next_token(
     logits: torch.Tensor,
     temperature: float = 1.0,
     top_k: Optional[int] = None,
+    generator: Optional[torch.Generator] = None,
 ) -> torch.Tensor:
     """
     Sample the next token from unnormalized logits.
@@ -23,6 +24,7 @@ def sample_next_token(
         logits: Tensor of shape [batch_size, vocab_size] or [vocab_size].
         temperature: Sampling temperature. If <= 0, uses greedy argmax.
         top_k: If specified and > 0, restricts sampling to the top-k logits.
+        generator: Random generator to sample with. None uses PyTorch's global one.
 
     Returns:
         Tensor of shape [batch_size, 1] containing the chosen token IDs.
@@ -50,7 +52,7 @@ def sample_next_token(
 
     # 4. Probabilities & Multinomial sampling
     probs = F.softmax(scaled_logits, dim=-1)
-    next_token = torch.multinomial(probs, num_samples=1)
+    next_token = torch.multinomial(probs, num_samples=1, generator=generator)
     return next_token
 
 

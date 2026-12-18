@@ -153,3 +153,23 @@ def test_empty_prompt_starts_from_a_new_line():
 def test_unknown_characters_are_left_out_of_the_prompt():
     tokenizer = CharTokenizer()
     assert tokenizer.decode(tokenizer.encode("Hi 2026, café!")) == "Hi , caf!"
+
+
+def test_own_random_generator_ignores_the_global_one():
+    # The page gives each run its own generator, so other users of PyTorch's
+    # global generator (another visitor, for example) can't change its text
+    logits = torch.linspace(-2, 2, 65).unsqueeze(0)
+
+    def draws(generator, disturb):
+        out = []
+        for _ in range(20):
+            if disturb:
+                torch.rand(3)
+            out.append(sample_next_token(logits, temperature=1.0, generator=generator).item())
+        return out
+
+    alone = draws(torch.Generator().manual_seed(7), disturb=False)
+    disturbed = draws(torch.Generator().manual_seed(7), disturb=True)
+    torch.manual_seed(7)
+    global_seed = [sample_next_token(logits, temperature=1.0).item() for _ in range(20)]
+    assert alone == disturbed == global_seed
