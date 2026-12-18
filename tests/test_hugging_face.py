@@ -27,3 +27,15 @@ def test_same_scores_as_hugging_face(n_kv_heads):
         ours, theirs = model(x)[0], to_hugging_face(model)(x).logits
     assert ours.std() > 0.1
     assert torch.allclose(ours, theirs, atol=1e-3 * ours.abs().max().item())
+
+
+def test_without_rope_reordering_the_scores_differ():
+    torch.manual_seed(0)
+    model = MiniLLM(vocab_size=65, d_model=64, n_layers=2, n_heads=4, n_kv_heads=2,
+                    ffn_hidden_dim=128, max_seq_len=32).eval()
+    x = torch.randint(0, 65, (2, 32))
+    with torch.no_grad():
+        ours = model(x)[0]
+        right = (ours - to_hugging_face(model)(x).logits).abs().max().item()
+        wrong = (ours - to_hugging_face(model, reorder=False)(x).logits).abs().max().item()
+    assert wrong > 100 * right  # an untrained model has small scores, so compare the two

@@ -24,7 +24,9 @@ def rope_order(weight: torch.Tensor, n_heads: int) -> torch.Tensor:
     return torch.cat([heads[:, ::2], heads[:, 1::2]], dim=1).reshape_as(weight)
 
 
-def to_hugging_face(model: MiniLLM) -> LlamaForCausalLM:
+def to_hugging_face(model: MiniLLM, reorder: bool = True) -> LlamaForCausalLM:
+    """reorder=False skips the RoPE reordering, to show that the check notices the mistake."""
+    order = rope_order if reorder else (lambda weight, n_heads: weight)
     config = LlamaConfig(
         vocab_size=model.vocab_size, hidden_size=model.d_model,
         intermediate_size=model.ffn_hidden_dim, num_hidden_layers=model.n_layers,
@@ -41,8 +43,8 @@ def to_hugging_face(model: MiniLLM) -> LlamaForCausalLM:
         p = f"model.layers.{i}."
         weights.update({
             p + "input_layernorm.weight": layer.attn_norm.weight,
-            p + "self_attn.q_proj.weight": rope_order(layer.attention.q_proj.weight, model.n_heads),
-            p + "self_attn.k_proj.weight": rope_order(layer.attention.k_proj.weight, model.n_kv_heads),
+            p + "self_attn.q_proj.weight": order(layer.attention.q_proj.weight, model.n_heads),
+            p + "self_attn.k_proj.weight": order(layer.attention.k_proj.weight, model.n_kv_heads),
             p + "self_attn.v_proj.weight": layer.attention.v_proj.weight,
             p + "self_attn.o_proj.weight": layer.attention.o_proj.weight,
             p + "post_attention_layernorm.weight": layer.ffn_norm.weight,
@@ -89,6 +91,9 @@ def main():
     print(f"Characters scored:            {x.numel():,}")
     print(f"Largest score difference:     {(ours - theirs).abs().max().item():.2e}")
     print(f"Same top choice:              {(ours.argmax(-1) == theirs.argmax(-1)).float().mean().item() * 100:.2f}%")
+    with torch.no_grad():
+        unordered = to_hugging_face(model, reorder=False)(x).logits
+    print(f"Without the RoPE reordering:  {(ours - unordered).abs().max().item():.1f} largest difference")
 
     prompt = torch.tensor([tok.encode("ROMEO:\n")])
     times = {"ours": [], "hf": []}
