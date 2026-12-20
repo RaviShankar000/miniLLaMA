@@ -22,7 +22,7 @@ In short:
 - **Honest speed numbers.** The KV cache makes generation about 3.4x faster on the CPU, only 1.2x to 1.4x on the Mac's GPU, and hardly helps once the output is much longer than 256 characters.
 - **64 automated tests**, run by GitHub Actions on Python 3.9 and 3.12, and a script for every number in this README ([section 8](#reproduce-every-number)).
 
-**Live app (Streamlit):** https://minillama-cx9fu22epjnt3x3vdmdskj.streamlit.app/ (last checked working on 18 December 2026)
+**Live app (Streamlit):** https://minillama-ravi.streamlit.app/ (last checked working on 18 December 2026)
 
 It runs on Streamlit's free hosting, which is slower than my laptop: about 220 characters a second, and 2.4 times faster with the KV cache than without it. If nobody has opened it for a while it may be asleep, and waking it up takes a little while.
 
